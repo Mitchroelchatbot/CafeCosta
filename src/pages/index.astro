@@ -13,7 +13,7 @@ import sfeerTerras from '../assets/sfeer/sfeer-terras.jpg';
 // Vaste avonden (factsheet §4)
 const vasteAvonden = [
   { dag: 'Wo', naam: 'Game Night', tekst: 'Darts, beerpong, XXL Jenga en meer. Meespelen is gratis' },
-  { dag: 'Do', naam: 'Studentenavond', tekst: '3 Stëlz voor € 10, en één keer per maand International Student Night' },
+  { dag: 'Do', naam: 'Studentenavond', tekst: '3 Stëlz voor € 10, en één keer per maand <a href="/international-student-night" class="underline underline-offset-4 hover:text-magenta-hot">International Student Night</a>' },
   { dag: 'Vr & za', naam: 'Weekend', tekst: 'Elke week een ander programma. The place to be' },
   { dag: 'Zo', naam: 'PSV', tekst: 'Open bij iedere PSV-wedstrijd, minimaal 2 uur voor de aftrap' },
 ];
@@ -127,7 +127,7 @@ const vasteAvonden = [
                   <span class="display text-xl text-magenta-hot">{a.dag}</span>
                   <span>
                     <span class="font-semibold">{a.naam}</span>
-                    <span class="block text-paper/70">{a.tekst}</span>
+                    <span class="block text-paper/70" set:html={a.tekst} />
                   </span>
                 </li>
               ))

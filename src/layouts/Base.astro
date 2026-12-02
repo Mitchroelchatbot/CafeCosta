@@ -11,9 +11,11 @@ interface Props {
   description: string;
   /** Pad naar de Open Graph-sfeerfoto, absoluut vanaf de site-root */
   ogImage?: string;
+  /** Taal van de pagina; standaard Nederlands. 'en' voor de Engelstalige pagina's. */
+  lang?: 'nl' | 'en';
 }
 
-const { title, description, ogImage = '/img/og-costa.jpg' } = Astro.props;
+const { title, description, ogImage = '/img/og-costa.jpg', lang = 'nl' } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const pad = Astro.url.pathname.replace(/\/$/, '') || '/';
 
@@ -71,7 +73,7 @@ const structuredData = {
 ---
 
 <!doctype html>
-<html lang="nl">
+<html lang={lang}>
   <head>
     <meta charset="utf-8" />
     {/* Zoomen nooit blokkeren — bewust géén user-scalable/maximum-scale (bouwprompt §7) */}
@@ -90,7 +92,7 @@ const structuredData = {
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={new URL(ogImage, Astro.site)} />
-    <meta property="og:locale" content="nl_NL" />
+    <meta property="og:locale" content={lang === 'en' ? 'en_GB' : 'nl_NL'} />
     <meta name="twitter:card" content="summary_large_image" />
 
     <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />

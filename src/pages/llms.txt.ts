@@ -32,6 +32,7 @@ ${OPENINGSTIJDEN_NOOT}
 
 - Woensdag, Game Night: gratis meespelen met darts, beerpong, XXL Jenga, borrelkrokodil, sjoelen, dobbelen, bord- en kaartspellen.
 - Donderdag, Studentenavond: 3 Stëlz voor € 10. Eén keer per maand International Student Night.
+- International Student Night (Engels: ${u}/international-student-night): één keer per maand op donderdag, 19:00 tot 02:00. Gratis entree, internationale muziek, 3 Stëlz voor € 10 en een pitcher bier voor € 10.
 - Vrijdag en zaterdag: elke week een ander programma met DJ's, thema's en acties. Zie het weekprogramma: ${u}/agenda
 - Zondag: alleen open bij een PSV-wedstrijd.
 
@@ -57,6 +58,7 @@ ${events.length ? `\n## Events\n\n${events.join('\n')}\n` : ''}
 
 - [Home](${u}/): wie we zijn en wat er deze week gebeurt
 - [Agenda](${u}/agenda): weekprogramma, vaste avonden en openingstijden
+- [International Student Night](${u}/international-student-night): maandelijkse internationale studentenavond (Engelstalig)
 - [Groepen](${u}/groepen): het cafeetje, arrangementen, prijzen en veelgestelde vragen
 - [Tickets](${u}/tickets): tickets voor events
 - [Over Costa](${u}/over): het verhaal en de awards

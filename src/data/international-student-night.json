@@ -1,0 +1,9 @@
+{
+  "_instructie": [
+    "== INTERNATIONAL STUDENT NIGHT — datums ==",
+    "Zet hier de datums (JJJJ-MM-DD, altijd een donderdag), bv. [\"2027-01-14\", \"2027-02-11\"].",
+    "Lege lijst = het blok 'Next dates' is onzichtbaar. Voorbije datums verdwijnen vanzelf.",
+    "Elke datum komt ook als event in de structured data voor Google."
+  ],
+  "datums": []
+}
