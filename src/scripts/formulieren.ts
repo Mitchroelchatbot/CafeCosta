@@ -3,6 +3,51 @@
 // als normaal HTML-formulier (dan volgt de bedankpagina).
 
 const BEVESTIGING = 'Dank je! We nemen zo snel mogelijk contact met je op.';
+
+// Foto's worden vóór het versturen in de browser verkleind (max. 1600 px, JPG): een telefoonfoto
+// van 3-8 MB wordt zo ±200-400 kB. Dat spaart de maandelijkse uploadruimte van de formulierdienst.
+const FOTO_MAX_PX = 1600;
+const FOTO_KWALITEIT = 0.8;
+const FOTO_VERKLEIN_VANAF = 400 * 1024;
+
+async function verkleinFoto(bestand: File): Promise<File> {
+  if (!bestand.type.startsWith('image/') || bestand.type === 'image/gif' || bestand.size <= FOTO_VERKLEIN_VANAF) {
+    return bestand;
+  }
+  try {
+    const beeld = await createImageBitmap(bestand, { imageOrientation: 'from-image' });
+    const schaal = Math.min(1, FOTO_MAX_PX / Math.max(beeld.width, beeld.height));
+    const canvas = document.createElement('canvas');
+    canvas.width = Math.round(beeld.width * schaal);
+    canvas.height = Math.round(beeld.height * schaal);
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return bestand;
+    ctx.fillStyle = '#fff';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.drawImage(beeld, 0, 0, canvas.width, canvas.height);
+    beeld.close();
+    const blob = await new Promise<Blob | null>((ok) => canvas.toBlob(ok, 'image/jpeg', FOTO_KWALITEIT));
+    if (!blob || blob.size >= bestand.size) return bestand;
+    const naam = bestand.name.replace(/\.[^.]+$/, '') + '.jpg';
+    return new File([blob], naam, { type: 'image/jpeg', lastModified: Date.now() });
+  } catch {
+    // Formaat dat de browser niet kan tekenen (bv. HEIC buiten Safari): origineel versturen
+    return bestand;
+  }
+}
+
+/** FormData van het formulier, met verkleinde foto's. */
+async function formulierData(form: HTMLFormElement): Promise<FormData> {
+  const data = new FormData(form);
+  const velden = form.querySelectorAll<HTMLInputElement>('input[type="file"][accept^="image"]');
+  for (const veld of velden) {
+    const bestanden = [...(veld.files ?? [])];
+    if (!bestanden.length) continue;
+    data.delete(veld.name);
+    for (const b of bestanden) data.append(veld.name, await verkleinFoto(b));
+  }
+  return data;
+}
 const FOUT = 'Versturen lukte niet. Probeer het nog eens, of mail ons op info@cafecosta.nl.';
 
 document.querySelectorAll<HTMLFormElement>('form[data-formulier]').forEach((form) => {
@@ -49,7 +94,7 @@ document.querySelectorAll<HTMLFormElement>('form[data-formulier]').forEach((form
     try {
       const res = await fetch(form.action, {
         method: 'POST',
-        body: new FormData(form),
+        body: await formulierData(form),
         headers: { Accept: 'application/json' },
       });
       if (!res.ok) throw new Error(String(res.status));
