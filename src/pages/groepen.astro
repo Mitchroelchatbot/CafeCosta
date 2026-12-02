@@ -1,8 +1,8 @@
 ---
 import { Image, getImage } from 'astro:assets';
 import Base from '../layouts/Base.astro';
+import { SITE, formAttrs } from '../data/site';
 import FormVerborgen from '../components/FormVerborgen.astro';
-import { formAttrs } from '../data/site';
 
 import heroRuimte from '../assets/ruimte/ruimte-hero-overzicht.jpg';
 import ruimteLichtshow from '../assets/ruimte/ruimte-overzicht-lichtshow.jpg';
@@ -84,6 +84,46 @@ const faq = [
   },
 ];
 
+// Dezelfde vragen als structured data, zodat Google en AI-zoekmachines de antwoorden kunnen overnemen
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.map((item) => ({
+    '@type': 'Question',
+    name: item.q,
+    acceptedAnswer: { '@type': 'Answer', text: item.a },
+  })),
+};
+
+// De arrangementen met prijzen (factsheet §7–§12), gekoppeld aan het café in Base.astro via @id
+const aanbodSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BarOrPub',
+  '@id': `${SITE.url}/#costa`,
+  name: SITE.name,
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog',
+    name: 'Groepsarrangementen',
+    itemListElement: [
+      ['Het cafeetje op de eerste verdieping', 'Besloten ruimte voor 20 tot 60 personen. Geen zaalhuur, alleen een minimale barbesteding van € 600.', 600, '#cafeetje'],
+      ['VIP-tafel', 'Voor 4 tot 6 personen, met een fles sterke drank, een fles fris en een fles bubbels.', 200, '#vip-tafel'],
+      ['Vriendenarrangement', 'Voor minimaal 10 personen: 100 consumpties en een fles shotjes. Elke extra persoon € 35, inclusief 10 extra consumpties.', 400, '#vriendenarrangement'],
+      ['Vrijgezellen-editie', 'Gratis aanmelden, of € 7 per persoon inclusief 2 consumptiemunten.', 0, '#vrijgezellen'],
+      ['Sporttafel', 'Voor maximaal 4 personen, inclusief 15 consumptiemunten.', 60, '#sporttafel'],
+      ['Bier & Pizza', 'Pizza van Pietza en een halve liter bier, per persoon. Pizza kan tot 22:00.', 19.5, '#bier-en-pizza'],
+    ].map(([name, description, price, anker]) => ({
+      '@type': 'Offer',
+      name,
+      description,
+      // Het cafeetje heeft geen huurprijs: de € 600 is een minimale barbesteding
+      ...(anker === '#cafeetje'
+        ? { priceSpecification: { '@type': 'PriceSpecification', minPrice: price, priceCurrency: 'EUR' } }
+        : { price, priceCurrency: 'EUR' }),
+      url: `${SITE.url}/groepen${anker}`,
+    })),
+  },
+};
+
 const streep = '<span class="text-magenta" aria-hidden="true">—</span>';
 ---
 
@@ -92,6 +132,8 @@ const streep = '<span class="text-magenta" aria-hidden="true">—</span>';
   description="Huur het cafeetje op de eerste verdieping van Café Costa voor 20 tot 60 personen, zonder zaalhuur. Of boek een VIP-tafel, het Vriendenarrangement, de Vrijgezellen-editie, een sporttafel of Bier & Pizza."
   ogImage="/img/og-groepen.jpg"
 >
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(aanbodSchema)} />
   {/* HERO */}
   <section id="groepen-hero" class="relative overflow-hidden">
     <Image

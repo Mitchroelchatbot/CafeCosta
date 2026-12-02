@@ -47,11 +47,70 @@
   to = "/werken-bij"
   status = 301
 
-# Overige oude paden → home. Geen force: bestaande pagina's en assets gaan altijd voor.
+# Pagina's van de oude WordPress-site (uit de oude sitemap), elk naar het beste nieuwe doel.
+# Zonder eigen regel zou Google ze als dode pagina zien en de positie laten vallen.
 [[redirects]]
-  from = "/*"
+  from = "/onze-arrangementen"
+  to = "/groepen"
+  status = 301
+
+[[redirects]]
+  from = "/onze-arrangementen/vip-tafel"
+  to = "/groepen#vip-tafel"
+  status = 301
+
+[[redirects]]
+  from = "/onze-arrangementen/sporttafel"
+  to = "/groepen#sporttafel"
+  status = 301
+
+[[redirects]]
+  from = "/onze-arrangementen/cafe-costas-vriendendeck"
+  to = "/groepen#vriendenarrangement"
+  status = 301
+
+[[redirects]]
+  from = "/onze-arrangementen/*"
+  to = "/groepen"
+  status = 301
+
+[[redirects]]
+  from = "/vrijgezellenfeest"
+  to = "/groepen#vrijgezellen"
+  status = 301
+
+[[redirects]]
+  from = "/buffetten"
+  to = "/groepen#bier-en-pizza"
+  status = 301
+
+[[redirects]]
+  from = "/feest"
+  to = "/agenda"
+  status = 301
+
+[[redirects]]
+  from = "/solliciteren"
+  to = "/werken-bij"
+  status = 301
+
+[[redirects]]
+  from = "/impressie"
+  to = "/over"
+  status = 301
+
+[[redirects]]
+  from = "/logo"
+  to = "/over"
+  status = 301
+
+[[redirects]]
+  from = "/seo-pagina"
   to = "/"
   status = 301
+
+# Geen "alles naar home" meer: onbekende paden krijgen de 404-pagina (src/pages/404.astro).
+# Google ziet een massale doorverwijzing naar home als dode pagina's (soft 404).
 
 # ── Headers ──
 

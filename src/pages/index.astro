@@ -23,6 +23,9 @@ const vasteAvonden = [
   title="Café Costa Eindhoven | Feestcafé in zomerse sferen op het Stratumseind"
   description="Café Costa: het feestcafé in zomerse sferen op het Stratumseind in Eindhoven, sinds 2002. Huur het cafeetje op de eerste verdieping voor 20 tot 60 personen, zonder zaalhuur."
 >
+  {/* De videoposter is het grootste beeld boven de vouw: vroeg laden */}
+  <link slot="head" rel="preload" as="image" href="/img/hero-poster.webp" type="image/webp" fetchpriority="high" />
+
   {/* 1. HERO */}
   <section class="relative flex min-h-svh flex-col justify-end overflow-hidden">
     {/* Geen autoplay-attribuut: het script start de video alleen als de bezoeker geen beperkte beweging wil */}
@@ -33,7 +36,7 @@ const vasteAvonden = [
       loop
       playsinline
       preload="metadata"
-      poster="/img/hero-poster.jpg"
+      poster="/img/hero-poster.webp"
       aria-hidden="true"
     >
       <source src="/video/costa-hero-loop.mp4" type="video/mp4" />
