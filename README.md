@@ -69,7 +69,7 @@ De privacyverklaring noemt automatisch de juiste verwerker (Formspree, Netlify o
 - [ ] Foto's besloten ruimte in vol bedrijf → vervangen max. 2 van de huidige lege-ruimte-foto's (TODO in `src/pages/groepen.astro`)
 - [ ] Foto van een volle VIP-tafel met flessen → VIP-sectie op `/groepen` heeft nog geen beeld
 - [ ] Liggende (16:9) dagposters voor donderdag/vrijdag/zaterdag → nu tekstblokken zonder beeld
-- [ ] TikTok-URL checken in `src/data/site.ts` (Instagram/Facebook zijn geverifieerd)
+- [x] TikTok-URL gecontroleerd (Instagram/Facebook/TikTok kloppen)
 - [ ] Exacte logokleuren samplen zodra `costa-logo-web.png` er is (TODO in `src/styles/global.css`)
 - [ ] Drie Google-reviewquotes voor de homepage (optioneel)
 

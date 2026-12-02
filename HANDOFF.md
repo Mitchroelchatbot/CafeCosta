@@ -113,7 +113,7 @@ Overdracht naar een nieuw Claude-account. Lees dit eerst, daarna `FACTSHEET.md` 
   - Stappen: repo koppelen, build `npm run build` met publish `dist`, formuliernotificaties
     instellen, een build hook aanmaken en als `BUILD_HOOK_URL` zetten (nachtelijke build voor de
     weekposter), en de Ticketapp-shop testen op een echte telefoon. Pas daarna DNS omzetten.
-- **TikTok-URL:** controleren (`src/data/site.ts`).
+- **TikTok-URL:** gecontroleerd, klopt.
 - **Twee formuleringen ter controle:**
   - "XXL-schermen" voor de "hele grote schermen";
   - "Ook voor de andere grote voetbalwedstrijden zit je hier goed" voor "verder vooral voetbal".
