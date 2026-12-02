@@ -7,8 +7,14 @@
 # ── Redirects: oude Google-resultaten mogen niet doodlopen (bouwprompt §3) ──
 
 # /tickets is weer een echte pagina (ticketshop). Oude diepe links eronder komen daar uit.
+# Geen "/tickets/*": dat patroon matcht ook /tickets zelf, en dan negeert Netlify de regel (lus).
 [[redirects]]
-  from = "/tickets/*"
+  from = "/tickets/:a"
+  to = "/tickets"
+  status = 301
+
+[[redirects]]
+  from = "/tickets/:a/:b"
   to = "/tickets"
   status = 301
 
