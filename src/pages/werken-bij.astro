@@ -1,0 +1,107 @@
+---
+import Base from '../layouts/Base.astro';
+import FormVerborgen from '../components/FormVerborgen.astro';
+import { formAttrs } from '../data/site';
+
+// Factsheet §16
+const functies = ['Barman/barvrouw', 'Runner', 'Shiftmanager'];
+const dagen = ['Donderdag', 'Vrijdag', 'Zaterdag'];
+---
+
+<Base
+  title="Werken bij Café Costa | Barpersoneel, runners en shiftmanagers"
+  description="Werken bij Café Costa op het Stratumseind in Eindhoven: we zoeken barmannen en barvrouwen, runners en shiftmanagers. Solliciteer via het formulier."
+>
+  <section class="bg-ink pt-16">
+    <div class="wrap pb-16 pt-14 sm:pt-20">
+      <h1 class="display display-hero">Werken bij Costa</h1>
+      <p class="mt-6 text-lg text-paper/80">Kom bij ons enthousiaste team op het Stratumseind.</p>
+
+      <div class="mt-12 grid gap-10 border-t border-white/20 pt-10 sm:grid-cols-2">
+        <div>
+          <h2 class="display display-md">Functies</h2>
+          <ul class="mt-4 border-t border-white/20">
+            {functies.map((f) => (
+              <li class="flex gap-4 border-b border-white/20 py-3"><span class="text-magenta-hot" aria-hidden="true">—</span>{f}</li>
+            ))}
+          </ul>
+        </div>
+        <div>
+          <h2 class="display display-md">Wat we vragen</h2>
+          <p class="mt-4 text-paper/80">
+            Je bent minimaal 2 van deze dagen beschikbaar: donderdag, vrijdag en zaterdag.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="solliciteren" class="scroll-mt-16 bg-paper text-ink">
+    <div class="wrap grid gap-12 py-20 sm:py-28 lg:grid-cols-12">
+      <div class="lg:col-span-4">
+        <h2 class="display display-xl">Solliciteer</h2>
+        <p class="mt-6 text-ink/75">Vul het formulier in en stuur 2 recente foto's mee. Een cv is niet verplicht.</p>
+      </div>
+
+      <form {...formAttrs('sollicitatie', '/gesolliciteerd', true)} class="grid gap-6 bg-ink p-6 text-paper sm:grid-cols-2 sm:p-10 lg:col-span-8">
+        <FormVerborgen naam="sollicitatie" />
+
+        <div class="sm:col-span-2">
+          <label for="naam" class="label">Naam *</label>
+          <input id="naam" name="naam" type="text" required autocomplete="name" class="input" />
+        </div>
+        <div>
+          <label for="leeftijd" class="label">Leeftijd *</label>
+          <input id="leeftijd" name="leeftijd" type="number" min="16" max="99" inputmode="numeric" required class="input" />
+        </div>
+        <div>
+          <label for="telefoon" class="label">Telefoon *</label>
+          <input id="telefoon" name="telefoon" type="tel" required autocomplete="tel" class="input" />
+        </div>
+        <div class="sm:col-span-2">
+          <label for="email" class="label">E-mail *</label>
+          <input id="email" name="email" type="email" required autocomplete="email" class="input" />
+        </div>
+
+        <fieldset class="sm:col-span-2" data-min-aangevinkt="1" data-melding="Kies minimaal één functie.">
+          <legend class="label">Functie(s) *</legend>
+          <div class="mt-1 flex flex-wrap gap-x-6 gap-y-2">
+            {functies.map((f) => (
+              <label class="flex items-center gap-2"><input type="checkbox" name="functie" value={f} class="h-5 w-5 accent-magenta" />{f}</label>
+            ))}
+          </div>
+        </fieldset>
+
+        <fieldset class="sm:col-span-2" data-min-aangevinkt="2" data-melding="Kies minimaal 2 dagen.">
+          <legend class="label">Beschikbare dagen * <span class="normal-case tracking-normal text-paper/50">(minimaal 2)</span></legend>
+          <div class="mt-1 flex flex-wrap gap-x-6 gap-y-2">
+            {dagen.map((d) => (
+              <label class="flex items-center gap-2"><input type="checkbox" name="beschikbare-dagen" value={d} class="h-5 w-5 accent-magenta" />{d}</label>
+            ))}
+          </div>
+        </fieldset>
+
+        <div class="sm:col-span-2">
+          <label for="motivatie" class="label">Korte motivatie *</label>
+          <textarea id="motivatie" name="motivatie" rows="3" required class="input"></textarea>
+        </div>
+
+        <div>
+          <label for="foto-1" class="label">Recente foto 1 *</label>
+          <input id="foto-1" name="foto-1" type="file" accept="image/*" required class="input" />
+        </div>
+        <div>
+          <label for="foto-2" class="label">Recente foto 2 *</label>
+          <input id="foto-2" name="foto-2" type="file" accept="image/*" required class="input" />
+        </div>
+        <div class="sm:col-span-2">
+          <label for="cv" class="label">Cv <span class="normal-case tracking-normal text-paper/50">(optioneel)</span></label>
+          <input id="cv" name="cv" type="file" accept=".pdf,.doc,.docx,application/pdf" class="input" />
+        </div>
+
+        <p class="text-sm text-paper/55 sm:col-span-2">* verplicht</p>
+        <button type="submit" class="btn-primary w-full sm:col-span-2">Verstuur je sollicitatie</button>
+      </form>
+    </div>
+  </section>
+</Base>

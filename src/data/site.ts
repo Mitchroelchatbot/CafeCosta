@@ -1,31 +1,62 @@
 // Centrale sitegegevens — pas hier aan, werkt overal door.
-
-// Aantal jaren Costa, altijd berekend (ronde 3, §7): nooit een vast getal in
-// tekst. Wordt bepaald op buildtijd — de site wordt minimaal wekelijks
-// gedeployd (weekposter), dus dit loopt vanzelf mee.
-export const JAREN_COSTA = new Date().getFullYear() - 2002;
+// Bron voor elk feit: FACTSHEET.md in de root van de repo.
 
 export const SITE = {
   name: 'Café Costa',
   url: 'https://cafecosta.nl',
+  email: 'info@cafecosta.nl',
   address: {
     street: 'Stratumseind 31',
-    postalCode: '5611 ET',
+    postalCode: '5611 EN',
     city: 'Eindhoven',
     country: 'NL',
   },
+  // Factsheet §1: Instagram, Facebook, TikTok — @cafecostaeindhoven
   socials: {
     instagram: 'https://www.instagram.com/cafecostaeindhoven/',
     facebook: 'https://www.facebook.com/cafecostaeindhoven/',
-    // TODO: TikTok-account niet gevonden bij oplevering — juiste URL invullen of dit veld op null zetten om het icoon te verbergen.
     tiktok: 'https://www.tiktok.com/@cafecostaeindhoven',
   },
-  // Openingstijden voor schema.org: deuren open 19:00 (zaterdag 17:00),
-  // sluiting vr/za 04:00, wo/do 02:00. Zondag bewust niet opgenomen —
-  // dan alleen open bij PSV-wedstrijden (staat in de content).
+  routeUrl: 'https://www.google.com/maps/search/?api=1&query=Caf%C3%A9+Costa+Stratumseind+31+Eindhoven',
+  // Voor schema.org. Zondag bewust niet opgenomen: alleen open bij PSV, sluitingstijd niet vermelden.
   openingHours: [
     { days: ['Wednesday', 'Thursday'], opens: '19:00', closes: '02:00' },
-    { days: ['Friday'], opens: '19:00', closes: '04:00' },
-    { days: ['Saturday'], opens: '17:00', closes: '04:00' },
+    { days: ['Friday', 'Saturday'], opens: '19:00', closes: '04:00' },
   ],
 };
+
+// Factsheet §3 — voor weergave op de site
+export const OPENINGSTIJDEN = [
+  { dag: 'Maandag', tijd: 'Gesloten' },
+  { dag: 'Dinsdag', tijd: 'Gesloten' },
+  { dag: 'Woensdag', tijd: '19:00 – 02:00' },
+  { dag: 'Donderdag', tijd: '19:00 – 02:00' },
+  { dag: 'Vrijdag', tijd: '19:00 – 04:00' },
+  { dag: 'Zaterdag', tijd: '19:00 – 04:00' },
+  { dag: 'Zondag', tijd: 'Alleen bij een PSV-wedstrijd' },
+];
+export const OPENINGSTIJDEN_NOOT =
+  'Speelt PSV op zaterdag of zondag? Dan zijn we minimaal 2 uur vóór de aftrap open. Afwijkingen staan in het weekprogramma en op Instagram en Facebook.';
+
+// Formulieren (factsheet §17): Formspree → info@cafecosta.nl.
+// Vul per formulier het Formspree-ID in (het stuk na https://formspree.io/f/).
+// Leeg = het formulier valt terug op Netlify Forms, zodat het altijd werkt.
+export const FORMSPREE = {
+  groepen: '',
+  sollicitatie: '',
+  contact: '',
+};
+
+export const BEVESTIGING = 'Dank je! We nemen zo snel mogelijk contact met je op.';
+
+/** Attributen voor een <form>: Formspree als er een ID is, anders Netlify Forms. */
+export function formAttrs(naam: keyof typeof FORMSPREE, bedanktPad: string, metBestanden = false) {
+  const id = FORMSPREE[naam];
+  const basis = {
+    method: 'POST',
+    'data-formulier': naam,
+    ...(metBestanden ? { enctype: 'multipart/form-data' } : {}),
+  };
+  if (id) return { ...basis, action: `https://formspree.io/f/${id}` };
+  return { ...basis, name: naam, action: bedanktPad, 'data-netlify': 'true', 'netlify-honeypot': '_gotcha' };
+}

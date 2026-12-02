@@ -1,0 +1,25 @@
+---
+import { OPENINGSTIJDEN, OPENINGSTIJDEN_NOOT } from '../data/site';
+interface Props {
+  /** licht = op paper-achtergrond, donker = op ink */
+  toon?: 'licht' | 'donker';
+  class?: string;
+}
+const { toon = 'donker', class: extra } = Astro.props;
+const lijn = toon === 'licht' ? 'border-ink/20' : 'border-white/20';
+const zacht = toon === 'licht' ? 'text-ink/65' : 'text-paper/65';
+---
+
+<div class={extra}>
+  <dl class:list={['border-t', lijn]}>
+    {
+      OPENINGSTIJDEN.map((r) => (
+        <div class:list={['flex justify-between gap-6 border-b py-2.5', lijn]}>
+          <dt class="font-semibold">{r.dag}</dt>
+          <dd class:list={['text-right', r.tijd === 'Gesloten' && zacht]}>{r.tijd}</dd>
+        </div>
+      ))
+    }
+  </dl>
+  <p class:list={['mt-4 text-sm', zacht]}>{OPENINGSTIJDEN_NOOT}</p>
+</div>

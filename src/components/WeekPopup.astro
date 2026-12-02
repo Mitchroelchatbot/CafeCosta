@@ -4,10 +4,10 @@
  *  1. een special met `popup: true` (bv. oud & nieuw), t/m de dag van het event;
  *  2. anders het weekprogramma.
  * Elke popup verschijnt eenmalig: de sluiting wordt onthouden in localStorage
- * (weekpopup per weekLabel, eventpopup per event). Afsluitbaar via kruisje,
+ * (weekpopup per poster, eventpopup per event). Afsluitbaar via kruisje,
  * klik naast de poster of Escape.
  */
-import dezeWeek from '../data/deze-week.json';
+import { WEEKPROGRAMMA } from '../data/weekprogramma';
 import { aankomendeSpecials, isExtern } from '../data/specials';
 
 interface Props {
@@ -21,8 +21,7 @@ const eventLink = event?.ticketUrl ?? '/agenda';
 // Einde van de eventdag + 6 uur (Nederlandse wintertijd): daarna nooit meer tonen, ook zonder nieuwe build
 const eventTot = event ? new Date(`${event.datum}T23:59:59+01:00`).getTime() + 6 * 3600 * 1000 : 0;
 
-const week = !zonderWeek && dezeWeek.poster ? dezeWeek : undefined;
-const weekLabel = week?.weekLabel && week.weekLabel !== 'deze week' ? week.weekLabel : '';
+const week = !zonderWeek && WEEKPROGRAMMA.src ? WEEKPROGRAMMA : undefined;
 ---
 
 {
@@ -39,7 +38,7 @@ const weekLabel = week?.weekLabel && week.weekLabel !== 'deze week' ? week.weekL
       <div class="relative flex max-h-full w-full max-w-3xl flex-col bg-ink">
         <div class="flex items-center justify-between border-b border-white/15 pl-4">
           <p class="eyebrow py-3 text-paper">
-            <span class="text-magenta-hot">Special</span> — {event.titel}
+            {event.titel}
           </p>
           <button
             type="button"
@@ -73,7 +72,7 @@ const weekLabel = week?.weekLabel && week.weekLabel !== 'deze week' ? week.weekL
           class="btn-primary w-full !py-3.5"
           {...(isExtern(eventLink) ? { target: '_blank', rel: 'noopener' } : {})}
         >
-          {event.ticketUrl ? 'Bestel je ticket' : 'Bekijk de agenda'}
+          {event.ticketUrl ? 'Koop je ticket' : 'Bekijk de agenda'}
         </a>
       </div>
     </div>
@@ -84,7 +83,7 @@ const weekLabel = week?.weekLabel && week.weekLabel !== 'deze week' ? week.weekL
   week && (
     <div
       data-promo-popup
-      data-popup-key={`costa-weekpopup:${week.weekLabel || 'onbekend'}`}
+      data-popup-key={`costa-weekpopup:${week.sleutel}`}
       class="fixed inset-0 z-50 hidden items-center justify-center bg-ink/90 p-4 sm:p-8"
       role="dialog"
       aria-modal="true"
@@ -93,7 +92,7 @@ const weekLabel = week?.weekLabel && week.weekLabel !== 'deze week' ? week.weekL
       <div class="relative flex max-h-full w-full max-w-sm flex-col bg-ink">
         <div class="flex items-center justify-between border-b border-white/15 pl-4">
           <p class="eyebrow py-3 text-paper">
-            <span class="text-magenta-hot">Deze week</span>{weekLabel ? ` — ${weekLabel}` : ''}
+            Het weekprogramma
           </p>
           <button
             type="button"
@@ -107,8 +106,8 @@ const weekLabel = week?.weekLabel && week.weekLabel !== 'deze week' ? week.weekL
           </button>
         </div>
         <img
-          src={week.poster}
-          alt={week.posterAlt}
+          src={week.src}
+          alt={week.alt}
           width="1080"
           height="1350"
           loading="lazy"

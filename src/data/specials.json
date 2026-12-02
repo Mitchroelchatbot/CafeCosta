@@ -12,19 +12,23 @@
   ],
   "specials": [
     {
-      "titel": "New Years Eve 2026-2027",
+      "titel": "Oud & Nieuw 2026-2027",
       "datum": "2026-12-31",
       "tijd": "21:00",
-      "tekst": "Oud & nieuw bij Café Costa. Gratis entree, open vanaf 21:00 uur tot …. En met de all-you-can-drink-actie geniet je voor maar € 35 van onbeperkt bier, fris, wijn & mix van 21:00 tot 03:00.",
-      "lineup": ["DJ Finn", "Mister Costa", "DJ Mitch Official"],
+      "tekst": "Vier Oud & Nieuw bij Café Costa. Gratis entree vanaf 21:00, met DJ Finn, Mister Costa en DJ Mitch Official.",
+      "lineup": [
+        "DJ Finn",
+        "Mister Costa",
+        "DJ Mitch Official"
+      ],
       "details": [
-        "Gratis entree",
-        "Open vanaf 21:00 uur",
-        "All you can drink: € 35 — onbeperkt bier, fris, wijn & mix van 21:00 tot 03:00",
-        "Let op: je ticket moet gescand of opgehaald zijn vóór 23:00 uur"
+        "Gratis entree vanaf 21:00",
+        "All you can drink € 35: bier, fris, wijn en mixdrankjes van 21:00 tot 03:00",
+        "Je ticket moet vóór 23:00 gescand zijn",
+        "Met Oud & Nieuw zijn er geen VIP-tafels"
       ],
       "poster": "/specials/oud-en-nieuw-2026.webp",
-      "posterAlt": "Poster: Café Costa presents New Years Eve 2026-2027, donderdag 31 december. Gratis entree, open vanaf 21:00 uur. Line-up DJ Finn, Mister Costa en DJ Mitch Official. All you can drink actie: voor € 35 onbeperkt bier, fris, wijn en mix van 21:00 tot 03:00.",
+      "posterAlt": "Poster van Oud & Nieuw 2026-2027 bij Café Costa op donderdag 31 december, met DJ Finn, Mister Costa en DJ Mitch Official. Gratis entree vanaf 21:00, all you can drink € 35 van 21:00 tot 03:00.",
       "ticketUrl": "/tickets",
       "ticketPrijs": 35,
       "popup": true

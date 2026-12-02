@@ -4,19 +4,21 @@ import Logo from './Logo.astro';
 const links = [
   { href: '/agenda', label: 'Agenda' },
   { href: '/tickets', label: 'Tickets' },
-  { href: '/groepen', label: 'Groepen & Verhuur' },
+  { href: '/groepen', label: 'Groepen & verhuur' },
   { href: '/over', label: 'Over Costa' },
+  { href: '/werken-bij', label: 'Werken bij' },
+  { href: '/contact', label: 'Contact' },
 ];
 const current = Astro.url.pathname.replace(/\/$/, '') || '/';
 ---
 
 <header class="fixed inset-x-0 top-0 z-40 border-b border-white/10 bg-ink/85 backdrop-blur-md">
   <nav class="wrap flex h-16 items-center justify-between gap-6" aria-label="Hoofdmenu">
-    <a href="/" class="text-paper transition-colors hover:text-magenta-hot" aria-label="Café Costa — home">
+    <a href="/" class="text-paper transition-colors hover:text-magenta-hot" aria-label="Café Costa, naar home">
       <Logo variant="kaal" class="h-9" />
     </a>
 
-    <div class="hidden items-center gap-8 md:flex">
+    <div class="hidden items-center gap-6 lg:flex xl:gap-8">
       {
         links.map((l) => (
           <a
@@ -31,12 +33,12 @@ const current = Astro.url.pathname.replace(/\/$/, '') || '/';
           </a>
         ))
       }
-      <a href="/groepen#aanvragen" class="btn-primary !px-5 !py-2.5 !text-xs">Zet je avond vast</a>
+      <a href="/groepen#cafeetje" class="btn-primary hidden !px-5 !py-2.5 !text-xs xl:inline-flex">Vraag het cafeetje aan</a>
     </div>
 
     <button
       id="menu-toggle"
-      class="inline-flex h-11 w-11 items-center justify-center text-paper md:hidden"
+      class="inline-flex h-11 w-11 items-center justify-center text-paper lg:hidden"
       aria-expanded="false"
       aria-controls="mobile-menu"
       aria-label="Menu openen"
@@ -50,29 +52,24 @@ const current = Astro.url.pathname.replace(/\/$/, '') || '/';
     </button>
   </nav>
 
-  {/* Mobiel: volledig scherm, enorme koppen */}
-  <div id="mobile-menu" class="hidden h-[calc(100svh-4rem)] flex-col justify-between bg-ink md:hidden">
-    <ol class="wrap pt-6">
+  <div id="mobile-menu" class="hidden h-[calc(100svh-4rem)] flex-col justify-between overflow-y-auto bg-ink lg:hidden">
+    <ul class="wrap pt-4">
       {
-        links.map((l, i) => (
+        links.map((l) => (
           <li class="border-b border-white/15">
             <a
               href={l.href}
               aria-current={current === l.href ? 'page' : undefined}
-              class:list={[
-                'flex items-baseline gap-4 py-4',
-                current === l.href ? 'text-magenta-hot' : 'text-paper',
-              ]}
+              class:list={['display block py-4 text-2xl', current === l.href ? 'text-magenta-hot' : 'text-paper']}
             >
-              <span class="eyebrow text-paper/50">0{i + 1}</span>
-              <span class="display text-3xl">{l.label}</span>
+              {l.label}
             </a>
           </li>
         ))
       }
-    </ol>
-    <div class="wrap pb-8">
-      <a href="/groepen#aanvragen" class="btn-primary w-full">Zet je avond vast</a>
+    </ul>
+    <div class="wrap pb-8 pt-6">
+      <a href="/groepen#cafeetje" class="btn-primary w-full">Vraag het cafeetje aan</a>
       <p class="eyebrow mt-5 text-paper/50">Stratumseind 31 · Eindhoven</p>
     </div>
   </div>
@@ -93,6 +90,5 @@ const current = Astro.url.pathname.replace(/\/$/, '') || '/';
     document.body.style.overflow = open ? 'hidden' : '';
   };
   toggle?.addEventListener('click', () => setOpen(menu?.classList.contains('hidden') ?? false));
-  // Een link in het menu kan naar een anker op dezelfde pagina wijzen: menu dan sluiten
   menu?.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setOpen(false)));
 </script>

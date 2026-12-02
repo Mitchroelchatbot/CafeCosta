@@ -1,0 +1,58 @@
+---
+/** Eén lightbox voor de hele site: elke knop met data-lightbox-src opent hem. */
+---
+
+<div
+  id="poster-lightbox"
+  class="fixed inset-0 z-50 hidden items-center justify-center bg-ink/95 p-4 sm:p-8"
+  role="dialog"
+  aria-modal="true"
+  aria-label="Poster, vergroot"
+>
+  <button
+    type="button"
+    data-poster-close
+    class="absolute right-4 top-4 flex h-11 w-11 items-center justify-center bg-paper text-ink transition-colors hover:bg-magenta hover:text-white focus-visible:outline-3 focus-visible:outline-magenta-hot sm:right-6 sm:top-6"
+    aria-label="Sluiten"
+  >
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square">
+      <path d="M6 6l12 12M18 6L6 18"></path>
+    </svg>
+  </button>
+  <img id="poster-lightbox-image" src="" alt="" class="max-h-full w-auto max-w-full" />
+</div>
+
+<script>
+  const box = document.getElementById('poster-lightbox');
+  const imgEl = document.getElementById('poster-lightbox-image') as HTMLImageElement | null;
+  const openers = document.querySelectorAll<HTMLButtonElement>('[data-lightbox-src]');
+  if (box && imgEl && openers.length) {
+    const closeBtn = box.querySelector<HTMLButtonElement>('[data-poster-close]');
+    let lastFocused: HTMLElement | null = null;
+    const open = (src: string, alt: string) => {
+      imgEl.src = src;
+      imgEl.alt = alt;
+      lastFocused = document.activeElement as HTMLElement;
+      box.classList.remove('hidden');
+      box.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+      closeBtn?.focus();
+    };
+    const close = () => {
+      box.classList.add('hidden');
+      box.classList.remove('flex');
+      document.body.style.overflow = '';
+      lastFocused?.focus();
+    };
+    openers.forEach((btn) =>
+      btn.addEventListener('click', () => open(btn.dataset.lightboxSrc ?? '', btn.dataset.lightboxAlt ?? ''))
+    );
+    closeBtn?.addEventListener('click', close);
+    box.addEventListener('click', (e) => {
+      if (e.target === box) close();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !box.classList.contains('hidden')) close();
+    });
+  }
+</script>

@@ -43,8 +43,8 @@
   status = 301
 
 [[redirects]]
-  from = "/contact"
-  to = "/over"
+  from = "/vacatures"
+  to = "/werken-bij"
   status = 301
 
 # Overige oude paden → home. Geen force: bestaande pagina's en assets gaan altijd voor.

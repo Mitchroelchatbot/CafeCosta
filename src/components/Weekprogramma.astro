@@ -1,0 +1,40 @@
+---
+/**
+ * Het weekprogramma — de énige plek waar de weekposter op de site komt.
+ * Nu: lokaal bestand uit src/data/deze-week.json (public/deze-week/programma.jpg).
+ * Later: hier de Google Drive-koppeling inbouwen; de rest van de site hoeft dan niet te veranderen.
+ * Bewust geen datum in tekst of alt: die veroudert.
+ */
+import { WEEKPROGRAMMA } from '../data/weekprogramma';
+interface Props {
+  class?: string;
+  /** eager laden als het weekprogramma boven de vouw staat */
+  eager?: boolean;
+}
+const { class: extra, eager = false } = Astro.props;
+---
+
+{
+  WEEKPROGRAMMA.src && (
+    <button
+      type="button"
+      data-lightbox-src={WEEKPROGRAMMA.src}
+      data-lightbox-alt={WEEKPROGRAMMA.alt}
+      class:list={['ruimte-foto group relative block w-full cursor-zoom-in', extra]}
+      aria-label="Vergroot het weekprogramma"
+    >
+      <img
+        src={WEEKPROGRAMMA.src}
+        alt={WEEKPROGRAMMA.alt}
+        width="1080"
+        height="1350"
+        loading={eager ? 'eager' : 'lazy'}
+        class="w-full"
+      />
+      <span class="foto-badge !h-auto !w-auto gap-2 px-3 py-2 text-[11px] font-semibold uppercase tracking-[0.2em]" aria-hidden="true">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square"><circle cx="11" cy="11" r="7" /><path d="M21 21l-4.3-4.3M11 8v6M8 11h6" /></svg>
+        Vergroot
+      </span>
+    </button>
+  )
+}

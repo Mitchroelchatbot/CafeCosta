@@ -1,6 +1,8 @@
 ---
 import { Image, getImage } from 'astro:assets';
 import Base from '../layouts/Base.astro';
+import FormVerborgen from '../components/FormVerborgen.astro';
+import { formAttrs } from '../data/site';
 
 import heroRuimte from '../assets/ruimte/ruimte-hero-overzicht.jpg';
 import ruimteLichtshow from '../assets/ruimte/ruimte-overzicht-lichtshow.jpg';
@@ -9,57 +11,88 @@ import ruimteEigenBar from '../assets/ruimte/ruimte-eigen-bar.jpg';
 import ruimteBarDetail from '../assets/ruimte/ruimte-bar-detail.jpg';
 import ruimteDjBooth from '../assets/ruimte/ruimte-dj-booth.jpg';
 
-// Foto's van de besloten ruimte — dezelfde volgorde als de fotostrip op de pagina.
-// Voor de lightbox genereren we grote WebP-versies om doorheen te bladeren.
+// Alle feiten op deze pagina: FACTSHEET.md §7 – §14
+
 const ruimteFotos = [
-  { img: heroRuimte, alt: 'Overzicht van de besloten ruimte van Café Costa op de eerste etage' },
-  { img: ruimteLichtshow, alt: 'De besloten ruimte van Café Costa met sfeerverlichting en lichtshow' },
-  { img: ruimteTafels, alt: 'Statafels en zitplekken in de besloten ruimte van Café Costa' },
-  { img: ruimteEigenBar, alt: 'De eigen bar van de besloten ruimte van Café Costa' },
-  { img: ruimteBarDetail, alt: 'Detail van de bar in de besloten ruimte van Café Costa' },
-  { img: ruimteDjBooth, alt: 'De DJ-booth met lichtshow in de besloten ruimte van Café Costa' },
+  { img: heroRuimte, alt: 'Overzicht van het cafeetje op de eerste verdieping van Café Costa' },
+  { img: ruimteLichtshow, alt: 'Het cafeetje op de eerste verdieping met lichtshow' },
+  { img: ruimteTafels, alt: 'Tafels en zitplekken in het cafeetje op de eerste verdieping' },
+  { img: ruimteEigenBar, alt: 'De bar in het cafeetje op de eerste verdieping' },
+  { img: ruimteBarDetail, alt: 'Detail van de bar in het cafeetje op de eerste verdieping' },
+  { img: ruimteDjBooth, alt: 'De DJ-booth in het cafeetje op de eerste verdieping' },
 ];
 const ruimteFotosGroot = await Promise.all(
   ruimteFotos.map((f) => getImage({ src: f.img, width: 1600, format: 'webp' }))
 );
 const gallerySrcs = ruimteFotosGroot.map((f, i) => ({ src: f.src, alt: ruimteFotos[i].alt }));
 
+// Snelkoppelingen naar elk arrangement, in de volgorde van de pagina
+const arrangementen = [
+  { id: 'cafeetje', label: 'Het cafeetje' },
+  { id: 'vip-tafel', label: 'VIP-tafel' },
+  { id: 'vriendenarrangement', label: 'Vriendenarrangement' },
+  { id: 'vrijgezellen', label: 'Vrijgezellen-editie' },
+  { id: 'sporttafel', label: 'Sporttafel' },
+  { id: 'bier-en-pizza', label: 'Bier & Pizza' },
+  { id: 'heel-costa', label: 'Heel Costa' },
+];
+
+const keuzes = [
+  'Cafeetje eerste verdieping',
+  'VIP-tafel',
+  'Vriendenarrangement',
+  'Vrijgezellen-editie',
+  'Sporttafel',
+  'Bier & Pizza',
+  'Heel Costa',
+  'Anders',
+];
+
+// Alleen vragen waarvan het antwoord volledig in de factsheet staat
 const faq = [
   {
-    q: 'Kan de besloten ruimte ook doordeweeks?',
-    a: 'Altijd bespreekbaar. Zet je gewenste datum in de aanvraag en we kijken wat er kan.',
+    q: 'Betalen we zaalhuur voor het cafeetje?',
+    a: 'Nee. Je betaalt alleen de minimale barbesteding van € 600. Die betaal je vooraf via een betaalverzoek, als dranktegoed.',
   },
   {
-    q: 'Mogen we eigen muziek draaien?',
-    a: 'Ja — er staat een DJ-booth klaar. Neem je eigen DJ mee of sluit je eigen playlist aan.',
+    q: 'Wat als we minder dan € 600 drinken?',
+    a: 'Dan krijg je niets terug: € 600 is de minimale afname voor het besloten afhuren van het cafeetje.',
   },
   {
-    q: 'Tot hoe laat kan het feest doorgaan?',
-    a: 'Op vrijdag en zaterdag tot 04:00, op overige dagen tot 02:00.',
+    q: 'En als we meer drinken?',
+    a: 'Dat reken je na het feest af.',
   },
   {
-    q: 'Wat als we met minder dan 20 of meer dan 60 zijn?',
-    a: 'Kleiner gezelschap? Boek een VIP-tafel. Groter feest? Dan huur je heel Costa af — plan een gesprek.',
+    q: 'Mogen we onze eigen DJ meenemen?',
+    a: 'Ja. Voor de apparatuur betaal je dan € 150 huur. Je kunt ook een DJ bijboeken voor € 300.',
   },
   {
-    q: 'Kunnen we ook gewoon met onze vrijgezellengroep binnenlopen zonder te boeken?',
-    a: 'Altijd welkom — de deur staat open. Maar de Costa-behandeling voor de vrijgezel en de gegarandeerde tafel zijn er alleen voor geboekte groepen. Op een drukke zaterdag is dat het verschil tussen een thuisbasis en een uur zoeken naar een plek.',
+    q: 'Kunnen we ook eten?',
+    a: 'Ja, met Bier & Pizza: een pizza van Pietza, onze buren met de houtoven, en een halve liter bier voor € 19,50 p.p. Pizza kan tot 22:00.',
   },
   {
-    q: 'Hoe zit het met betalen?',
-    a: 'Voor de VIP-tafel betaal je het tegoed van € 150 vooraf via een betaalverzoek — daarmee staat je tafel definitief vast. Voor de besloten ruimte geldt geen zaalhuur, alleen de minimale barbesteding van € 600 op de avond zelf.',
+    q: 'Kunnen we annuleren?',
+    a: 'Annuleren kan tot 7 dagen van tevoren. Dat geldt voor boekingen die je vooraf betaalt.',
   },
-  // TODO: FAQ-item "Kunnen we ook eten regelen?" toevoegen zodra de eigenaar de hapjes/platters-vraag beantwoordt (contentdoc "NOG AANLEVEREN" punt 2)
+  {
+    q: 'Is er een garderobe?',
+    a: 'In het cafeetje zijn kapstokken. In de zaak zijn kluisjes.',
+  },
+  {
+    q: 'Vanaf welke leeftijd ben je welkom?',
+    a: 'Café Costa is 18+.',
+  },
 ];
+
+const streep = '<span class="text-magenta" aria-hidden="true">—</span>';
 ---
 
 <Base
-  title="Vrijgezellenfeest, bedrijfsfeest of VIP-tafel | Groepen & Verhuur — Café Costa Eindhoven"
-  description="Vier je vrijgezellenfeest, bedrijfsfeest of verjaardag bij Café Costa op het Stratumseind. Huur de verborgen parel (20–60 pers., geen zaalhuur) of boek een VIP-tafel met € 150 tegoed."
+  title="Groepen & verhuur | Café Costa Eindhoven"
+  description="Huur het cafeetje op de eerste verdieping van Café Costa voor 20 tot 60 personen, zonder zaalhuur. Of boek een VIP-tafel, het Vriendenarrangement, de Vrijgezellen-editie, een sporttafel of Bier & Pizza."
   ogImage="/img/og-groepen.jpg"
 >
-  {/* HERO — beeld eerst, tekst minimaal: kop + feitenstrip + één knop, above the fold op 380px.
-      TODO: foto vervangen door een vol-bedrijf-foto zodra die er is. */}
+  {/* HERO */}
   <section id="groepen-hero" class="relative overflow-hidden">
     <Image
       src={heroRuimte}
@@ -74,69 +107,52 @@ const faq = [
     <div class="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-ink to-transparent" aria-hidden="true"></div>
 
     <div class="wrap relative pb-8 pt-24 sm:pb-12 sm:pt-40">
-      <p class="eyebrow text-paper/80"><span class="text-magenta-hot">Groepen &amp; verhuur</span> — De verborgen parel</p>
+      <p class="eyebrow text-paper/80">Groepen &amp; verhuur</p>
       <h1 class="display display-hero mt-4 max-w-[20ch] text-paper">
-        Je eigen besloten ruimte, <span class="text-magenta-hot">midden op het Stratumseind</span>
+        Je eigen feest in <span class="text-magenta-hot">het cafeetje op de eerste verdieping</span>
       </h1>
-      <p class="mt-4 max-w-2xl text-base text-paper/85 sm:mt-6 sm:text-xl">
-        Onze verborgen parel: jouw privéfeest, één trap boven de drukste stapstraat van de Benelux.
-      </p>
 
-      {/* Feitenstrip — de pitch in één oogopslag; 2×2 op mobiel, 4 naast elkaar op desktop */}
-      <ul class="mt-5 grid grid-cols-2 border-l border-t border-white/25 sm:mt-8 lg:grid-cols-4">
-        <li class="flex items-center gap-3 border-b border-r border-white/25 bg-ink/50 px-3 py-3 backdrop-blur-sm sm:px-4 sm:py-4">
-          <svg class="h-5 w-5 shrink-0 text-magenta-hot" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M12 21s-6-5.3-6-10a6 6 0 1 1 12 0c0 4.7-6 10-6 10z"></path><circle cx="12" cy="11" r="2.5"></circle></svg>
-          <span class="text-xs font-semibold text-paper sm:text-sm">1e etage, midden op het Stratumseind</span>
-        </li>
-        <li class="flex items-center gap-3 border-b border-r border-white/25 bg-ink/50 px-3 py-3 backdrop-blur-sm sm:px-4 sm:py-4">
-          <svg class="h-5 w-5 shrink-0 text-magenta-hot" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><circle cx="9" cy="8" r="3"></circle><path d="M4 19c0-2.8 2.2-5 5-5s5 2.2 5 5"></path><circle cx="16.5" cy="9" r="2.5"></circle><path d="M15 14.4c2.6.2 4.5 2.1 4.5 4.6"></path></svg>
-          <span class="text-xs font-semibold text-paper sm:text-sm">20 tot 60 personen</span>
-        </li>
-        <li class="flex items-center gap-3 border-b border-r border-white/25 bg-ink/50 px-3 py-3 backdrop-blur-sm sm:px-4 sm:py-4">
-          <svg class="h-5 w-5 shrink-0 text-magenta-hot" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M5 5h14l-7 8v5"></path><path d="M9 21h6"></path><path d="M8 9h8"></path></svg>
-          <span class="text-xs font-semibold text-paper sm:text-sm">Eigen bar, DJ-booth &amp; lichtshow</span>
-        </li>
-        <li class="flex items-center gap-3 border-b border-r border-white/25 bg-ink/50 px-3 py-3 backdrop-blur-sm sm:px-4 sm:py-4">
-          <svg class="h-5 w-5 shrink-0 text-magenta-hot" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M17.5 6.5a6.5 6.5 0 1 0 0 11"></path><path d="M5 10.5h8"></path><path d="M5 13.5h7"></path></svg>
-          <span class="text-xs font-semibold text-paper sm:text-sm">Geen zaalhuur — min. besteding € 600</span>
-        </li>
+      <ul class="mt-6 grid grid-cols-2 border-l border-t border-white/25 sm:mt-8 lg:grid-cols-4">
+        <li class="border-b border-r border-white/25 bg-ink/50 px-3 py-3 text-sm font-semibold text-paper backdrop-blur-sm sm:px-4 sm:py-4">Eerste verdieping</li>
+        <li class="border-b border-r border-white/25 bg-ink/50 px-3 py-3 text-sm font-semibold text-paper backdrop-blur-sm sm:px-4 sm:py-4">20 – 60 personen</li>
+        <li class="border-b border-r border-white/25 bg-ink/50 px-3 py-3 text-sm font-semibold text-paper backdrop-blur-sm sm:px-4 sm:py-4">Geen zaalhuur</li>
+        <li class="border-b border-r border-white/25 bg-ink/50 px-3 py-3 text-sm font-semibold text-paper backdrop-blur-sm sm:px-4 sm:py-4">Min. barbesteding <span class="whitespace-nowrap">€ 600</span></li>
       </ul>
 
-      <div class="mt-5 flex flex-col gap-4 sm:mt-8 sm:flex-row sm:items-center sm:gap-8">
-        <a href="#aanvragen" class="btn-primary self-start" data-boek="Besloten ruimte">Vraag je datum aan</a>
-        <a href="#vip-tafel" class="eyebrow text-paper/75 underline-offset-4 hover:text-paper hover:underline">
-          Liever een VIP-tafel in het café? ↓
-        </a>
-      </div>
+      <a href="#aanvragen" class="btn-primary mt-6 sm:mt-8" data-boek="Cafeetje eerste verdieping">Vraag het cafeetje aan</a>
     </div>
   </section>
 
-  {/* PRODUCT 1 — DE BESLOTEN RUIMTE / "de verborgen parel" (hoofdproduct) */}
-  <section id="besloten-ruimte" class="scroll-mt-16 bg-paper text-ink">
+  {/* SNELKOPPELINGEN */}
+  <nav aria-label="Arrangementen" class="border-b border-white/10 bg-ink">
+    <ul class="wrap flex flex-wrap gap-2 py-4">
+      {
+        arrangementen.map((a) => (
+          <li>
+            <a href={`#${a.id}`} class="eyebrow inline-block border border-white/25 px-3 py-2 text-paper/80 transition-colors hover:border-magenta-hot hover:text-paper">
+              {a.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
+
+  {/* 1. HET CAFEETJE OP DE EERSTE VERDIEPING (§7) */}
+  <section id="cafeetje" class="scroll-mt-16 bg-paper text-ink">
+    <span id="besloten-ruimte" class="block scroll-mt-16" aria-hidden="true"></span>
     <div class="wrap py-20 sm:py-28">
-      <p class="eyebrow text-magenta">Het hoofdproduct</p>
-      <div class="mt-5 grid gap-8 lg:grid-cols-12">
-        <div class="lg:col-span-7">
-          <h2 class="display display-xl">De verborgen parel van het Stratumseind</h2>
-          <p class="display display-md mt-5 text-magenta">Je eigen feest. Onze zaak.</p>
+      <div class="grid gap-8 lg:grid-cols-12">
+        <div class="lg:col-span-6">
+          <p class="eyebrow text-magenta">De verborgen parel</p>
+          <h2 class="display display-xl mt-3">Het cafeetje op de eerste verdieping</h2>
         </div>
-        <div class="space-y-4 text-lg text-ink/75 lg:col-span-5 lg:pt-3">
-          <p>
-            Vijftig kroegen telt de langste stapstraat van de Benelux — en al sinds 2002 feest Costa er middenin. Maar
-            wat de meeste stappers nooit te zien krijgen: één trap hoger, op de eerste etage, ligt een verborgen parel.
-            Een eigen besloten ruimte voor 20 tot 60 personen, met de drukste straat van de Benelux onder je voeten.
-            Intiem en gezellig als je dat wilt — en binnen een uur een knalfeest als het moet. Verjaardag,
-            vrijgezellenfeest, bedrijfsborrel of gewoon omdat het vrijdag is.
-          </p>
-          <p>
-            En ja: officieel mogen er 90 mensen in. Wij houden het bewust op 60 — omdat een goed feest ademruimte nodig
-            heeft.
-          </p>
-        </div>
+        <p class="text-lg text-ink/75 lg:col-span-6 lg:pt-6">
+          Boven ons café ligt het cafeetje: je eigen besloten feest voor 20 tot 60 personen. Je betaalt geen zaalhuur,
+          alleen een minimale barbesteding van € 600.
+        </p>
       </div>
 
-      {/* Fotostrip — beeld verkoopt deze etage; klikbaar via de galerij-lightbox.
-          TODO: dit zijn sfeerfoto's van de lege, aangeklede ruimte — maximaal twee vervangen door vol-bedrijf-foto's zodra die er zijn. */}
       <div class="mt-12 grid grid-cols-3 gap-1 lg:grid-cols-6">
         {
           ruimteFotos.map((f, i) => (
@@ -159,223 +175,285 @@ const faq = [
         }
       </div>
 
-      <div class="mt-14 grid gap-10 border-t border-ink pt-8 lg:grid-cols-12">
-        <h3 class="eyebrow lg:col-span-3">Wat krijg je</h3>
-        <ul class="text-lg lg:col-span-9">
-          <li class="flex gap-4 border-b border-ink/15 py-3"><span class="text-magenta" aria-hidden="true">—</span>Besloten ruimte voor 20 tot 60 personen</li>
-          <li class="flex gap-4 border-b border-ink/15 py-3"><span class="text-magenta" aria-hidden="true">—</span>Eigen bar met eigen barman of barvrouw</li>
-          <li class="flex gap-4 border-b border-ink/15 py-3"><span class="text-magenta" aria-hidden="true">—</span>DJ-booth, lichtshow en beamer — neem je eigen DJ mee of draai je eigen playlist</li>
-          <li class="flex gap-4 border-b border-ink/15 py-3"><span class="text-magenta" aria-hidden="true">—</span>Gratis toiletgebruik voor al je gasten, de hele avond</li>
-        </ul>
-      </div>
-
-      <div class="mt-12 bg-ink p-8 text-paper sm:p-12">
-        <p class="eyebrow text-magenta-hot">De deal</p>
-        <p class="display display-lg mt-4 max-w-[22ch]">
-          Géén zaalhuur. Je betaalt alleen wat jullie drinken, met een minimale barbesteding van € 600.
+      {/* Zo werkt de € 600 */}
+      <div class="mt-14 bg-ink p-6 text-paper sm:p-10">
+        <h3 class="display display-lg">Zo werkt de € 600</h3>
+        <ol class="mt-6 grid gap-px bg-white/15 sm:grid-cols-3">
+          <li class="bg-ink p-5 sm:p-6">
+            <span class="display text-2xl text-magenta-hot" aria-hidden="true">1</span>
+            <p class="mt-2 font-semibold">Vooraf betalen</p>
+            <p class="mt-1 text-paper/75">Je betaalt € 600 vooraf via een betaalverzoek. Dat is je dranktegoed.</p>
+          </li>
+          <li class="bg-ink p-5 sm:p-6">
+            <span class="display text-2xl text-magenta-hot" aria-hidden="true">2</span>
+            <p class="mt-2 font-semibold">Feesten</p>
+            <p class="mt-1 text-paper/75">Aan het eind van de avond gaat het tegoed van de rekening af.</p>
+          </li>
+          <li class="bg-ink p-5 sm:p-6">
+            <span class="display text-2xl text-magenta-hot" aria-hidden="true">3</span>
+            <p class="mt-2 font-semibold">Rest achteraf</p>
+            <p class="mt-1 text-paper/75">Meer gedronken? Dat reken je na het feest af.</p>
+          </li>
+        </ol>
+        <p class="mt-6 text-sm text-paper/70">
+          Minder gedronken? Dan krijg je niets terug: € 600 is de minimale afname voor het besloten afhuren.
         </p>
-        <div class="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-8">
-          <a href="#aanvragen" class="btn-primary self-start" data-boek="Besloten ruimte">Vraag je datum aan</a>
-          <p class="text-sm text-paper/60">Je hoort binnen 24 uur van ons — meestal veel sneller.</p>
-        </div>
+        <p class="mt-4 text-paper/85">
+          Bijna altijd maken we afspraken op maat. Bijvoorbeeld alleen bier, fris en wijn, een maximumbedrag, of
+          afkopen.
+        </p>
       </div>
-    </div>
-  </section>
 
-  {/* PRODUCT 2 — VIP-TAFEL */}
-  <section id="vip-tafel" class="scroll-mt-16 bg-ink">
-    <div class="wrap py-20 sm:py-28">
-      <p class="eyebrow text-magenta-hot">VIP-tafel</p>
-      <div class="mt-5 grid gap-10 lg:grid-cols-12">
-        <div class="lg:col-span-6">
-          <h2 class="display display-xl">Jouw eigen tafel. <span class="text-magenta-hot">Midden in het feest.</span></h2>
-          <p class="mt-8 max-w-lg text-lg text-paper/75">
-            Zaterdagavond, Stratumseind, en jij hoeft nergens voor te vechten. Geen rij, geen zoeken, geen statafel
-            delen met vreemden. Jullie tafel staat klaar, op naam — en de avond is al geregeld voordat je binnenstapt.
-          </p>
-        </div>
-        <div class="lg:col-span-5 lg:col-start-8">
-          <p class="border-y border-white/20 py-6">
-            <span class="display text-5xl text-magenta-hot">€ 150</span>
-            <span class="mt-2 block text-paper/75">per tafel, volledig te besteden aan de bar</span>
-          </p>
-          <h3 class="eyebrow mt-8 text-paper/60">Wat krijg je</h3>
-          <ul class="mt-2">
-            <li class="flex gap-4 border-b border-white/15 py-3"><span class="text-magenta-hot" aria-hidden="true">—</span>Gereserveerde VIP-tafel voor 6 tot 12 personen, de hele avond van jullie</li>
-            <li class="flex gap-4 border-b border-white/15 py-3"><span class="text-magenta-hot" aria-hidden="true">—</span>€ 150 drankentegoed, vooraf betaald — makkelijk vooraf te splitten met je vrienden</li>
-            <li class="flex gap-4 border-b border-white/15 py-3"><span class="text-magenta-hot" aria-hidden="true">—</span>Welkomstshotje voor de hele groep bij binnenkomst</li>
-            <li class="flex gap-4 border-b border-white/15 py-3"><span class="text-magenta-hot" aria-hidden="true">—</span>Alles geregeld, tot aan gratis toiletgebruik voor de hele groep — portemonnee kan de hele avond in je zak</li>
+      <div class="mt-14 grid gap-12 lg:grid-cols-2">
+        {/* Drankarrangementen */}
+        <div>
+          <h3 class="display display-md">Drankarrangementen</h3>
+          <ul class="mt-5 grid gap-4">
+            <li class="border-2 border-ink p-5">
+              <p class="font-semibold">Onbeperkt bier, fris en wijn</p>
+              <p class="mt-2"><span class="display text-3xl text-magenta">€ 12,50</span> <span class="text-ink/70">p.p. per uur</span></p>
+              <p class="mt-1 text-sm text-ink/65">Minimaal 4 uur</p>
+            </li>
+            <li class="border-2 border-ink p-5">
+              <p class="font-semibold">Onbeperkt inclusief mixdrankjes</p>
+              <p class="mt-2"><span class="display text-3xl text-magenta">€ 19,50</span> <span class="text-ink/70">p.p. per uur</span></p>
+              <p class="mt-1 text-sm text-ink/65">Minimaal 4 uur</p>
+            </li>
           </ul>
-          <a href="#aanvragen" class="btn-primary mt-8" data-boek="VIP-tafel">Vraag je tafel aan</a>
-          <p class="mt-5 text-sm text-paper/55">
-            Maximaal 3 VIP-tafels per avond — vol is vol. Na je aanvraag ontvang je binnen 24 uur een bevestiging met
-            betaalverzoek; je tafel staat definitief vast zodra het tegoed is voldaan. Tegoed is niet restitueerbaar,
-            maar tot 7 dagen vooraf kun je eenmalig kosteloos een nieuwe datum kiezen. Vanaf 18 jaar.
-          </p>
         </div>
+
+        <div class="grid gap-10">
+          {/* Voorzieningen */}
+          <div>
+            <h3 class="display display-md">Voorzieningen</h3>
+            <ul class="mt-4 border-t border-ink/20">
+              {[
+                'DJ-booth',
+                'Lichtshow',
+                'Muziekcomputer, bediend door de barman',
+                'Beamer',
+                'Airco',
+                'Kapstokken',
+                'Gratis toiletgebruik',
+              ].map((v) => (
+                <li class="flex gap-4 border-b border-ink/20 py-2.5"><Fragment set:html={streep} />{v}</li>
+              ))}
+            </ul>
+          </div>
+
+          {/* DJ-opties */}
+          <div>
+            <h3 class="display display-md">DJ-opties</h3>
+            <ul class="mt-4 border-t border-ink/20">
+              <li class="flex justify-between gap-4 border-b border-ink/20 py-2.5"><span>DJ bijboeken</span><span class="whitespace-nowrap font-semibold">€ 300</span></li>
+              <li class="flex justify-between gap-4 border-b border-ink/20 py-2.5"><span>Eigen DJ meenemen (huur apparatuur)</span><span class="whitespace-nowrap font-semibold">€ 150</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <a href="#aanvragen" class="btn-primary mt-12" data-boek="Cafeetje eerste verdieping">Vraag het cafeetje aan</a>
+    </div>
+  </section>
+
+  {/* 2 + 3. IN HET CAFÉ: VIP-TAFEL (§8) EN VRIENDENARRANGEMENT (§9) */}
+  <section class="bg-ink">
+    <div class="wrap">
+      <div class="grid gap-px bg-white/15 lg:grid-cols-2">
+      <article id="vip-tafel" class="scroll-mt-16 bg-ink py-16 sm:py-20 lg:pr-12">
+        <h2 class="display display-xl">VIP-tafel</h2>
+        <p class="mt-5 border-y border-white/20 py-5">
+          <span class="display text-4xl text-magenta-hot">€ 200</span>
+          <span class="mt-1 block text-paper/75">voor 4 tot 6 personen</span>
+        </p>
+        <h3 class="eyebrow mt-8 text-paper/60">Inbegrepen</h3>
+        <ul class="mt-2">
+          <li class="flex gap-4 border-b border-white/15 py-3"><span class="text-magenta-hot" aria-hidden="true">—</span>Fles sterke drank</li>
+          <li class="flex gap-4 border-b border-white/15 py-3"><span class="text-magenta-hot" aria-hidden="true">—</span>Fles fris</li>
+          <li class="flex gap-4 border-b border-white/15 py-3"><span class="text-magenta-hot" aria-hidden="true">—</span>Fles bubbels</li>
+          <li class="flex gap-4 border-b border-white/15 py-3"><span class="text-magenta-hot" aria-hidden="true">—</span>Gratis toiletgebruik</li>
+        </ul>
+        <p class="mt-5 text-sm text-paper/65">Je betaalt vooraf via een betaalverzoek. Met Oud &amp; Nieuw zijn er geen VIP-tafels.</p>
+        <a href="#aanvragen" class="btn-primary mt-8" data-boek="VIP-tafel">Boek een VIP-tafel</a>
+      </article>
+
+      <article id="vriendenarrangement" class="scroll-mt-16 bg-ink py-16 sm:py-20 lg:pl-12">
+        <h2 class="display display-xl">Vriendenarrangement</h2>
+        <p class="mt-5 border-y border-white/20 py-5">
+          <span class="display text-4xl text-magenta-hot">€ 400</span>
+          <span class="mt-1 block text-paper/75">voor minimaal 10 personen</span>
+        </p>
+        <h3 class="eyebrow mt-8 text-paper/60">Inbegrepen</h3>
+        <ul class="mt-2">
+          <li class="flex gap-4 border-b border-white/15 py-3"><span class="text-magenta-hot" aria-hidden="true">—</span>100 consumpties</li>
+          <li class="flex gap-4 border-b border-white/15 py-3"><span class="text-magenta-hot" aria-hidden="true">—</span>Een fles shotjes</li>
+          <li class="flex gap-4 border-b border-white/15 py-3"><span class="text-magenta-hot" aria-hidden="true">—</span>Gratis toiletgebruik</li>
+        </ul>
+        <p class="mt-5 text-sm text-paper/65">
+          Elke extra persoon: € 35, inclusief 10 extra consumpties. Je betaalt vooraf via een betaalverzoek.
+        </p>
+        <a href="#aanvragen" class="btn-secondary mt-8 text-paper" data-boek="Vriendenarrangement">Vraag het Vriendenarrangement aan</a>
+      </article>
       </div>
     </div>
   </section>
 
-  {/* DE VRIJGEZELLEN-EDITIE — variant van de VIP-tafel, zelfde prijs, zelfde boeking.
-      Geen apart product: het formulierveld "gelegenheid: vrijgezellenfeest" is het signaal voor het ritueel. */}
-  <section class="bg-magenta text-white">
+  {/* 4. VRIJGEZELLEN-EDITIE (§10) */}
+  <section id="vrijgezellen" class="scroll-mt-16 bg-magenta text-white">
     <div class="wrap grid gap-10 py-20 sm:py-24 lg:grid-cols-12">
       <div class="lg:col-span-6">
-        <p class="eyebrow">De vrijgezellen-editie</p>
-        <h3 class="display display-xl mt-5">Vrijgezellenfeest? Dit is jullie thuisbasis.</h3>
-        <p class="mt-8 max-w-lg text-lg text-white/90">
-          Vijftig kroegen en één missie — dan wil je geen startpunt, maar een thuisbasis. Boek de VIP-tafel als vaste
-          stek van je vrijgezellenfeest: begin bij ons, verover de straat, en kom terug wanneer je wilt. Jullie tafel
-          blijft de hele avond staan, jullie tegoed staat op de bar te wachten.
+        <p class="eyebrow">Vrijgezellenfeest</p>
+        <h2 class="display display-xl mt-3">De Vrijgezellen-editie</h2>
+        <p class="mt-6 text-lg text-white/90">
+          Jullie komen gewoon gezellig langs, zonder tafel. Meld je groep vooraf aan. Dat kan op twee manieren:
         </p>
+        <ul class="mt-6 grid gap-4 sm:grid-cols-2">
+          <li class="border-2 border-white p-5">
+            <p class="display text-3xl">Gratis</p>
+            <p class="mt-1">aanmelden</p>
+          </li>
+          <li class="border-2 border-white p-5">
+            <p class="display text-3xl">€ 7 <span class="text-lg">p.p.</span></p>
+            <p class="mt-1">inclusief 2 consumptiemunten</p>
+          </li>
+        </ul>
       </div>
       <div class="lg:col-span-5 lg:col-start-8 lg:self-end">
-        <p class="font-semibold">En de vrijgezel? Die krijgt de Costa-behandeling:</p>
-        <ol class="mt-4">
-          <li class="flex gap-5 border-t border-white/35 py-4"><span class="display text-3xl" aria-hidden="true">1</span><span>Een persoonlijke shout-out van de DJ, mét confettimoment — dit gebeurt áltijd, bij elke geboekte vrijgezellentafel</span></li>
-          <li class="flex gap-5 border-t border-white/35 py-4"><span class="display text-3xl" aria-hidden="true">2</span><span>Welkomstshotje voor de hele groep — en eentje extra voor de vrijgezel</span></li>
-          <li class="flex gap-5 border-y border-white/35 py-4"><span class="display text-3xl" aria-hidden="true">3</span><span>De vrijgezel tapt zijn of haar eerste biertje zélf, achter onze bar — camera's klaar</span></li>
-        </ol>
-        <a href="#aanvragen" class="btn-primary mt-8 !bg-ink hover:!bg-ink-2" data-boek="VIP-tafel" data-gelegenheid="Vrijgezellenfeest">Boek jullie thuisbasis</a>
+        <h3 class="font-semibold">Wat jullie krijgen</h3>
+        <ul class="mt-3">
+          <li class="flex gap-4 border-t border-white/35 py-3"><span aria-hidden="true">—</span>Een persoonlijke shout-out van de DJ</li>
+          <li class="flex gap-4 border-t border-white/35 py-3"><span aria-hidden="true">—</span>Een welkomstshot voor de groep, en één extra voor de vrijgezel</li>
+          <li class="flex gap-4 border-t border-white/35 py-3"><span aria-hidden="true">—</span>De vrijgezel tapt zelf het eerste biertje achter de bar</li>
+          <li class="flex gap-4 border-y border-white/35 py-3"><span aria-hidden="true">—</span>Er gaan camera's mee</li>
+        </ul>
+        <a href="#aanvragen" class="btn-primary mt-8 !bg-ink hover:!bg-ink-2" data-boek="Vrijgezellen-editie" data-gelegenheid="Vrijgezellenfeest">Meld je groep aan</a>
       </div>
     </div>
   </section>
 
-  {/* PRODUCT 3 — HELE ZAAK AFHUREN */}
+  {/* 5 – 7. SPORTTAFEL (§11), BIER & PIZZA (§12), HEEL COSTA (§13) */}
   <section class="bg-paper text-ink">
-    <div class="wrap grid gap-10 py-20 sm:py-28 lg:grid-cols-12">
-      <div class="lg:col-span-7">
-        <p class="eyebrow text-magenta">Heel Costa afhuren</p>
-        <h2 class="display display-xl mt-5">Heel Costa. Alleen voor jullie.</h2>
-      </div>
-      <div class="lg:col-span-5 lg:self-end">
-        <p class="text-lg text-ink/75">
-          Bedrijfsfeest, jubileum of een feest dat te groot is voor een zaaltje? Huur heel Café Costa af: de beste
-          feest-DJ's van het land, confettikanonnen en een team van 50 man dat één opdracht heeft — jullie avond
-          onvergetelijk maken. Capaciteit, invulling en prijs? Dat is maatwerk, en maatwerk begint met een gesprek.
+    <div class="wrap grid gap-10 py-20 sm:py-28 lg:grid-cols-3 lg:gap-8">
+      <article id="sporttafel" class="scroll-mt-20 border-t-2 border-ink pt-6">
+        <h2 class="display display-lg">Sporttafel</h2>
+        <p class="mt-4"><span class="display text-3xl text-magenta">€ 60</span></p>
+        <ul class="mt-4 border-t border-ink/20">
+          <li class="flex gap-4 border-b border-ink/20 py-2.5"><Fragment set:html={streep} />Inclusief 15 consumptiemunten</li>
+          <li class="flex gap-4 border-b border-ink/20 py-2.5"><Fragment set:html={streep} />Maximaal 4 personen</li>
+        </ul>
+        <a href="#aanvragen" class="btn-secondary mt-6" data-boek="Sporttafel">Reserveer een sporttafel</a>
+      </article>
+
+      <article id="bier-en-pizza" class="scroll-mt-20 border-t-2 border-ink pt-6">
+        <h2 class="display display-lg">Bier &amp; Pizza</h2>
+        <p class="mt-4"><span class="display text-3xl text-magenta">€ 19,50</span> <span class="text-ink/70">p.p.</span></p>
+        <ul class="mt-4 border-t border-ink/20">
+          <li class="flex gap-4 border-b border-ink/20 py-2.5"><Fragment set:html={streep} />Pizza van Pietza, onze buren met de houtoven</li>
+          <li class="flex gap-4 border-b border-ink/20 py-2.5"><Fragment set:html={streep} />Een halve liter bier</li>
+          <li class="flex gap-4 border-b border-ink/20 py-2.5"><Fragment set:html={streep} />Pizza tot 22:00</li>
+        </ul>
+        <a href="#aanvragen" class="btn-secondary mt-6" data-boek="Bier & Pizza">Vraag Bier &amp; Pizza aan</a>
+      </article>
+
+      <article id="heel-costa" class="scroll-mt-20 border-t-2 border-ink pt-6">
+        <h2 class="display display-lg">Heel Costa afhuren</h2>
+        <p class="mt-4 text-ink/75">
+          Wil je heel Café Costa voor jezelf? Dat kan op aanvraag. Vertel ons in het formulier wat je in gedachten hebt.
         </p>
-        <a href="#aanvragen" class="btn-primary mt-8" data-boek="Heel Costa">Plan een gesprek</a>
-      </div>
+        <a href="#aanvragen" class="btn-secondary mt-6" data-boek="Heel Costa">Vraag heel Costa aan</a>
+      </article>
     </div>
   </section>
 
-  {/* AANVRAAGFORMULIER — één formulier voor alle drie de producten (Netlify Forms) */}
+  {/* 8. AANVRAAGFORMULIER — Formspree → info@cafecosta.nl (terugval: Netlify Forms) */}
   <section id="aanvragen" class="scroll-mt-16 bg-ink">
-    <div class="wrap py-20 sm:py-28">
-      {/* Zo werkt het — drie stappen, vlak boven het formulier */}
-      <h2 class="display display-lg">Zo werkt het</h2>
-      <ol class="mt-6 grid border-t border-white/20 sm:grid-cols-3">
-        <li class="border-b border-white/20 py-6 sm:border-r sm:pr-6">
-          <span class="display text-3xl text-magenta-hot" aria-hidden="true">01</span>
-          <span class="mt-3 block text-lg">Vraag je datum aan via het formulier</span>
-        </li>
-        <li class="border-b border-white/20 py-6 sm:border-r sm:px-6">
-          <span class="display text-3xl text-magenta-hot" aria-hidden="true">02</span>
-          <span class="mt-3 block text-lg">Binnen 24 uur persoonlijke bevestiging</span>
-        </li>
-        <li class="border-b border-white/20 py-6 sm:pl-6">
-          <span class="display text-3xl text-magenta-hot" aria-hidden="true">03</span>
-          <span class="mt-3 block text-lg">Feesten — de rest regelen wij</span>
-        </li>
-      </ol>
+    <div class="wrap grid gap-12 py-20 sm:py-28 lg:grid-cols-12">
+      <div class="lg:col-span-4">
+        <h2 class="display display-xl">Zet je avond vast</h2>
+        <ol class="mt-8 border-t border-white/20">
+          <li class="flex gap-4 border-b border-white/20 py-4"><span class="display text-xl text-magenta-hot" aria-hidden="true">1</span>Vul het formulier in</li>
+          <li class="flex gap-4 border-b border-white/20 py-4"><span class="display text-xl text-magenta-hot" aria-hidden="true">2</span>Je krijgt binnen 24 uur een reactie</li>
+          <li class="flex gap-4 border-b border-white/20 py-4"><span class="display text-xl text-magenta-hot" aria-hidden="true">3</span>Moet je vooraf betalen? Dan krijg je een betaalverzoek</li>
+        </ol>
+      </div>
 
-      <div class="mt-20 grid gap-12 lg:grid-cols-12">
-        <div class="lg:col-span-4">
-          <h2 class="display display-xl">Zet je avond vast</h2>
-          <p class="mt-6 text-paper/70">Je hoort binnen 24 uur van ons — meestal veel sneller.</p>
+      <form {...formAttrs('groepen', '/bedankt')} class="space-y-6 lg:col-span-7 lg:col-start-6">
+        <FormVerborgen naam="groepen" />
+
+        <div>
+          <label for="keuze" class="label">Wat wil je aanvragen? *</label>
+          <select id="keuze" name="keuze" required class="input">
+            {keuzes.map((k) => <option value={k}>{k}</option>)}
+          </select>
         </div>
 
-        <form
-          name="boekingsaanvraag"
-          method="POST"
-          action="/bedankt"
-          data-netlify="true"
-          netlify-honeypot="bot-field"
-          class="space-y-6 lg:col-span-7 lg:col-start-6"
-        >
-          <input type="hidden" name="form-name" value="boekingsaanvraag" />
-          <p class="hidden" aria-hidden="true">
-            <label>Niet invullen als je een mens bent: <input name="bot-field" /></label>
-          </p>
+        <div>
+          <label for="naam" class="label">Naam *</label>
+          <input id="naam" name="naam" type="text" required autocomplete="name" class="input" />
+        </div>
 
+        <div class="grid gap-6 sm:grid-cols-2">
           <div>
-            <label for="wat" class="label">Wat wil je boeken?</label>
-            <select id="wat" name="wat-wil-je-boeken" required class="input">
-              <option value="Besloten ruimte">Besloten ruimte</option>
-              <option value="VIP-tafel">VIP-tafel</option>
-              <option value="Heel Costa">Heel Costa</option>
+            <label for="email" class="label">E-mail *</label>
+            <input id="email" name="email" type="email" required autocomplete="email" class="input" />
+          </div>
+          <div>
+            <label for="telefoon" class="label">Telefoon</label>
+            <input id="telefoon" name="telefoon" type="tel" autocomplete="tel" class="input" />
+          </div>
+        </div>
+
+        <div class="grid gap-6 sm:grid-cols-2">
+          <div>
+            <label for="datum" class="label">Gewenste datum *</label>
+            <input id="datum" name="gewenste-datum" type="date" required class="input" />
+          </div>
+          <div>
+            <label for="alternatieve-datum" class="label">Alternatieve datum</label>
+            <input id="alternatieve-datum" name="alternatieve-datum" type="date" class="input" />
+          </div>
+        </div>
+
+        <div class="grid gap-6 sm:grid-cols-2">
+          <div>
+            <label for="personen" class="label">Aantal personen *</label>
+            <input id="personen" name="aantal-personen" type="number" min="1" inputmode="numeric" required class="input" />
+          </div>
+          <div>
+            <label for="gelegenheid" class="label">Gelegenheid</label>
+            <select id="gelegenheid" name="gelegenheid" class="input">
+              <option value="Verjaardag">Verjaardag</option>
+              <option value="Vrijgezellenfeest">Vrijgezellenfeest</option>
+              <option value="Bedrijfsfeest">Bedrijfsfeest</option>
+              <option value="Anders">Anders</option>
             </select>
           </div>
+        </div>
 
-          <div>
-            <label for="naam" class="label">Naam</label>
-            <input id="naam" name="naam" type="text" required autocomplete="name" class="input" />
-          </div>
+        <div>
+          <label for="opmerkingen" class="label">Opmerkingen</label>
+          <textarea id="opmerkingen" name="opmerkingen" rows="4" class="input"></textarea>
+        </div>
 
-          <div class="grid gap-6 sm:grid-cols-2">
-            <div>
-              <label for="email" class="label">E-mailadres</label>
-              <input id="email" name="email" type="email" required autocomplete="email" class="input" />
-            </div>
-            <div>
-              <label for="telefoon" class="label">Telefoonnummer</label>
-              <input id="telefoon" name="telefoon" type="tel" required autocomplete="tel" class="input" />
-              <p class="mt-1.5 text-xs text-paper/50">Zodat we kunnen bellen als dat sneller is.</p>
-            </div>
-          </div>
-
-          <div class="grid gap-6 sm:grid-cols-2">
-            <div>
-              <label for="datum" class="label">Gewenste datum</label>
-              <input id="datum" name="gewenste-datum" type="date" required class="input" />
-            </div>
-            <div>
-              <label for="reservedatum" class="label">Reservedatum <span class="normal-case tracking-normal text-paper/45">(optioneel)</span></label>
-              <input id="reservedatum" name="reservedatum" type="date" class="input" />
-            </div>
-          </div>
-
-          <div class="grid gap-6 sm:grid-cols-2">
-            <div>
-              <label for="personen" class="label">Aantal personen</label>
-              <input id="personen" name="aantal-personen" type="number" min="1" required class="input" />
-            </div>
-            <div>
-              <label for="gelegenheid" class="label">Gelegenheid</label>
-              <select id="gelegenheid" name="gelegenheid" required class="input">
-                <option value="Verjaardag">Verjaardag</option>
-                <option value="Vrijgezellenfeest">Vrijgezellenfeest</option>
-                <option value="Bedrijfsfeest">Bedrijfsfeest</option>
-                <option value="Anders">Anders</option>
-              </select>
-            </div>
-          </div>
-
-          <div>
-            <label for="opmerkingen" class="label">Opmerkingen <span class="normal-case tracking-normal text-paper/45">(optioneel)</span></label>
-            <textarea id="opmerkingen" name="opmerkingen" rows="4" class="input"></textarea>
-          </div>
-
-          <button type="submit" class="btn-primary w-full">Verstuur je aanvraag</button>
-        </form>
-      </div>
+        <p class="text-sm text-paper/55">* verplicht</p>
+        <button type="submit" class="btn-primary w-full">Verstuur je aanvraag</button>
+      </form>
     </div>
   </section>
 
-  {/* VEELGESTELDE VRAGEN */}
+  {/* 9. VEELGESTELDE VRAGEN */}
   <section class="bg-paper text-ink">
     <div class="wrap grid gap-10 py-20 sm:py-28 lg:grid-cols-12">
-      <h2 class="display display-lg lg:col-span-4">Veelgestelde vragen</h2>
+      <h2 class="display display-xl lg:col-span-4">Veelgestelde vragen</h2>
       <div class="border-t border-ink lg:col-span-8">
         {
           faq.map((item) => (
             <details class="group border-b border-ink/20 py-5">
               <summary class="flex cursor-pointer list-none items-center justify-between gap-6 text-lg font-semibold [&::-webkit-details-marker]:hidden">
                 {item.q}
-                <span class="display text-3xl text-magenta transition-transform group-open:rotate-45" aria-hidden="true">+</span>
+                <span class="display text-2xl text-magenta transition-transform group-open:rotate-45" aria-hidden="true">+</span>
               </summary>
-              <p class="mt-3 max-w-2xl text-ink/75">{item.a}</p>
+              <p class="mt-3 text-ink/75">{item.a}</p>
             </details>
           ))
         }
@@ -383,13 +461,13 @@ const faq = [
     </div>
   </section>
 
-  {/* Sticky CTA op mobiel — verschijnt zodra de bezoeker voorbij de hero scrolt,
+{/* Sticky CTA op mobiel — verschijnt zodra de bezoeker voorbij de hero scrolt,
       verdwijnt zodra het formulier in beeld is (anders bedekt hij de verstuurknop) */}
   <div
     id="sticky-cta"
     class="fixed inset-x-0 bottom-0 z-40 hidden border-t border-white/15 bg-ink/95 p-3 backdrop-blur-md sm:!hidden"
   >
-    <a href="#aanvragen" class="btn-primary w-full !py-3.5" data-boek="Besloten ruimte">Vraag je datum aan</a>
+    <a href="#aanvragen" class="btn-primary w-full !py-3.5" data-boek="Cafeetje eerste verdieping">Vraag het cafeetje aan</a>
   </div>
 
   {/* Foto-lightbox met doorbladeren — vergroot op de site, weg te klikken */}
@@ -398,7 +476,7 @@ const faq = [
     class="fixed inset-0 z-50 hidden items-center justify-center bg-ink/95 p-4 sm:p-8"
     role="dialog"
     aria-modal="true"
-    aria-label="Foto's van de besloten ruimte"
+    aria-label="Foto's van het cafeetje op de eerste verdieping"
   >
     <button
       type="button"
@@ -438,7 +516,7 @@ const faq = [
 
 <script>
   // Boek-knoppen vullen alvast de juiste keuze(s) in het formulier in
-  const select = document.getElementById('wat') as HTMLSelectElement | null;
+  const select = document.getElementById('keuze') as HTMLSelectElement | null;
   const gelegenheid = document.getElementById('gelegenheid') as HTMLSelectElement | null;
   document.querySelectorAll<HTMLAnchorElement>('a[data-boek]').forEach((btn) => {
     btn.addEventListener('click', () => {

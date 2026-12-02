@@ -1,0 +1,17 @@
+---
+/**
+ * Verborgen velden voor elk formulier: honeypot `_gotcha` (Formspree én Netlify)
+ * en — alleen bij de Netlify-terugval — het verplichte `form-name`.
+ */
+import { FORMSPREE } from '../data/site';
+interface Props {
+  naam: keyof typeof FORMSPREE;
+}
+const { naam } = Astro.props;
+---
+
+{!FORMSPREE[naam] && <input type="hidden" name="form-name" value={naam} />}
+<p class="hidden" aria-hidden="true">
+  <label>Niet invullen: <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" /></label>
+</p>
+<p data-form-melding role="status" class="hidden"></p>

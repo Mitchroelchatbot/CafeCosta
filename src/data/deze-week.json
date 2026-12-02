@@ -1,27 +1,13 @@
 {
   "_instructie": [
-    "== DEZE WEEK BIJWERKEN — elke maandag, VOOR de Instagram-post ==",
-    "DE POSTER: vervang het bestand public/deze-week/programma.jpg door de nieuwe weekposter.",
-    "  Houd EXACT dezelfde bestandsnaam (programma.jpg) — dan verschijnt hij automatisch op de site.",
-    "  Staand formaat (4:5, bijv. 1080x1350) is prima; dat is precies je Instagram-poster.",
-    "",
-    "DE TEKST (aanrader, kost 2 min): zet per dag kort neer wat de poster laat zien.",
-    "  Dit is wat Google leest en wat mensen zien als de afbeelding niet laadt.",
-    "  Acties (zoals '4 bier € 10') horen HIER, niet in de vaste programmateksten verderop.",
-    "  Een dag geen programma? Maak de regel leeg: \"\" — die dag verdwijnt dan.",
-    "",
-    "Zet in 'weekLabel' eventueel de datums, bijv. 'wo 8 t/m za 11 juli'. Opslaan, committen, deployen.",
-    "De site is de bron, Instagram is de megafoon."
+    "== WEEKPROGRAMMA BIJWERKEN — elke maandag ==",
+    "Vervang public/deze-week/programma.jpg door de nieuwe weekposter (zelfde bestandsnaam).",
+    "Zet in 'bronFileId' iets unieks voor deze poster (bv. het Drive-bestands-ID of 'wk-49'):",
+    "  daaraan ziet de site dat er een nieuwe poster is, en toont hij de popup opnieuw.",
+    "'weekLabel' is alleen voor jezelf; het komt niet op de site.",
+    "Geen datums of acties in de sitetekst zetten: de poster is de bron."
   ],
   "poster": "/deze-week/programma.jpg",
   "bronFileId": "chat-upload-wk-48",
-  "posterAlt": "Weekprogramma van Café Costa: woensdag Costa's Game Nights, donderdag International Student Night met DJ Mitch Official, vrijdag Blackfridayy met Mister Costa (Blikfriday: Stëlz € 4), zaterdag XXL Saturday met DJ Riva Soul en PSV – Go Ahead Eagles om 18:45. Woensdag t/m vrijdag open vanaf 19:00, zaterdag vanaf 16:00.",
-  "weekLabel": "wo 25 t/m za 28 november",
-  "dagen": {
-    "wo": "Costa's Game Nights + live Champions League. Open vanaf 19:00",
-    "do": "International Student Night met DJ Mitch Official. Open vanaf 19:00",
-    "vr": "Blackfridayy met Mister Costa — Blikfriday: Stëlz € 4. Open vanaf 19:00",
-    "za": "XXL Saturday met DJ Riva Soul + PSV – Go Ahead Eagles op groot scherm (18:45). Open vanaf 16:00",
-    "zo": ""
-  }
+  "weekLabel": "wo 25 t/m za 28 november"
 }

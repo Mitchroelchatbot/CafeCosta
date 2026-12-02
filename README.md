@@ -3,16 +3,23 @@
 Statische site gebouwd met [Astro](https://astro.build) + Tailwind CSS, gehost op Netlify.
 De bronteksten staan in `content/` (de vier contentdocumenten + BOUWPROMPT.md).
 
-## Wekelijkse update (5 minuten)
+## Bron van alle teksten: FACTSHEET.md
 
-Het "Deze week"-blok op `/agenda` leest uit **`src/data/deze-week.json`**:
+Elk feit op de site (prijs, tijd, capaciteit, naam, claim) komt uit **`FACTSHEET.md`** in de root.
+Staat iets daar niet in, dan komt het niet op de site. Centrale gegevens (adres, e-mail,
+openingstijden, socials, formulier-ID's) staan in `src/data/site.ts`.
 
-1. Open het bestand, vul per dag één regel in (lege regel `""` = dag verbergen).
-2. Commit en push — Netlify deployt automatisch.
-3. Dán pas de Instagram-post maken. De site is de bron, Instagram is de megafoon.
+## Wekelijkse update
 
-Specials (artiesten, themafeesten, oud & nieuw) gaan in **`src/data/specials.json`** —
-lege lijst = sectie onzichtbaar. Instructies staan bovenin beide bestanden.
+Het weekprogramma staat op één plek: de component `src/components/Weekprogramma.astro`
+(bron: `src/data/deze-week.json`).
+
+1. Vervang `public/deze-week/programma.jpg` door de nieuwe poster (zelfde bestandsnaam).
+2. Zet in `deze-week.json` een nieuwe `bronFileId` (dan verschijnt de popup opnieuw).
+3. Commit en push. Netlify deployt automatisch.
+
+Geen datums of acties in de sitetekst: de poster is de bron.
+Events (zoals Oud & Nieuw) staan in `src/data/specials.json`.
 
 ## Lokaal draaien
 
@@ -33,14 +40,19 @@ npm run build    # productie-build naar dist/
   `shopEmbed`, of zet een directe shoplink in `shopUrl`. Zolang beide leeg zijn toont `/tickets` een
   "wordt gekoppeld"-melding — **niet live zetten zo.**
 
-## Formulieren (Netlify Forms)
+## Formulieren (Formspree → info@cafecosta.nl)
 
-- `boekingsaanvraag` op `/groepen` → bevestigingspagina `/bedankt`
-- `sollicitatie` op `/over` → bevestigingspagina `/gesolliciteerd`
+Drie formulieren: `groepen` (/groepen), `sollicitatie` (/werken-bij, met foto-uploads) en `contact` (/contact).
+Alle drie met honeypot `_gotcha` en de bevestiging "Dank je! We nemen zo snel mogelijk contact met je op."
 
-**Na de eerste deploy instellen in de Netlify-UI** (Site → Forms → Notifications):
-e-mailnotificatie voor beide formulieren naar het boekingsadres (mitch@…).
-Het adres staat bewust nérgens in de code of HTML.
+1. Maak in Formspree per formulier een form aan dat naar info@cafecosta.nl mailt.
+2. Zet de ID's (het stuk na `https://formspree.io/f/`) in `FORMSPREE` in `src/data/site.ts`.
+3. Een leeg ID = dat formulier valt terug op **Netlify Forms**, zodat het altijd werkt.
+   Stel dan in Netlify (Forms → Notifications) een e-mailnotificatie naar info@cafecosta.nl in.
+4. Bestandsuploads (sollicitatie) werken bij Formspree alleen op een betaald plan. Op het gratis plan:
+   laat het `sollicitatie`-ID leeg, dan regelt Netlify Forms de uploads.
+
+De privacyverklaring noemt automatisch de juiste verwerker (Formspree, Netlify of beide).
 
 ## Nog openstaand (content)
 
@@ -48,9 +60,6 @@ Het adres staat bewust nérgens in de code of HTML.
 - [ ] Foto's besloten ruimte in vol bedrijf → vervangen max. 2 van de huidige lege-ruimte-foto's (TODO in `src/pages/groepen.astro`)
 - [ ] Foto van een volle VIP-tafel met flessen → VIP-sectie op `/groepen` heeft nog geen beeld
 - [ ] Liggende (16:9) dagposters voor donderdag/vrijdag/zaterdag → nu tekstblokken zonder beeld
-- [ ] Foto Gert-Jan & Mitch samen in de zaak → placeholder op `/over` (zoek op TODO)
-- [ ] FAQ-antwoord "Kunnen we ook eten regelen?" → item staat klaar in `src/pages/groepen.astro` (TODO)
-- [ ] Personeelsfeesten / flexibele roosters vermelden bij "Werken bij"? → TODO in `src/pages/over.astro`
 - [ ] TikTok-URL checken in `src/data/site.ts` (Instagram/Facebook zijn geverifieerd)
 - [ ] Exacte logokleuren samplen zodra `costa-logo-web.png` er is (TODO in `src/styles/global.css`)
 - [ ] Drie Google-reviewquotes voor de homepage (optioneel)
@@ -60,6 +69,6 @@ Het adres staat bewust nérgens in de code of HTML.
 1. Deploy naar Netlify preview-URL — bestaande site/DNS nog niet aanraken
 2. Testronde op een echte telefoon: alle pagina's, beide formulieren met proefinzending, redirects
 3. Pas na geslaagde proefboeking: domein cafecosta.nl omzetten naar Netlify
-4. Na livegang: /tickets-redirect checken, mailadres nergens openbaar, Google Search Console aanmelden met `https://cafecosta.nl/sitemap-index.xml`
+4. Na livegang: /tickets-redirect checken, Google Search Console aanmelden met `https://cafecosta.nl/sitemap-index.xml`
 
-Analytics: privacyvriendelijk en cookieloos houden (Netlify Analytics aanzetten in de Netlify-UI, of Plausible) — dan is er geen cookiebanner nodig.
+Statistieken: er wordt nu niets gemeten. Komt er analytics bij, pas dan eerst `src/pages/privacy.astro` aan.
