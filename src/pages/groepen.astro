@@ -372,6 +372,7 @@ const streep = '<span class="text-magenta" aria-hidden="true">—</span>';
           <li class="flex gap-4 border-y border-white/35 py-3"><span aria-hidden="true">—</span>Er gaan camera's mee</li>
         </ul>
         <a href="#aanvragen" class="btn-primary mt-8 !bg-ink hover:!bg-ink-2" data-boek="Vrijgezellen-editie" data-gelegenheid="Vrijgezellenfeest">Meld je groep aan</a>
+        <a href="/vrijgezellen" class="mt-4 block font-semibold underline underline-offset-4 hover:text-ink">Alles over de vrijgezellen-editie</a>
       </div>
     </div>
   </section>
@@ -571,6 +572,13 @@ const streep = '<span class="text-magenta" aria-hidden="true">—</span>';
       if (gelegenheid && btn.dataset.gelegenheid) gelegenheid.value = btn.dataset.gelegenheid;
     });
   });
+
+  // Links van andere pagina's (bv. /vrijgezellen) geven de keuze mee: /groepen?boek=...&gelegenheid=...#aanvragen
+  const params = new URLSearchParams(location.search);
+  const boek = params.get('boek');
+  const gel = params.get('gelegenheid');
+  if (select && boek && [...select.options].some((o) => o.value === boek)) select.value = boek;
+  if (gelegenheid && gel && [...gelegenheid.options].some((o) => o.value === gel)) gelegenheid.value = gel;
 
   // Sticky CTA op mobiel: tonen voorbij de hero, verbergen zodra het formulier in beeld is
   const stickyCta = document.getElementById('sticky-cta');

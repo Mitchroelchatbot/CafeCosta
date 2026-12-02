@@ -60,6 +60,7 @@ ${events.length ? `\n## Events\n\n${events.join('\n')}\n` : ''}
 - [Agenda](${u}/agenda): weekprogramma, vaste avonden en openingstijden
 - [International Student Night](${u}/international-student-night): maandelijkse internationale studentenavond (Engelstalig)
 - [Groepen](${u}/groepen): het cafeetje, arrangementen, prijzen en veelgestelde vragen
+- [Vrijgezellen](${u}/vrijgezellen): vrijgezellenfeest bij Costa, aanmelden en wat je krijgt
 - [Tickets](${u}/tickets): tickets voor events
 - [Over Costa](${u}/over): het verhaal en de awards
 - [Werken bij](${u}/werken-bij): vacatures voor barpersoneel, runners en shiftmanagers
