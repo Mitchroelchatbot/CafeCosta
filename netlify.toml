@@ -47,11 +47,8 @@
   to = "/werken-bij"
   status = 301
 
-# Overige oude paden → home. Geen force: bestaande pagina's en assets gaan altijd voor.
-[[redirects]]
-  from = "/*"
-  to = "/"
-  status = 301
+# Overige onbekende paden krijgen de 404-pagina (src/pages/404.astro), geen doorverwijzing naar home:
+# een doorverwijzing naar home ziet Google als "soft 404".
 
 # ── Headers ──
 

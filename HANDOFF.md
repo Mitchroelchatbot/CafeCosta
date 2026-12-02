@@ -106,7 +106,8 @@ Overdracht naar een nieuw Claude-account. Lees dit eerst, daarna `FACTSHEET.md` 
 - **Weekprogramma via Drive:** gebouwd (build-script + nachtelijke build). Werkt pas volledig
   automatisch zodra Netlify gekoppeld is en `BUILD_HOOK_URL` is ingesteld.
 - **Netlify:**
-  - Het project "cafecosta" bestaat, maar de repo is er nog niet aan gekoppeld.
+  - Het project "cafecosta" is gekoppeld aan de repo (cafecosta.netlify.app). Controleer dat de
+    production branch de actuele werkbranch is.
   - Stappen: repo koppelen, build `npm run build` met publish `dist`, formuliernotificaties
     instellen, een build hook aanmaken en als `BUILD_HOOK_URL` zetten (nachtelijke build voor de
     weekposter), en de Ticketapp-shop testen op een echte telefoon. Pas daarna DNS omzetten.

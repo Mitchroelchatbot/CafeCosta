@@ -1,0 +1,23 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base
+  title="Pagina niet gevonden | Café Costa Eindhoven"
+  description="Deze pagina bestaat niet (meer). Kijk in de agenda, boek iets voor je groep of koop je tickets."
+>
+  <section class="flex min-h-svh flex-col justify-center bg-ink pt-16 text-white">
+    <div class="wrap py-20">
+      <p class="eyebrow">404</p>
+      <h1 class="display display-hero mt-4">Deze pagina is al naar huis</h1>
+      <p class="mt-8 max-w-xl text-lg text-white/80">
+        De link klopt niet meer, of de pagina is verhuisd. Het feest gaat gewoon door: kies hieronder waar je heen wilt.
+      </p>
+      <div class="mt-10 flex flex-col gap-3 sm:flex-row">
+        <a href="/" class="btn-primary">Naar de homepage</a>
+        <a href="/agenda" class="btn-secondary text-white">Bekijk de agenda</a>
+        <a href="/groepen" class="btn-secondary text-white">Met een groep komen</a>
+      </div>
+    </div>
+  </section>
+</Base>
