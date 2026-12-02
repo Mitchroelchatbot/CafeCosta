@@ -12,10 +12,10 @@ import sfeerTerras from '../assets/sfeer/sfeer-terras.jpg';
 
 // Vaste avonden (factsheet §4)
 const vasteAvonden = [
-  { dag: 'Wo', naam: 'Game Night', tekst: 'Gratis meespelen: darts, beerpong, XXL Jenga en meer' },
-  { dag: 'Do', naam: 'Studentenavond', tekst: 'Vaste actie: 3 Stëlz voor € 10' },
-  { dag: 'Vr & za', naam: 'Weekend', tekst: 'Elke week een ander programma' },
-  { dag: 'Zo', naam: 'PSV', tekst: 'Alleen open bij een PSV-wedstrijd' },
+  { dag: 'Wo', naam: 'Game Night', tekst: 'Darts, beerpong, XXL Jenga en meer. Meespelen is gratis' },
+  { dag: 'Do', naam: 'Studentenavond', tekst: '3 Stëlz voor € 10, en één keer per maand International Student Night' },
+  { dag: 'Vr & za', naam: 'Weekend', tekst: 'Elke week een ander programma. The place to be' },
+  { dag: 'Zo', naam: 'PSV', tekst: 'Open bij iedere PSV-wedstrijd, minimaal 2 uur voor de aftrap' },
 ];
 ---
 
@@ -49,8 +49,8 @@ const vasteAvonden = [
 
       <div class="mt-8 grid gap-8 border-t border-white/20 pt-6 lg:grid-cols-12 lg:items-end">
         <p class="max-w-xl text-lg text-paper/85 lg:col-span-6">
-          Midden op het Stratumseind, sinds 2002. Elke week een nieuw programma, en boven ons café een eigen cafeetje
-          voor je groep.
+          Sinds 2002 vieren we op het Stratumseind elke week feest, met een programma dat steeds anders is. Kom je met
+          een groep? Dan heb je het cafeetje op de eerste verdieping helemaal voor jezelf.
         </p>
         <div class="flex flex-col gap-3 sm:flex-row lg:col-span-6 lg:justify-end">
           <a href="/agenda" class="btn-primary">Bekijk het weekprogramma</a>
@@ -68,7 +68,7 @@ const vasteAvonden = [
       'Het cafeetje op de eerste verdieping',
       'Game Night op woensdag',
       'Studentenavond op donderdag',
-      'PSV centraal',
+      'Iedere PSV-wedstrijd live',
     ]}
   />
 
@@ -90,7 +90,8 @@ const vasteAvonden = [
           <p class="eyebrow text-magenta">De verborgen parel</p>
           <h2 class="display display-xl mt-3">Het cafeetje op de eerste verdieping</h2>
           <p class="mt-5 text-lg text-ink/75">
-            Je eigen besloten feest, boven ons café. Je betaalt geen zaalhuur, alleen een minimale barbesteding.
+            Vier je verjaardag, vrijgezellenfeest of bedrijfsfeest in je eigen besloten cafeetje, één verdieping boven
+            het café. Zaalhuur betaal je niet: je spreekt alleen een minimale barbesteding af.
           </p>
           <ul class="mt-6 border-t border-ink/20">
             <li class="flex gap-4 border-b border-ink/20 py-3"><span class="text-magenta" aria-hidden="true">—</span>20 tot 60 personen</li>
@@ -111,8 +112,8 @@ const vasteAvonden = [
         <div class="lg:col-span-6">
           <h2 class="display display-xl">Deze week bij Costa</h2>
           <p class="mt-6 text-lg text-paper/75">
-            Vrijdag en zaterdag is Costa the place to be, met elke week een ander programma. Wat er deze week op de
-            planning staat, zie je op het weekprogramma.
+            In het weekend is Costa the place to be, met elke week een ander programma. Check het weekprogramma voor
+            de DJ's en acties van deze week.
           </p>
 
           <h3 class="eyebrow mt-10 text-paper/60">Vaste avonden</h3>
@@ -141,11 +142,15 @@ const vasteAvonden = [
     <div class="wrap grid gap-10 py-20 sm:py-28 lg:grid-cols-12 lg:items-center">
       <div class="lg:col-span-5">
         <p class="eyebrow text-magenta">Sport</p>
-        <h2 class="display display-xl mt-3">PSV staat centraal</h2>
+        <h2 class="display display-xl mt-3">Iedere PSV-wedstrijd live</h2>
+        <p class="mt-6 text-lg text-ink/75">
+          Speelt PSV? Dan kijk je bij Costa, samen met de hele zaak. Ook voor de andere grote voetbalwedstrijden zit je
+          hier goed.
+        </p>
         <ul class="mt-6 border-t border-ink/20 text-lg">
-          <li class="flex gap-4 border-b border-ink/20 py-3"><span class="text-magenta" aria-hidden="true">—</span>8 schermen binnen en buiten, waarvan 2 hele grote schermen binnen</li>
-          <li class="flex gap-4 border-b border-ink/20 py-3"><span class="text-magenta" aria-hidden="true">—</span>PSV staat centraal, verder vooral voetbal</li>
-          <li class="flex gap-4 border-b border-ink/20 py-3"><span class="text-magenta" aria-hidden="true">—</span>Overdekt, verwarmd terras met schermen</li>
+          <li class="flex gap-4 border-b border-ink/20 py-3"><span class="text-magenta" aria-hidden="true">—</span>Schermen genoeg: 8 binnen en buiten</li>
+          <li class="flex gap-4 border-b border-ink/20 py-3"><span class="text-magenta" aria-hidden="true">—</span>2 XXL-schermen binnen</li>
+          <li class="flex gap-4 border-b border-ink/20 py-3"><span class="text-magenta" aria-hidden="true">—</span>Overdekt en verwarmd terras, ook met schermen</li>
         </ul>
         <a href="/groepen#sporttafel" class="btn-secondary mt-8">Reserveer een sporttafel</a>
       </div>
@@ -177,7 +182,7 @@ const vasteAvonden = [
       </h2>
       <div class="lg:col-span-4 lg:col-start-9">
         <p class="text-lg text-paper/85">
-          Een feestcafé in zomerse sferen, met een enthousiast team achter de bar.
+          Zomerse sferen, een enthousiast team en elke week een nieuw programma: daar draait het om bij Costa.
         </p>
         <a href="/over" class="btn-secondary mt-6 text-paper">Over Costa</a>
       </div>

@@ -33,10 +33,10 @@ export const OPENINGSTIJDEN = [
   { dag: 'Donderdag', tijd: '19:00 – 02:00' },
   { dag: 'Vrijdag', tijd: '19:00 – 04:00' },
   { dag: 'Zaterdag', tijd: '19:00 – 04:00' },
-  { dag: 'Zondag', tijd: 'Alleen bij een PSV-wedstrijd' },
+  { dag: 'Zondag', tijd: 'Bij iedere PSV-wedstrijd' },
 ];
 export const OPENINGSTIJDEN_NOOT =
-  'Speelt PSV op zaterdag of zondag? Dan zijn we minimaal 2 uur vóór de aftrap open. Afwijkingen staan in het weekprogramma en op Instagram en Facebook.';
+  'Speelt PSV in het weekend? Dan gaan de deuren minimaal 2 uur voor de aftrap open. Afwijkende tijden zie je in het weekprogramma en op Instagram en Facebook.';
 
 // Formulieren (factsheet §17): Formspree → info@cafecosta.nl.
 // Vul per formulier het Formspree-ID in (het stuk na https://formspree.io/f/).

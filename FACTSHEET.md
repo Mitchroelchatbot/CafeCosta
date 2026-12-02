@@ -61,7 +61,7 @@ Actuele afwijkingen staan in het weekprogramma en op Instagram/Facebook.
 ## 4. Vaste avonden
 
 - **Woensdag – Game Night.** Gratis meespelen: darts, beerpong, XXL Jenga, borrelkrokodil, sjoelen, dobbelen, bord- en kaartspellen.
-- **Donderdag – Studentenavond.** Vaste actie: 3 Stëlz voor €10.
+- **Donderdag – Studentenavond.** Vaste actie: 3 Stëlz voor €10. Eén keer per maand: International Student Night.
 - **Vrijdag & zaterdag – geen vaste naam.** Wisselend programma (DJ's, thema's, acties), zie weekprogramma. Boodschap: dít is the place to be in het weekend.
 - **Zondag – alleen open bij PSV.**
 

@@ -56,7 +56,7 @@ const faq = [
   },
   {
     q: 'Wat als we minder dan € 600 drinken?',
-    a: 'Dan krijg je niets terug: € 600 is de minimale afname voor het besloten afhuren van het cafeetje.',
+    a: 'Wat overblijft krijg je niet terug, want € 600 is de minimale afname voor het besloten afhuren van het cafeetje.',
   },
   {
     q: 'En als we meer drinken?',
@@ -80,7 +80,7 @@ const faq = [
   },
   {
     q: 'Vanaf welke leeftijd ben je welkom?',
-    a: 'Café Costa is 18+.',
+    a: 'Je bent welkom vanaf 18 jaar.',
   },
 ];
 
@@ -148,8 +148,8 @@ const streep = '<span class="text-magenta" aria-hidden="true">—</span>';
           <h2 class="display display-xl mt-3">Het cafeetje op de eerste verdieping</h2>
         </div>
         <p class="text-lg text-ink/75 lg:col-span-6 lg:pt-6">
-          Boven ons café ligt het cafeetje: je eigen besloten feest voor 20 tot 60 personen. Je betaalt geen zaalhuur,
-          alleen een minimale barbesteding van € 600.
+          Op de eerste verdieping, net boven het café, ligt onze verborgen parel. Hier vier je met 20 tot 60 personen
+          je eigen besloten feest. Zaalhuur betaal je niet: je spreekt alleen een minimale barbesteding van € 600 af.
         </p>
       </div>
 
@@ -196,11 +196,11 @@ const streep = '<span class="text-magenta" aria-hidden="true">—</span>';
           </li>
         </ol>
         <p class="mt-6 text-sm text-paper/70">
-          Minder gedronken? Dan krijg je niets terug: € 600 is de minimale afname voor het besloten afhuren.
+          Blijft er tegoed over? Dat krijg je niet terug, want € 600 is de minimale afname voor het besloten afhuren.
         </p>
         <p class="mt-4 text-paper/85">
-          Bijna altijd maken we afspraken op maat. Bijvoorbeeld alleen bier, fris en wijn, een maximumbedrag, of
-          afkopen.
+          Liever iets anders? Bijna altijd maken we afspraken op maat, zoals alleen bier, fris en wijn, een
+          maximumbedrag of afkopen.
         </p>
       </div>
 
@@ -230,7 +230,7 @@ const streep = '<span class="text-magenta" aria-hidden="true">—</span>';
               {[
                 'DJ-booth',
                 'Lichtshow',
-                'Muziekcomputer, bediend door de barman',
+                'Muziekcomputer, de barman regelt je muziek',
                 'Beamer',
                 'Airco',
                 'Kapstokken',
@@ -262,6 +262,7 @@ const streep = '<span class="text-magenta" aria-hidden="true">—</span>';
       <div class="grid gap-px bg-white/15 lg:grid-cols-2">
       <article id="vip-tafel" class="scroll-mt-16 bg-ink py-16 sm:py-20 lg:pr-12">
         <h2 class="display display-xl">VIP-tafel</h2>
+        <p class="mt-4 text-paper/75">Met een kleine groep midden in het feest, met je eigen flessen op tafel.</p>
         <p class="mt-5 border-y border-white/20 py-5">
           <span class="display text-4xl text-magenta-hot">€ 200</span>
           <span class="mt-1 block text-paper/75">voor 4 tot 6 personen</span>
@@ -279,6 +280,7 @@ const streep = '<span class="text-magenta" aria-hidden="true">—</span>';
 
       <article id="vriendenarrangement" class="scroll-mt-16 bg-ink py-16 sm:py-20 lg:pl-12">
         <h2 class="display display-xl">Vriendenarrangement</h2>
+        <p class="mt-4 text-paper/75">Met een flinke vriendengroep op stap? Dan regel je alles in één keer.</p>
         <p class="mt-5 border-y border-white/20 py-5">
           <span class="display text-4xl text-magenta-hot">€ 400</span>
           <span class="mt-1 block text-paper/75">voor minimaal 10 personen</span>
@@ -305,7 +307,8 @@ const streep = '<span class="text-magenta" aria-hidden="true">—</span>';
         <p class="eyebrow">Vrijgezellenfeest</p>
         <h2 class="display display-xl mt-3">De Vrijgezellen-editie</h2>
         <p class="mt-6 text-lg text-white/90">
-          Jullie komen gewoon gezellig langs, zonder tafel. Meld je groep vooraf aan. Dat kan op twee manieren:
+          Gaat er iemand trouwen? Kom met de hele groep langs, een tafel heb je niet nodig. Meld je groep wel vooraf
+          aan, dat kan op twee manieren:
         </p>
         <ul class="mt-6 grid gap-4 sm:grid-cols-2">
           <li class="border-2 border-white p-5">
@@ -336,6 +339,7 @@ const streep = '<span class="text-magenta" aria-hidden="true">—</span>';
     <div class="wrap grid gap-10 py-20 sm:py-28 lg:grid-cols-3 lg:gap-8">
       <article id="sporttafel" class="scroll-mt-20 border-t-2 border-ink pt-6">
         <h2 class="display display-lg">Sporttafel</h2>
+        <p class="mt-3 text-ink/75">Met je vrienden de wedstrijd kijken, de munten al op zak.</p>
         <p class="mt-4"><span class="display text-3xl text-magenta">€ 60</span></p>
         <ul class="mt-4 border-t border-ink/20">
           <li class="flex gap-4 border-b border-ink/20 py-2.5"><Fragment set:html={streep} />Inclusief 15 consumptiemunten</li>
@@ -346,6 +350,7 @@ const streep = '<span class="text-magenta" aria-hidden="true">—</span>';
 
       <article id="bier-en-pizza" class="scroll-mt-20 border-t-2 border-ink pt-6">
         <h2 class="display display-lg">Bier &amp; Pizza</h2>
+        <p class="mt-3 text-ink/75">Eerst lekker eten, dan het feest in.</p>
         <p class="mt-4"><span class="display text-3xl text-magenta">€ 19,50</span> <span class="text-ink/70">p.p.</span></p>
         <ul class="mt-4 border-t border-ink/20">
           <li class="flex gap-4 border-b border-ink/20 py-2.5"><Fragment set:html={streep} />Pizza van Pietza, onze buren met de houtoven</li>
