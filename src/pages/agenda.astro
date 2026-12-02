@@ -20,29 +20,95 @@ const badge =
 
 <Base
   title="Agenda | Café Costa Eindhoven, Stratumseind"
-  description="Het weekprogramma, de vaste avonden en de openingstijden van Café Costa op het Stratumseind in Eindhoven. Woensdag Game Night, donderdag Studentenavond, in het weekend elke week een ander programma."
+  description="Het weekprogramma, de events, de vaste avonden en de openingstijden van Café Costa op het Stratumseind in Eindhoven. Woensdag Game Night, donderdag Studentenavond, in het weekend elke week een ander programma."
   ogImage="/img/og-agenda.jpg"
 >
   {eventSchema && <script slot="head" type="application/ld+json" set:html={JSON.stringify(eventSchema)} />}
 
-  {/* PAGINAKOP + WEEKPROGRAMMA */}
+  {/* 1. WEEKPROGRAMMA — eerst wat er deze week gebeurt */}
   <section class="bg-ink pt-16">
     <div class="wrap pb-20 pt-14 sm:pb-28 sm:pt-20">
-      <h1 class="display display-hero text-paper">Agenda</h1>
-      <div class="mt-10 grid gap-10 border-t border-white/20 pt-10 lg:grid-cols-12 lg:items-start">
+      <div class="grid gap-10 lg:grid-cols-12 lg:items-start">
         <div class="lg:col-span-5">
-          <h2 class="display display-xl">Het weekprogramma</h2>
+          <p class="eyebrow text-magenta-hot">Agenda</p>
+          <h1 class="display display-hero mt-4 text-paper">Het weekprogramma</h1>
           <p class="mt-6 text-lg text-paper/75">
             Benieuwd wat er deze week gebeurt? Op het weekprogramma zie je per avond de DJ's, thema's en acties.
             Afwijkende openingstijden staan er ook op.
           </p>
+          {specials.length > 0 && (
+            <a href="#events" class="btn-secondary mt-8 text-paper">
+              {specials.length === 1 ? `Ook gepland: ${specials[0].titel}` : 'Bekijk de events'}
+            </a>
+          )}
         </div>
         <Weekprogramma eager class="max-w-md lg:col-span-6 lg:col-start-7" />
       </div>
     </div>
   </section>
 
-  {/* VASTE AVONDEN (factsheet §4) */}
+  {/* 2. EVENTS — alleen als er iets gepland staat; verdwijnen vanzelf na hun datum (bron: src/data/specials.json) */}
+  {
+    specials.length > 0 && (
+      <section id="events" class="scroll-mt-16 bg-magenta text-white">
+        <div class="wrap py-20 sm:py-28">
+          <h2 class="display display-xl">{specials.length === 1 ? 'Event' : 'Events'}</h2>
+          <div class:list={['mt-10 grid gap-6', specials.length > 1 && 'lg:grid-cols-2']}>
+            {specials.map((s) => (
+              <article class:list={['grid bg-ink text-paper', specials.length === 1 && 'lg:grid-cols-12']}>
+                {s.poster && (
+                  <button
+                    type="button"
+                    data-lightbox-src={s.poster}
+                    data-lightbox-alt={s.posterAlt ?? `Poster van ${s.titel}`}
+                    class:list={['ruimte-foto group relative block w-full cursor-zoom-in self-center overflow-hidden', specials.length === 1 && 'lg:col-span-7']}
+                    aria-label={`Vergroot de poster van ${s.titel}`}
+                  >
+                    <img
+                      src={s.poster}
+                      alt={s.posterAlt ?? `Poster van ${s.titel}`}
+                      loading="lazy"
+                      class="aspect-video w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                    />
+                    <span class="foto-badge" aria-hidden="true" set:html={badge} />
+                  </button>
+                )}
+                <div class:list={['flex flex-col p-6 sm:p-8', specials.length === 1 && (s.poster ? 'lg:col-span-5' : 'lg:col-span-12')]}>
+                  <p class="eyebrow text-magenta-hot">
+                    {datumFormat.format(new Date(`${s.datum}T12:00:00`))}
+                    {s.tijd && ` · vanaf ${s.tijd}`}
+                  </p>
+                  <h3 class="display display-lg mt-3">{s.titel}</h3>
+                  <p class="mt-4 text-paper/75">{s.tekst}</p>
+                  {s.details?.length && (
+                    <ul class="mt-6 border-t border-white/15 text-sm">
+                      {s.details.map((d) => (
+                        <li class="flex gap-3 border-b border-white/15 py-2.5">
+                          <span class="text-magenta-hot" aria-hidden="true">—</span>
+                          {d}
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                  {s.ticketUrl && (
+                    <a
+                      href={s.ticketUrl}
+                      class="btn-primary mt-8 self-start"
+                      {...(isExtern(s.ticketUrl) ? { target: '_blank', rel: 'noopener' } : {})}
+                    >
+                      Koop je ticket
+                    </a>
+                  )}
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  {/* 3. VASTE AVONDEN (factsheet §4) */}
   <section class="bg-paper text-ink">
     <div class="wrap py-20 sm:py-28">
       <h2 class="display display-xl">Vaste avonden</h2>
@@ -156,39 +222,6 @@ const badge =
     </div>
   </section>
 
-  {/* EVENTS — verdwijnen vanzelf na hun datum (bron: src/data/specials.json) */}
-  {
-    specials.length > 0 && (
-      <section class="bg-paper text-ink">
-        <div class="wrap py-20 sm:py-28">
-          <h2 class="display display-xl">Events</h2>
-          <div class="mt-10 border-t border-ink/20">
-            {specials.map((s) => (
-              <article class="grid gap-6 border-b border-ink/20 py-10 lg:grid-cols-12">
-                {s.poster && (
-                  <img src={s.poster} alt={s.posterAlt ?? `Poster van ${s.titel}`} loading="lazy" class="aspect-video w-full object-cover lg:col-span-5" />
-                )}
-                <div class:list={[s.poster ? 'lg:col-span-6 lg:col-start-7' : 'lg:col-span-12']}>
-                  <p class="eyebrow text-magenta">{datumFormat.format(new Date(`${s.datum}T12:00:00`))}</p>
-                  <h3 class="display display-md mt-3">{s.titel}</h3>
-                  <p class="mt-4 text-ink/75">{s.tekst}</p>
-                  {s.ticketUrl && (
-                    <a
-                      href={s.ticketUrl}
-                      class="btn-primary mt-6"
-                      {...(isExtern(s.ticketUrl) ? { target: '_blank', rel: 'noopener' } : {})}
-                    >
-                      Koop je ticket
-                    </a>
-                  )}
-                </div>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-    )
-  }
 
   {/* AFSLUITER */}
   <section class="bg-magenta text-white">
