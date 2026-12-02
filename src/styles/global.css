@@ -45,34 +45,42 @@ body {
   @apply mx-auto w-full max-w-[90rem] px-5 sm:px-8 lg:px-12;
 }
 
-/* Koppen: Anton, kapitalen, strak op elkaar */
+/* Koppen: Anton, kapitalen. Leesbaarheid gaat vóór effect:
+   H1 max ±3.5rem, H2 max ±2.25rem op desktop. */
 .display {
   font-family: var(--font-display);
   font-weight: 400;
   text-transform: uppercase;
-  line-height: 0.9;
-  letter-spacing: 0.005em;
+  line-height: 1.05;
+  letter-spacing: 0.01em;
   text-wrap: balance;
 }
+/* H1 */
 .display-hero {
-  font-size: clamp(3.25rem, 12vw, 11.5rem);
-  line-height: 0.86;
-}
-.display-xl {
-  font-size: clamp(2.75rem, 8.5vw, 8rem);
-}
-.display-lg {
-  font-size: clamp(2.25rem, 5.5vw, 5rem);
-}
-.display-md {
-  font-size: clamp(1.75rem, 3.2vw, 2.75rem);
-}
-.display-sm {
-  font-size: clamp(1.3rem, 2vw, 1.65rem);
+  font-size: clamp(2.25rem, 5.5vw, 3.5rem);
   line-height: 1;
 }
+/* H2 */
+.display-xl {
+  font-size: clamp(1.75rem, 3.5vw, 2.25rem);
+}
+/* H3 en grote accenten */
+.display-lg {
+  font-size: clamp(1.5rem, 2.6vw, 1.875rem);
+}
+.display-md {
+  font-size: clamp(1.25rem, 2vw, 1.5rem);
+}
+.display-sm {
+  font-size: clamp(1.125rem, 1.6vw, 1.25rem);
+}
 
-/* Kleine genummerde labels: "01 — Groepen & verhuur" */
+/* Lopende tekst: rustige regellengte */
+main p {
+  max-width: 65ch;
+}
+
+/* Kleine labels boven een kop */
 .eyebrow {
   @apply text-[11px] font-semibold uppercase tracking-[0.22em] sm:text-xs;
 }
@@ -140,7 +148,10 @@ body {
 .marquee__track {
   display: flex;
   flex-shrink: 0;
-  animation: marquee 38s linear infinite;
+  animation: marquee 90s linear infinite;
+}
+.marquee:hover .marquee__track {
+  animation-play-state: paused;
 }
 @keyframes marquee {
   to {

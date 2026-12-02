@@ -22,9 +22,10 @@ const weekritme = [
 >
   {/* HERO — fullscreen videoloop, gedempt, autoplay, met posterframe als fallback */}
   <section class="relative flex min-h-svh flex-col justify-end overflow-hidden">
+    {/* Geen autoplay-attribuut: het script start de video alleen als de bezoeker geen beperkte beweging wil */}
     <video
+      id="hero-video"
       class="absolute inset-0 h-full w-full object-cover"
-      autoplay
       muted
       loop
       playsinline
@@ -61,8 +62,7 @@ const weekritme = [
   {/* TEASER GROEPEN & VERHUUR — de belangrijkste sectie; besloten ruimte is het hoofdproduct */}
   <section class="bg-paper text-ink">
     <div class="wrap py-20 sm:py-28">
-      <p class="eyebrow"><span class="text-magenta">01</span> — Groepen &amp; verhuur</p>
-      <h2 class="display display-xl mt-5 max-w-[18ch]">
+            <h2 class="display display-xl mt-5 max-w-[18ch]">
         Het best bewaarde geheim <span class="text-magenta">van de langste stapstraat van de Benelux</span>
       </h2>
       <p class="mt-8 max-w-2xl text-lg text-ink/75">
@@ -109,8 +109,7 @@ const weekritme = [
     <div class="wrap py-20 sm:py-28">
       <div class="grid gap-8 lg:grid-cols-12">
         <div class="lg:col-span-5">
-          <p class="eyebrow"><span class="text-magenta-hot">02</span> — Agenda</p>
-          <h2 class="display display-xl mt-5">
+                    <h2 class="display display-xl mt-5">
             Elke week feest. <span class="text-magenta-hot">Elke avond anders.</span>
           </h2>
           <p class="mt-8 max-w-md text-lg text-paper/75">
@@ -125,10 +124,10 @@ const weekritme = [
             weekritme.map((d) => (
               <li>
                 <a href="/agenda" class="group flex items-baseline gap-5 border-b border-white/20 py-4 sm:gap-8 sm:py-5">
-                  <span class="display w-14 shrink-0 text-3xl text-paper/40 transition-colors group-hover:text-magenta-hot sm:w-20 sm:text-5xl">
+                  <span class="display w-12 shrink-0 text-2xl text-paper/40 transition-colors group-hover:text-magenta-hot sm:w-16">
                     {d.dag}
                   </span>
-                  <span class="display text-2xl sm:text-4xl">{d.naam}</span>
+                  <span class="display text-xl sm:text-2xl">{d.naam}</span>
                 </a>
               </li>
             ))
@@ -162,3 +161,12 @@ const weekritme = [
     </div>
   </section>
 </Base>
+
+<script>
+  const video = document.getElementById('hero-video') as HTMLVideoElement | null;
+  if (video && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    video.play().catch(() => {
+      /* autoplay geweigerd door de browser — dan blijft het posterframe staan */
+    });
+  }
+</script>
