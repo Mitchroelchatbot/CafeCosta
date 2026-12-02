@@ -124,23 +124,27 @@ const streep = '<span class="text-magenta" aria-hidden="true">—</span>';
   </section>
 
   {/* SNELKOPPELINGEN */}
-  <nav aria-label="Arrangementen" class="border-b border-white/10 bg-ink">
-    <ul class="wrap flex flex-wrap gap-2 py-4">
+  {/* Blijft onder het hoofdmenu staan tijdens het scrollen; op mobiel één rij die horizontaal schuift */}
+  <nav aria-label="Arrangementen" class="sticky top-16 z-30 border-b border-white/10 bg-ink/95 backdrop-blur-md">
+    <ul class="wrap flex gap-2 overflow-x-auto py-3 [scrollbar-width:none] lg:flex-wrap [&::-webkit-scrollbar]:hidden">
       {
         arrangementen.map((a) => (
           <li>
-            <a href={`#${a.id}`} class="eyebrow inline-block border border-white/25 px-3 py-2 text-paper/80 transition-colors hover:border-magenta-hot hover:text-paper">
+            <a href={`#${a.id}`} class="eyebrow inline-block whitespace-nowrap border border-white/25 px-3 py-2 text-paper/80 transition-colors hover:border-magenta-hot hover:text-paper">
               {a.label}
             </a>
           </li>
         ))
       }
+      <li>
+        <a href="#aanvragen" class="eyebrow inline-block whitespace-nowrap border border-magenta-hot bg-magenta px-3 py-2 text-white transition-colors hover:bg-magenta-hot">Aanvragen</a>
+      </li>
     </ul>
   </nav>
 
   {/* 1. HET CAFEETJE OP DE EERSTE VERDIEPING (§7) */}
-  <section id="cafeetje" class="scroll-mt-16 bg-paper text-ink">
-    <span id="besloten-ruimte" class="block scroll-mt-16" aria-hidden="true"></span>
+  <section id="cafeetje" class="scroll-mt-32 bg-paper text-ink">
+    <span id="besloten-ruimte" class="block scroll-mt-32" aria-hidden="true"></span>
     <div class="wrap py-20 sm:py-28">
       <div class="grid gap-8 lg:grid-cols-12">
         <div class="lg:col-span-6">
@@ -260,7 +264,7 @@ const streep = '<span class="text-magenta" aria-hidden="true">—</span>';
   <section class="bg-ink">
     <div class="wrap">
       <div class="grid gap-px bg-white/15 lg:grid-cols-2">
-      <article id="vip-tafel" class="scroll-mt-16 bg-ink py-16 sm:py-20 lg:pr-12">
+      <article id="vip-tafel" class="scroll-mt-32 bg-ink py-16 sm:py-20 lg:pr-12">
         <h2 class="display display-xl">VIP-tafel</h2>
         <p class="mt-4 text-paper/75">Met een kleine groep midden in het feest, met je eigen flessen op tafel.</p>
         <p class="mt-5 border-y border-white/20 py-5">
@@ -278,7 +282,7 @@ const streep = '<span class="text-magenta" aria-hidden="true">—</span>';
         <a href="#aanvragen" class="btn-primary mt-8" data-boek="VIP-tafel">Boek een VIP-tafel</a>
       </article>
 
-      <article id="vriendenarrangement" class="scroll-mt-16 bg-ink py-16 sm:py-20 lg:pl-12">
+      <article id="vriendenarrangement" class="scroll-mt-32 bg-ink py-16 sm:py-20 lg:pl-12">
         <h2 class="display display-xl">Vriendenarrangement</h2>
         <p class="mt-4 text-paper/75">Met een flinke vriendengroep op stap? Dan regel je alles in één keer.</p>
         <p class="mt-5 border-y border-white/20 py-5">
@@ -301,7 +305,7 @@ const streep = '<span class="text-magenta" aria-hidden="true">—</span>';
   </section>
 
   {/* 4. VRIJGEZELLEN-EDITIE (§10) */}
-  <section id="vrijgezellen" class="scroll-mt-16 bg-magenta text-white">
+  <section id="vrijgezellen" class="scroll-mt-32 bg-magenta text-white">
     <div class="wrap grid gap-10 py-20 sm:py-24 lg:grid-cols-12">
       <div class="lg:col-span-6">
         <p class="eyebrow">Vrijgezellenfeest</p>
@@ -337,7 +341,7 @@ const streep = '<span class="text-magenta" aria-hidden="true">—</span>';
   {/* 5 – 7. SPORTTAFEL (§11), BIER & PIZZA (§12), HEEL COSTA (§13) */}
   <section class="bg-paper text-ink">
     <div class="wrap grid gap-10 py-20 sm:py-28 lg:grid-cols-3 lg:gap-8">
-      <article id="sporttafel" class="scroll-mt-20 border-t-2 border-ink pt-6">
+      <article id="sporttafel" class="scroll-mt-32 border-t-2 border-ink pt-6">
         <h2 class="display display-lg">Sporttafel</h2>
         <p class="mt-3 text-ink/75">Met je vrienden de wedstrijd kijken, de munten al op zak.</p>
         <p class="mt-4"><span class="display text-3xl text-magenta">€ 60</span></p>
@@ -348,7 +352,7 @@ const streep = '<span class="text-magenta" aria-hidden="true">—</span>';
         <a href="#aanvragen" class="btn-secondary mt-6" data-boek="Sporttafel">Reserveer een sporttafel</a>
       </article>
 
-      <article id="bier-en-pizza" class="scroll-mt-20 border-t-2 border-ink pt-6">
+      <article id="bier-en-pizza" class="scroll-mt-32 border-t-2 border-ink pt-6">
         <h2 class="display display-lg">Bier &amp; Pizza</h2>
         <p class="mt-3 text-ink/75">Eerst lekker eten, dan het feest in.</p>
         <p class="mt-4"><span class="display text-3xl text-magenta">€ 19,50</span> <span class="text-ink/70">p.p.</span></p>
@@ -360,7 +364,7 @@ const streep = '<span class="text-magenta" aria-hidden="true">—</span>';
         <a href="#aanvragen" class="btn-secondary mt-6" data-boek="Bier & Pizza">Vraag Bier &amp; Pizza aan</a>
       </article>
 
-      <article id="heel-costa" class="scroll-mt-20 border-t-2 border-ink pt-6">
+      <article id="heel-costa" class="scroll-mt-32 border-t-2 border-ink pt-6">
         <h2 class="display display-lg">Heel Costa afhuren</h2>
         <p class="mt-4 text-ink/75">
           Wil je heel Café Costa voor jezelf? Dat kan op aanvraag. Vertel ons in het formulier wat je in gedachten hebt.
@@ -371,7 +375,7 @@ const streep = '<span class="text-magenta" aria-hidden="true">—</span>';
   </section>
 
   {/* 8. AANVRAAGFORMULIER — Formspree → info@cafecosta.nl (terugval: Netlify Forms) */}
-  <section id="aanvragen" class="scroll-mt-16 bg-ink">
+  <section id="aanvragen" class="scroll-mt-32 bg-ink">
     <div class="wrap grid gap-12 py-20 sm:py-28 lg:grid-cols-12">
       <div class="lg:col-span-4">
         <h2 class="display display-xl">Zet je avond vast</h2>

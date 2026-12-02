@@ -6,9 +6,13 @@ import Weekprogramma from '../components/Weekprogramma.astro';
 import Openingstijden from '../components/Openingstijden.astro';
 import Socials from '../components/Socials.astro';
 import { SITE } from '../data/site';
+import { aankomendeSpecials, datumFormat } from '../data/specials';
 import ruimteLichtshow from '../assets/ruimte/ruimte-overzicht-lichtshow.jpg';
 import sfeerHanden from '../assets/sfeer/sfeer-handen-omhoog.jpg';
 import sfeerTerras from '../assets/sfeer/sfeer-terras.jpg';
+
+// Eerstvolgende event met kaartverkoop (bv. Oud & Nieuw); verdwijnt na de datum bij de nachtelijke build
+const ticketEvent = aankomendeSpecials.find((s) => s.ticketUrl);
 
 // Vaste avonden (factsheet §4)
 const vasteAvonden = [
@@ -32,12 +36,12 @@ const vasteAvonden = [
       muted
       loop
       playsinline
-      preload="metadata"
+      preload="none"
       poster="/img/hero-poster.jpg"
+      data-src-mobiel="/video/costa-hero-loop-mobiel.mp4"
+      data-src-desktop="/video/costa-hero-loop.mp4"
       aria-hidden="true"
-    >
-      <source src="/video/costa-hero-loop.mp4" type="video/mp4" />
-    </video>
+    ></video>
     <div class="absolute inset-0 bg-ink/55" aria-hidden="true"></div>
     <div class="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-ink via-ink/60 to-transparent" aria-hidden="true"></div>
 
@@ -71,6 +75,25 @@ const vasteAvonden = [
       'Iedere PSV-wedstrijd live',
     ]}
   />
+
+  {/* EVENT MET TICKETS — alleen zolang er een aankomend event met kaartverkoop is (specials.json) */}
+  {
+    ticketEvent && (
+      <section class="bg-magenta text-white">
+        <div class="wrap grid items-center gap-6 py-10 sm:grid-cols-[1fr_auto] sm:py-12">
+          <div>
+            <p class="eyebrow text-white/85">
+              {datumFormat.format(new Date(`${ticketEvent.datum}T12:00:00`))}
+              {ticketEvent.tijd && ` · vanaf ${ticketEvent.tijd}`}
+            </p>
+            <h2 class="display display-lg mt-2">{ticketEvent.titel}</h2>
+            {ticketEvent.details?.length && <p class="mt-3 max-w-[60ch] text-white/90">{ticketEvent.details.slice(0, 2).join(' · ')}</p>}
+          </div>
+          <a href={ticketEvent.ticketUrl} class="btn-primary self-start !bg-ink hover:!bg-ink-2 sm:self-center">Regel je ticket</a>
+        </div>
+      </section>
+    )
+  }
 
   {/* 2. HET CAFEETJE OP DE EERSTE VERDIEPING — de belangrijkste USP */}
   <section class="bg-paper text-ink">
@@ -130,7 +153,7 @@ const vasteAvonden = [
               ))
             }
           </ul>
-          <a href="/agenda" class="btn-primary mt-8">Bekijk het weekprogramma</a>
+          <a href="/agenda" class="btn-primary mt-8">Naar de agenda</a>
         </div>
         <Weekprogramma class="max-w-md lg:col-span-5 lg:col-start-8" />
       </div>
@@ -222,7 +245,11 @@ const vasteAvonden = [
 
 <script>
   const video = document.getElementById('hero-video') as HTMLVideoElement | null;
-  if (video && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  // Geen video bij beperkte beweging of databesparing. Op mobiel een lichtere, staande versie (±0,7 MB).
+  const bespaarData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
+  if (video && !bespaarData && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const mobiel = window.matchMedia('(max-width: 767px)').matches;
+    video.src = (mobiel ? video.dataset.srcMobiel : video.dataset.srcDesktop) ?? '';
     video.play().catch(() => {
       /* autoplay geweigerd door de browser: dan blijft het posterframe staan */
     });

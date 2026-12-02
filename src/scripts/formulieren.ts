@@ -50,6 +50,12 @@ async function formulierData(form: HTMLFormElement): Promise<FormData> {
 }
 const FOUT = 'Versturen lukte niet. Probeer het nog eens, of mail ons op info@cafecosta.nl.';
 
+// Datumvelden: geen datum in het verleden kiezen (bepaald in de browser, de site is statisch)
+const vandaag = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Amsterdam' }).format(new Date());
+document.querySelectorAll<HTMLInputElement>('form[data-formulier] input[type="date"]').forEach((veld) => {
+  veld.min = vandaag;
+});
+
 document.querySelectorAll<HTMLFormElement>('form[data-formulier]').forEach((form) => {
   const melding = form.querySelector<HTMLElement>('[data-form-melding]');
   const knop = form.querySelector<HTMLButtonElement>('button[type="submit"]');
