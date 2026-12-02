@@ -1,8 +1,8 @@
 ---
 /**
  * Het weekprogramma — de énige plek waar de weekposter op de site komt.
- * Nu: lokaal bestand uit src/data/deze-week.json (public/deze-week/programma.jpg).
- * Later: hier de Google Drive-koppeling inbouwen; de rest van de site hoeft dan niet te veranderen.
+ * Bron: public/deze-week/programma.jpg + src/data/deze-week.json. Die worden bij elke build
+ * bijgewerkt door scripts/haal-weekposter.mjs, dat de poster van deze week uit Google Drive haalt.
  * Bewust geen datum in tekst of alt: die veroudert.
  */
 import { WEEKPROGRAMMA } from '../data/weekprogramma';

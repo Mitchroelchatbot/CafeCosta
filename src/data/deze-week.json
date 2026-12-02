@@ -1,13 +1,13 @@
 {
   "_instructie": [
-    "== WEEKPROGRAMMA BIJWERKEN — elke maandag ==",
-    "Vervang public/deze-week/programma.jpg door de nieuwe weekposter (zelfde bestandsnaam).",
-    "Zet in 'bronFileId' iets unieks voor deze poster (bv. het Drive-bestands-ID of 'wk-49'):",
-    "  daaraan ziet de site dat er een nieuwe poster is, en toont hij de popup opnieuw.",
-    "'weekLabel' is alleen voor jezelf; het komt niet op de site.",
-    "Geen datums of acties in de sitetekst zetten: de poster is de bron."
+    "== WEEKPROGRAMMA — gaat automatisch ==",
+    "Bij elke build haalt scripts/haal-weekposter.mjs de poster van deze week uit de openbare Google Drive-map",
+    "(19iSK2oGWS6-Eh9hx5Y6Aw6Ly6mAQrUWG): het afbeeldingsbestand met 'week <nr>' en 'post' in de naam, bv. 'week 49 post.png'.",
+    "Dat script vult 'bronFileId' (het Drive-bestands-ID, zodat de popup opnieuw verschijnt) en 'weekLabel' (alleen intern).",
+    "Netlify bouwt de site elke nacht opnieuw (netlify/functions/dagelijkse-build.mjs).",
+    "Handmatig kan ook nog: programma.jpg vervangen en bronFileId aanpassen. Geen datums of acties in de sitetekst."
   ],
   "poster": "/deze-week/programma.jpg",
-  "bronFileId": "chat-upload-wk-48",
-  "weekLabel": "wo 25 t/m za 28 november"
+  "bronFileId": "1CJkt3y6JNS4mvgrVTXfBlqb6QXcSsaj0",
+  "weekLabel": "week 49 (Drive: week 49 post.png)"
 }

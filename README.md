@@ -14,9 +14,18 @@ openingstijden, socials, formulier-ID's) staan in `src/data/site.ts`.
 Het weekprogramma staat op één plek: de component `src/components/Weekprogramma.astro`
 (bron: `src/data/deze-week.json`).
 
-1. Vervang `public/deze-week/programma.jpg` door de nieuwe poster (zelfde bestandsnaam).
-2. Zet in `deze-week.json` een nieuwe `bronFileId` (dan verschijnt de popup opnieuw).
-3. Commit en push. Netlify deployt automatisch.
+**Automatisch uit Google Drive.** Bij elke build (`npm run build`) haalt
+`scripts/haal-weekposter.mjs` de poster van de huidige ISO-week uit de openbare Drive-map
+`19iSK2oGWS6-Eh9hx5Y6Aw6Ly6mAQrUWG`: het afbeeldingsbestand met "week &lt;nr&gt;" en "post" in de naam
+(bv. `week 49 post.png`). Het script schrijft `public/deze-week/programma.jpg` en zet de Drive-ID als
+`bronFileId` in `deze-week.json` (dan verschijnt de popup opnieuw). Staat de poster van deze week er
+niet, of is Drive onbereikbaar, dan blijft de vorige poster staan en gaat de build gewoon door.
+
+- Netlify bouwt elke nacht om 04:30 UTC opnieuw via `netlify/functions/dagelijkse-build.mjs`.
+  Eenmalig instellen: een build hook aanmaken en die URL als omgevingsvariabele `BUILD_HOOK_URL` zetten.
+- Alleen de poster ophalen, zonder build: `npm run weekposter`. Andere week testen:
+  `WEEKPOSTER_WEEK=50 npm run weekposter`.
+- Handmatig kan ook nog: vervang `programma.jpg` (zelfde naam), zet een nieuwe `bronFileId`, commit en push.
 
 Geen datums of acties in de sitetekst: de poster is de bron.
 Events (zoals Oud & Nieuw) staan in `src/data/specials.json`.

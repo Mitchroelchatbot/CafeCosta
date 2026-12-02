@@ -84,11 +84,12 @@ Overdracht naar een nieuw Claude-account. Lees dit eerst, daarna `FACTSHEET.md` 
 
 ## Terugkerend werk
 
-- **Weekprogramma (elke maandag):**
-  - De eigenaar stuurt de weekposter via de chat of zet hem in Google Drive.
-  - Vervang `public/deze-week/programma.jpg` (zelfde naam) en zet een nieuwe `bronFileId` in
-    `deze-week.json`.
-  - Bouwen, committen, pushen. Geen datums of acties in de sitetekst.
+- **Weekprogramma: gaat automatisch.**
+  - De eigenaar zet de poster in de openbare Drive-map `19iSK2oGWS6-Eh9hx5Y6Aw6Ly6mAQrUWG` als
+    `week <nr> post.png`.
+  - Bij elke build haalt `scripts/haal-weekposter.mjs` de poster van de huidige ISO-week op. Netlify
+    bouwt elke nacht opnieuw (`netlify/functions/dagelijkse-build.mjs`, env `BUILD_HOOK_URL`).
+  - Geen datums of acties in de sitetekst.
 - **Events:** toevoegen in `specials.json`. Met `ticketUrl: "/tickets"` verschijnt het event op
   /tickets met de shop eronder. Na het event toont /tickets vanzelf de lege staat.
 
@@ -102,15 +103,13 @@ Overdracht naar een nieuw Claude-account. Lees dit eerst, daarna `FACTSHEET.md` 
     betaald plan, dus laat het sollicitatie-ID dan leeg.
 - **Postcode:** de factsheet zegt 5611 EN, de oude site had 5611 ET. De eigenaar moet dit
   bevestigen.
-- **Weekprogramma via Drive:** nog niet gebouwd. Twee opties:
-  - een geplande build of Netlify-functie die de nieuwste afbeelding ophaalt (aanbevolen);
-  - een openbare Drive-link.
-
-  Inbouwen alleen in `Weekprogramma.astro`.
+- **Weekprogramma via Drive:** gebouwd (build-script + nachtelijke build). Werkt pas volledig
+  automatisch zodra Netlify gekoppeld is en `BUILD_HOOK_URL` is ingesteld.
 - **Netlify:**
   - Het project "cafecosta" bestaat, maar de repo is er nog niet aan gekoppeld.
   - Stappen: repo koppelen, build `npm run build` met publish `dist`, formuliernotificaties
-    instellen, en de Ticketapp-shop testen op een echte telefoon. Pas daarna DNS omzetten.
+    instellen, een build hook aanmaken en als `BUILD_HOOK_URL` zetten (nachtelijke build voor de
+    weekposter), en de Ticketapp-shop testen op een echte telefoon. Pas daarna DNS omzetten.
 - **TikTok-URL:** controleren (`src/data/site.ts`).
 - **Twee formuleringen ter controle:**
   - "XXL-schermen" voor de "hele grote schermen";
@@ -125,8 +124,8 @@ Dit hoorde bij het oude Claude-account en moet in het nieuwe account opnieuw wor
   in Drive-map `19iSK2oGWS6-Eh9hx5Y6Aw6Ly6mAQrUWG`; die moet gedeeld zijn met het Google-account
   van de nieuwe connector.
 - **Netlify-connector.**
-- **De wekelijkse routine** (maandag 08:48, Europe/Amsterdam), die de weekposter uit Drive haalt.
-  Opnieuw aanmaken in het nieuwe account, en de oude uitzetten zodat ze niet dubbel lopen.
+- **De wekelijkse routine** (maandag 08:48, Europe/Amsterdam) is niet meer nodig: de site haalt
+  de poster nu zelf uit Drive. Zet de oude routine uit.
 - **Cloud-omgeving.** Het proxybeleid blokkeert cafecosta.nl en shop.ticketapp.com; voeg die
   hosts toe aan het netwerkbeleid als je ze moet ophalen.
 

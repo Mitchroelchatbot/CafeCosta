@@ -1,16 +1,12 @@
-WEEKPOSTER VERVANGEN — elke week
-=================================
+WEEKPOSTER — gaat automatisch
+=============================
 
-1. Sleep je nieuwe weekposter hierheen en geef hem EXACT deze naam:
-      programma.jpg
-   (de oude overschrijven — zelfde naam, anders verschijnt hij niet)
+Zet de poster in de Google Drive-map met de weekposters en noem hem:
+      week <weeknummer> post.png        (bijvoorbeeld: week 50 post.png)
 
-   Staand formaat (4:5, bijvoorbeeld 1080 x 1350 pixels) is precies goed —
-   dat is dezelfde poster als voor Instagram.
+De site bouwt elke nacht opnieuw en pakt dan de poster van de huidige week
+(ISO-weeknummer, maandag t/m zondag). Staand formaat 1080 x 1350 is precies goed.
 
-2. Werk eventueel de tekstregels bij in:  src/data/deze-week.json
-   (dat is wat Google leest en wat mensen zien als de foto niet laadt)
-
-3. Opslaan → committen → deployen. Klaar.
-
-De poster staat bovenaan de agendapagina onder "Deze week bij Costa".
+Staat de poster van deze week er niet? Dan blijft de vorige staan.
+Handmatig vervangen kan nog steeds: overschrijf programma.jpg (zelfde naam)
+en zet een nieuwe bronFileId in src/data/deze-week.json.
