@@ -46,7 +46,7 @@ body {
 }
 
 /* Koppen: Anton, kapitalen. Leesbaarheid gaat vóór effect:
-   H1 max ±3.5rem, H2 max ±2.25rem op desktop. */
+   H1 max ±3.5rem, H2 max ±2.25rem op desktop (uitzondering: .display-home). */
 .display {
   font-family: var(--font-display);
   font-weight: 400;
@@ -59,6 +59,12 @@ body {
 .display-hero {
   font-size: clamp(2.25rem, 5.5vw, 3.5rem);
   line-height: 1;
+}
+/* H1 van de homepage: de enige uitzondering op de ±3.5rem, bewust groot en pakkend */
+.display-home {
+  font-size: clamp(3.25rem, 11vw, 8.5rem);
+  line-height: 0.92;
+  letter-spacing: 0;
 }
 /* H2 */
 .display-xl {

@@ -39,7 +39,8 @@ Overdracht naar een nieuw Claude-account. Lees dit eerst, daarna `FACTSHEET.md` 
    - Awards: "Meermaals winnaar van de Party Awards en de Nightlife Awards", zonder aantal.
    - Geschiedenis: alleen "sinds 2002". Geen eigenaren, geen film, geen teamgrootte.
 4. **Opmaak:**
-   - H1 maximaal ±3,5rem, H2 maximaal ±2,25rem, regellengte maximaal 65ch.
+   - H1 maximaal ±3,5rem, H2 maximaal ±2,25rem, regellengte maximaal 65ch. Enige uitzondering:
+     de H1 op de homepage (`.display-home`, tot ±8,5rem), op verzoek van de eigenaar.
    - Mobile-first: check altijd 375px en desktop, zonder horizontale scroll.
    - Bij beperkte beweging (reduced motion) speelt de video niet en staat de lichtkrant stil.
 5. **Contact:**
