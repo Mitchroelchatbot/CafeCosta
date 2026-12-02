@@ -101,10 +101,12 @@ Overdracht naar een nieuw Claude-account. Lees dit eerst, daarna `FACTSHEET.md` 
     e-mailnotificatie naar info@cafecosta.nl.
   - Uploads (foto's en cv bij sollicitaties) werken bij Formspree voor zover bekend alleen op een
     betaald plan, dus laat het sollicitatie-ID dan leeg.
-- **Postcode:** de factsheet zegt 5611 EN, de oude site had 5611 ET. De eigenaar moet dit
-  bevestigen.
-- **Weekprogramma via Drive:** gebouwd (build-script + nachtelijke build). Werkt pas volledig
-  automatisch zodra Netlify gekoppeld is en `BUILD_HOOK_URL` is ingesteld.
+- **Postcode:** bevestigd: 5611 EN (de oude site had ten onrechte 5611 ET).
+- **Weekprogramma via Drive:** gebouwd en actief (build-script + nachtelijke build met
+  `BUILD_HOOK_URL` in Netlify).
+- **Formuliermeldingen:** Netlify Forms mailt nu naar mitch@cafecosta.nl (bewuste keuze). Later
+  eventueel info@cafecosta.nl toevoegen. Foto's in sollicitaties worden in de browser verkleind.
+- **Awards-blok:** wacht op beelden van de eigenaar.
 - **Netlify:**
   - Het project "cafecosta" is gekoppeld aan de repo (cafecosta.netlify.app). Controleer dat de
     production branch de actuele werkbranch is.

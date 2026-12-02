@@ -11,9 +11,11 @@ interface Props {
   description: string;
   /** Pad naar de Open Graph-sfeerfoto, absoluut vanaf de site-root */
   ogImage?: string;
+  /** false op pagina's die adres, e-mail en socials zelf al tonen (home, contact) */
+  footerContact?: boolean;
 }
 
-const { title, description, ogImage = '/img/og-costa.jpg' } = Astro.props;
+const { title, description, ogImage = '/img/og-costa.jpg', footerContact = true } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const pad = Astro.url.pathname.replace(/\/$/, '') || '/';
 
@@ -78,7 +80,7 @@ const localBusiness = {
     <main id="main">
       <slot />
     </main>
-    <Footer />
+    <Footer contact={footerContact} />
     <PosterLightbox />
     {/* Popup: event-special gaat voor, anders het weekprogramma. Niet op /tickets (daar wordt besteld)
         en de bevestigingspagina's; geen weekprogramma op /agenda (staat daar al). */}

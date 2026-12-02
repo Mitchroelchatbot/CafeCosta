@@ -2,10 +2,16 @@
 import { SITE } from '../data/site';
 import Logo from './Logo.astro';
 import Socials from './Socials.astro';
+interface Props {
+  /** Adres, e-mail en socials tonen; uit op pagina's die ze zelf al laten zien */
+  contact?: boolean;
+}
+const { contact = true } = Astro.props;
 const year = new Date().getFullYear();
 ---
 
 <footer class="border-t border-white/10 bg-ink">
+  {contact && (
   <div class="wrap grid gap-10 py-14 sm:grid-cols-3 lg:py-20">
     <div>
       <h2 class="eyebrow text-paper/50">Adres</h2>
@@ -28,8 +34,9 @@ const year = new Date().getFullYear();
       <Socials class="mt-3" />
     </div>
   </div>
+  )}
 
-  <div class="wrap pb-8">
+  <div class:list={['wrap pb-8', !contact && 'pt-14 lg:pt-20']}>
     <a href="/" class="inline-block text-paper transition-colors hover:text-magenta-hot" aria-label="Café Costa, naar home">
       <Logo variant="kaal" class="h-12 sm:h-14" />
     </a>
