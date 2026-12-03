@@ -14,9 +14,11 @@ interface Props {
   soort?: 'poster' | 'foto';
   vergroot?: boolean;
   verhouding?: '4/3' | '4/5';
+  /** Welk deel van een foto in beeld blijft bij bijsnijden, bv. '40% 50%' */
+  positie?: string;
   class?: string;
 }
-const { src, alt, soort = 'poster', vergroot = true, verhouding = '4/3', class: extra } = Astro.props;
+const { src, alt, soort = 'poster', vergroot = true, verhouding = '4/3', positie, class: extra } = Astro.props;
 const aspect = verhouding === '4/5' ? 'aspect-[4/5]' : 'aspect-[4/3]';
 const groot = vergroot ? await getImage({ src, width: Math.min(src.width, 1600), format: 'webp' }) : null;
 const Tag = vergroot ? 'button' : 'div';
@@ -45,6 +47,7 @@ const Tag = vergroot ? 'button' : 'div';
     widths={[400, 800, 1200]}
     sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
     loading="lazy"
+    style={positie ? `object-position: ${positie}` : undefined}
     class:list={[
       'relative h-full w-full transition-transform duration-500 group-hover:scale-[1.03]',
       soort === 'poster' ? 'object-contain' : 'object-cover',
