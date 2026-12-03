@@ -1,6 +1,6 @@
 ---
 /**
- * Vast beeldkader (4:3) zodat afbeeldingen van verschillende formaten even groot naast elkaar staan.
+ * Vast beeldkader (4:3 of 4:5) zodat afbeeldingen van verschillende formaten even groot naast elkaar staan.
  * - poster: hele poster zichtbaar (niets van de tekst valt weg), met een vervaagde versie als achtergrond
  * - foto: vult het kader
  * Met `vergroot` wordt het kader een knop voor de site-brede lightbox.
@@ -13,16 +13,18 @@ interface Props {
   alt: string;
   soort?: 'poster' | 'foto';
   vergroot?: boolean;
+  verhouding?: '4/3' | '4/5';
   class?: string;
 }
-const { src, alt, soort = 'poster', vergroot = true, class: extra } = Astro.props;
+const { src, alt, soort = 'poster', vergroot = true, verhouding = '4/3', class: extra } = Astro.props;
+const aspect = verhouding === '4/5' ? 'aspect-[4/5]' : 'aspect-[4/3]';
 const groot = vergroot ? await getImage({ src, width: Math.min(src.width, 1600), format: 'webp' }) : null;
 const Tag = vergroot ? 'button' : 'div';
 ---
 
 <Tag
   {...(vergroot ? { type: 'button', 'data-lightbox-src': groot?.src, 'data-lightbox-alt': alt, 'aria-label': `Vergroot: ${alt}` } : {})}
-  class:list={['ruimte-foto group relative block aspect-[4/3] w-full overflow-hidden bg-ink', vergroot && 'cursor-zoom-in', extra]}
+  class:list={['ruimte-foto group relative block w-full overflow-hidden bg-ink', aspect, vergroot && 'cursor-zoom-in', extra]}
 >
   {
     soort === 'poster' && (
@@ -41,7 +43,7 @@ const Tag = vergroot ? 'button' : 'div';
     src={src}
     alt={alt}
     widths={[400, 800, 1200]}
-    sizes="(min-width: 1024px) 30vw, 100vw"
+    sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
     loading="lazy"
     class:list={[
       'relative h-full w-full transition-transform duration-500 group-hover:scale-[1.03]',
