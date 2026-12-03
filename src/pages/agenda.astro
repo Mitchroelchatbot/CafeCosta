@@ -1,7 +1,7 @@
 ---
-import { Image, getImage } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Weekprogramma from '../components/Weekprogramma.astro';
+import Beeldkader from '../components/Beeldkader.astro';
 import WeekprogrammaTekst from '../components/WeekprogrammaTekst.astro';
 import Openingstijden from '../components/Openingstijden.astro';
 import { aankomendeSpecials as specials, datumFormat, eventSchema as maakEventSchema, isExtern } from '../data/specials';
@@ -10,9 +10,6 @@ import psvPoster from '../assets/psv-matchday.jpg';
 import posterGameNights from '../assets/dagposters/game-nights.jpg';
 import posterStelz from '../assets/dagposters/stelz-donderdag.webp';
 
-// Grote versies voor de lightbox
-const gameNightsGroot = await getImage({ src: posterGameNights, width: 1600, format: 'webp' });
-const stelzGroot = await getImage({ src: posterStelz, width: 1080, format: 'webp' });
 
 const eventSchema = maakEventSchema(specials);
 const badge =
@@ -126,23 +123,7 @@ const badge =
             </p>
             <p class="eyebrow mt-4 text-ink/55">Open 19:00 – 02:00</p>
           </div>
-          <button
-            type="button"
-            data-lightbox-src={gameNightsGroot.src}
-            data-lightbox-alt="Poster van Game Night op woensdag bij Café Costa"
-            class="ruimte-foto group relative block w-full max-w-72 cursor-zoom-in self-start overflow-hidden lg:col-span-4 lg:justify-self-end"
-            aria-label="Vergroot de poster van Game Night"
-          >
-            <Image
-              src={posterGameNights}
-              alt="Poster van Game Night op woensdag bij Café Costa"
-              widths={[288, 576, 960]}
-              sizes="288px"
-              loading="lazy"
-              class="aspect-video w-full object-cover transition-transform duration-500 group-hover:scale-105"
-            />
-            <span class="foto-badge" aria-hidden="true" set:html={badge} />
-          </button>
+          <Beeldkader src={posterGameNights} alt="Poster van Game Night op woensdag bij Café Costa" class="lg:col-span-4" />
         </article>
 
         <article class="grid gap-6 border-b border-ink/20 py-10 lg:grid-cols-12">
@@ -155,23 +136,7 @@ const badge =
             </p>
             <p class="eyebrow mt-4 text-ink/55">Open 19:00 – 02:00</p>
           </div>
-          <button
-            type="button"
-            data-lightbox-src={stelzGroot.src}
-            data-lightbox-alt="Poster van de donderdagactie: 3 Stëlz voor € 10"
-            class="ruimte-foto group relative block w-full max-w-40 cursor-zoom-in self-start overflow-hidden lg:col-span-4 lg:justify-self-end"
-            aria-label="Vergroot de poster van de donderdagactie"
-          >
-            <Image
-              src={posterStelz}
-              alt="Poster van de donderdagactie: 3 Stëlz voor € 10"
-              widths={[160, 320, 640]}
-              sizes="160px"
-              loading="lazy"
-              class="aspect-[4/5] w-full object-cover transition-transform duration-500 group-hover:scale-105"
-            />
-            <span class="foto-badge" aria-hidden="true" set:html={badge} />
-          </button>
+          <Beeldkader src={posterStelz} alt="Poster van de donderdagactie: 3 Stëlz voor € 10" class="lg:col-span-4" />
         </article>
 
         <article class="grid gap-6 border-b border-ink/20 py-10 lg:grid-cols-12">
@@ -184,14 +149,7 @@ const badge =
             </p>
             <p class="eyebrow mt-4 text-ink/55">Open 19:00 – 04:00</p>
           </div>
-          <Image
-            src={sfeerVolleZaak}
-            alt="Volle zaal bij Café Costa in het weekend"
-            widths={[480, 768, 1200]}
-            sizes="(min-width: 1024px) 30vw, 100vw"
-            loading="lazy"
-            class="aspect-[4/3] w-full object-cover lg:col-span-4"
-          />
+          <Beeldkader src={sfeerVolleZaak} alt="Volle zaal bij Café Costa in het weekend" soort="foto" class="lg:col-span-4" />
         </article>
 
         <article class="grid gap-6 py-10 lg:grid-cols-12">
@@ -203,14 +161,7 @@ const badge =
               Op ons overdekte en verwarmde terras kijk je op 2 schermen en 2 XXL-schermen.
             </p>
           </div>
-          <Image
-            src={psvPoster}
-            alt="Matchday-poster van Café Costa: PSV kijken op groot scherm"
-            widths={[288, 576, 1080]}
-            sizes="(min-width: 1024px) 288px, 100vw"
-            loading="lazy"
-            class="w-full max-w-72 lg:col-span-4 lg:justify-self-end"
-          />
+          <Beeldkader src={psvPoster} alt="Matchday-poster van Café Costa: PSV kijken op groot scherm" class="lg:col-span-4" />
         </article>
       </div>
     </div>

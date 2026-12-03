@@ -1,0 +1,61 @@
+---
+/**
+ * Vast beeldkader (4:3) zodat afbeeldingen van verschillende formaten even groot naast elkaar staan.
+ * - poster: hele poster zichtbaar (niets van de tekst valt weg), met een vervaagde versie als achtergrond
+ * - foto: vult het kader
+ * Met `vergroot` wordt het kader een knop voor de site-brede lightbox.
+ */
+import { Image, getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  src: ImageMetadata;
+  alt: string;
+  soort?: 'poster' | 'foto';
+  vergroot?: boolean;
+  class?: string;
+}
+const { src, alt, soort = 'poster', vergroot = true, class: extra } = Astro.props;
+const groot = vergroot ? await getImage({ src, width: Math.min(src.width, 1600), format: 'webp' }) : null;
+const Tag = vergroot ? 'button' : 'div';
+---
+
+<Tag
+  {...(vergroot ? { type: 'button', 'data-lightbox-src': groot?.src, 'data-lightbox-alt': alt, 'aria-label': `Vergroot: ${alt}` } : {})}
+  class:list={['ruimte-foto group relative block aspect-[4/3] w-full overflow-hidden bg-ink', vergroot && 'cursor-zoom-in', extra]}
+>
+  {
+    soort === 'poster' && (
+      <Image
+        src={src}
+        alt=""
+        widths={[160]}
+        sizes="160px"
+        loading="lazy"
+        aria-hidden="true"
+        class="absolute inset-0 h-full w-full scale-110 object-cover opacity-50 blur-xl"
+      />
+    )
+  }
+  <Image
+    src={src}
+    alt={alt}
+    widths={[400, 800, 1200]}
+    sizes="(min-width: 1024px) 30vw, 100vw"
+    loading="lazy"
+    class:list={[
+      'relative h-full w-full transition-transform duration-500 group-hover:scale-[1.03]',
+      soort === 'poster' ? 'object-contain' : 'object-cover',
+    ]}
+  />
+  {
+    vergroot && (
+      <span class="foto-badge" aria-hidden="true">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square">
+          <circle cx="11" cy="11" r="7" />
+          <path d="M21 21l-4.3-4.3M11 8v6M8 11h6" />
+        </svg>
+      </span>
+    )
+  }
+</Tag>
