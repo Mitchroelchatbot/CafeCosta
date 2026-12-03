@@ -99,6 +99,20 @@ Overdracht naar een nieuw Claude-account. Lees dit eerst, daarna `FACTSHEET.md` 
 - **Events:** toevoegen in `specials.json`. Met `ticketUrl: "/tickets"` verschijnt het event op
   /tickets met de shop eronder. Na het event toont /tickets vanzelf de lege staat.
 
+## SEO en GEO
+
+- **Structured data:** `Base.astro` (café + website, `@id` `https://cafecosta.nl/#costa`), `groepen.astro`
+  (FAQ en arrangementen met prijzen) en `specials.ts` (events). Prijzen of FAQ gewijzigd? Dan werkt het
+  vanzelf door, want het schema leest dezelfde data als de pagina.
+- **Events:** vul bij een ticket `ticketNaam` in (bv. "All you can drink") en zet `gratisEntree: true`
+  als de entree gratis is. Anders kan Google de ticketprijs als entreeprijs tonen.
+- **`/llms.txt`:** feitenpagina voor AI-zoekmachines, gegenereerd door `src/pages/llms.txt.ts` uit de
+  sitedata. Nieuwe feiten uit de factsheet die AI moet kennen, daar ook toevoegen.
+- **Redirects:** elke pagina uit de oude WordPress-sitemap heeft een eigen doel in `netlify.toml`.
+  Onbekende paden krijgen `404.astro`, geen doorverwijzing naar home.
+- **Bij livegang:** Google Search Console en Bing Webmaster Tools koppelen, sitemap insturen, en het
+  Google Bedrijfsprofiel gelijktrekken met de site.
+
 ## Open punten
 
 - **Formspree:**

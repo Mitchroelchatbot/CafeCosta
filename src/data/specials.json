@@ -7,6 +7,7 @@
     "  poster: pad naar een LIGGENDE (16:9) afbeelding in /public/specials/, of null.",
     "  ticketUrl: alléén invullen als er kaartverkoop is — '/tickets' voor onze eigen ticketpagina.",
     "  lineup: lijst met DJ's/artiesten; details: lijst met korte feiten (open, entree, actie).",
+    "  ticketNaam: wat het ticket is (bv. 'All you can drink'); gratisEntree: true als de entree gratis is.",
     "  popup: true = deze special verschijnt eenmalig als popup bij het openen van de site",
     "         (gaat dan vóór de weekprogramma-popup) tot en met de dag van het event."
   ],
@@ -31,6 +32,8 @@
       "posterAlt": "Poster van Oud & Nieuw 2026-2027 bij Café Costa op donderdag 31 december, met DJ Finn, Mister Costa en DJ Mitch Official. Gratis entree vanaf 21:00, all you can drink € 35 van 21:00 tot 03:00.",
       "ticketUrl": "/tickets",
       "ticketPrijs": 35,
+      "ticketNaam": "All you can drink",
+      "gratisEntree": true,
       "popup": true
     }
   ]
