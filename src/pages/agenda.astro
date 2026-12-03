@@ -1,20 +1,58 @@
 ---
-import { Image, getImage } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Weekprogramma from '../components/Weekprogramma.astro';
+import Beeldkader from '../components/Beeldkader.astro';
 import WeekprogrammaTekst from '../components/WeekprogrammaTekst.astro';
 import Openingstijden from '../components/Openingstijden.astro';
 import { aankomendeSpecials as specials, datumFormat, eventSchema as maakEventSchema, isExtern } from '../data/specials';
-import sfeerVolleZaak from '../assets/sfeer/sfeer-volle-zaak.jpg';
+import sfeerDj from '../assets/sfeer/sfeer-dj-handen-omhoog.jpg';
 import psvPoster from '../assets/psv-matchday.jpg';
 import posterGameNights from '../assets/dagposters/game-nights.jpg';
 import posterStelz from '../assets/dagposters/stelz-donderdag.webp';
 
-// Grote versies voor de lightbox
-const gameNightsGroot = await getImage({ src: posterGameNights, width: 1600, format: 'webp' });
-const stelzGroot = await getImage({ src: posterStelz, width: 1080, format: 'webp' });
 
 const eventSchema = maakEventSchema(specials);
+
+// Vaste avonden (factsheet §3 en §4, schermen §5)
+const vasteAvonden = [
+  {
+    dag: 'Woensdag',
+    titel: 'Game Night',
+    tekst:
+      'Halverwege de week even lekker spelen. Darts, beerpong, XXL Jenga, de borrelkrokodil, sjoelen, dobbelen en een stapel bord- en kaartspellen: meespelen is gratis.',
+    open: '19:00 – 02:00',
+    beeld: posterGameNights,
+    alt: 'Poster van Game Night op woensdag bij Café Costa',
+  },
+  {
+    dag: 'Donderdag',
+    titel: 'Studentenavond',
+    tekst:
+      'Donderdag is studentenavond, met als vaste actie 3 Stëlz voor € 10. En één keer per maand maken we er een <a href="/international-student-night" class="font-semibold text-magenta underline underline-offset-4">International Student Night</a> van.',
+    open: '19:00 – 02:00',
+    beeld: posterStelz,
+    alt: 'Poster van de donderdagactie: 3 Stëlz voor € 10',
+  },
+  {
+    dag: 'Vrijdag & zaterdag',
+    titel: 'The place to be',
+    tekst:
+      "Het weekend begint bij Costa. Elke week staat er een ander programma klaar, met DJ's, thema's en acties. Wat er dit weekend gebeurt, zie je op het weekprogramma.",
+    open: '19:00 – 04:00',
+    beeld: sfeerDj,
+    alt: 'De DJ en een volle zaal met handen in de lucht bij Café Costa',
+    positie: '40% 50%',
+  },
+  {
+    dag: 'Zondag',
+    titel: 'Iedere PSV-wedstrijd live',
+    tekst:
+      'Bij iedere wedstrijd van PSV zijn we open, minimaal 2 uur voor de aftrap. Binnen hangen 8 schermen. Op ons overdekte en verwarmde terras kijk je op 2 schermen en 2 XXL-schermen.',
+    open: null,
+    beeld: psvPoster,
+    alt: 'Matchday-poster van Café Costa: PSV kijken op groot scherm',
+  },
+];
 const badge =
   '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square"><circle cx="11" cy="11" r="7"></circle><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"></path></svg>';
 ---
@@ -110,108 +148,27 @@ const badge =
     )
   }
 
-  {/* 3. VASTE AVONDEN (factsheet §4) */}
+  {/* 3. VASTE AVONDEN (factsheet §4) — vier kaarten met het beeld in één vast staand formaat (4:5) */}
   <section class="bg-paper text-ink">
     <div class="wrap py-20 sm:py-28">
       <h2 class="display display-xl">Vaste avonden</h2>
 
-      <div class="mt-10 border-t-2 border-ink">
-        <article class="grid gap-6 border-b border-ink/20 py-10 lg:grid-cols-12">
-          <p class="display text-2xl text-magenta lg:col-span-2">Woensdag</p>
-          <div class="lg:col-span-6">
-            <h3 class="display display-md">Game Night</h3>
-            <p class="mt-4 text-ink/75">
-              Halverwege de week even lekker spelen. Darts, beerpong, XXL Jenga, de borrelkrokodil, sjoelen, dobbelen en
-              een stapel bord- en kaartspellen: meespelen is gratis.
-            </p>
-            <p class="eyebrow mt-4 text-ink/55">Open 19:00 – 02:00</p>
-          </div>
-          <button
-            type="button"
-            data-lightbox-src={gameNightsGroot.src}
-            data-lightbox-alt="Poster van Game Night op woensdag bij Café Costa"
-            class="ruimte-foto group relative block w-full max-w-72 cursor-zoom-in self-start overflow-hidden lg:col-span-4 lg:justify-self-end"
-            aria-label="Vergroot de poster van Game Night"
-          >
-            <Image
-              src={posterGameNights}
-              alt="Poster van Game Night op woensdag bij Café Costa"
-              widths={[288, 576, 960]}
-              sizes="288px"
-              loading="lazy"
-              class="aspect-video w-full object-cover transition-transform duration-500 group-hover:scale-105"
-            />
-            <span class="foto-badge" aria-hidden="true" set:html={badge} />
-          </button>
-        </article>
-
-        <article class="grid gap-6 border-b border-ink/20 py-10 lg:grid-cols-12">
-          <p class="display text-2xl text-magenta lg:col-span-2">Donderdag</p>
-          <div class="lg:col-span-6">
-            <h3 class="display display-md">Studentenavond</h3>
-            <p class="mt-4 text-ink/75">
-              Donderdag is studentenavond, met als vaste actie 3 Stëlz voor € 10. En één keer per maand maken we er een
-              <a href="/international-student-night" class="font-semibold text-magenta underline underline-offset-4">International Student Night</a> van.
-            </p>
-            <p class="eyebrow mt-4 text-ink/55">Open 19:00 – 02:00</p>
-          </div>
-          <button
-            type="button"
-            data-lightbox-src={stelzGroot.src}
-            data-lightbox-alt="Poster van de donderdagactie: 3 Stëlz voor € 10"
-            class="ruimte-foto group relative block w-full max-w-40 cursor-zoom-in self-start overflow-hidden lg:col-span-4 lg:justify-self-end"
-            aria-label="Vergroot de poster van de donderdagactie"
-          >
-            <Image
-              src={posterStelz}
-              alt="Poster van de donderdagactie: 3 Stëlz voor € 10"
-              widths={[160, 320, 640]}
-              sizes="160px"
-              loading="lazy"
-              class="aspect-[4/5] w-full object-cover transition-transform duration-500 group-hover:scale-105"
-            />
-            <span class="foto-badge" aria-hidden="true" set:html={badge} />
-          </button>
-        </article>
-
-        <article class="grid gap-6 border-b border-ink/20 py-10 lg:grid-cols-12">
-          <p class="display text-2xl text-magenta lg:col-span-2">Vrijdag &amp; zaterdag</p>
-          <div class="lg:col-span-6">
-            <h3 class="display display-md">The place to be in het weekend</h3>
-            <p class="mt-4 text-ink/75">
-              Het weekend begint bij Costa. Elke week staat er een ander programma klaar, met DJ's, thema's en acties.
-              Wat er dit weekend gebeurt, zie je op het weekprogramma.
-            </p>
-            <p class="eyebrow mt-4 text-ink/55">Open 19:00 – 04:00</p>
-          </div>
-          <Image
-            src={sfeerVolleZaak}
-            alt="Volle zaal bij Café Costa in het weekend"
-            widths={[480, 768, 1200]}
-            sizes="(min-width: 1024px) 30vw, 100vw"
-            loading="lazy"
-            class="aspect-[4/3] w-full object-cover lg:col-span-4"
-          />
-        </article>
-
-        <article class="grid gap-6 py-10 lg:grid-cols-12">
-          <p class="display text-2xl text-magenta lg:col-span-2">Zondag</p>
-          <div class="lg:col-span-6">
-            <h3 class="display display-md">Iedere PSV-wedstrijd live</h3>
-            <p class="mt-4 text-ink/75">
-              Bij iedere wedstrijd van PSV zijn we open, minimaal 2 uur voor de aftrap. Binnen hangen 8 schermen.
-              Op ons overdekte en verwarmde terras kijk je op 2 schermen en 2 XXL-schermen.
-            </p>
-          </div>
-          <Image
-            src={psvPoster}
-            alt="Matchday-poster van Café Costa: PSV kijken op groot scherm"
-            widths={[288, 576, 1080]}
-            sizes="(min-width: 1024px) 288px, 100vw"
-            loading="lazy"
-            class="w-full max-w-72 lg:col-span-4 lg:justify-self-end"
-          />
-        </article>
+      {/* Mobiel: één rij om doorheen te vegen; vanaf tablet een raster */}
+      <div class="mt-10 border-t-2 border-ink pt-10">
+      <div class="-mx-5 flex snap-x snap-mandatory scroll-px-5 gap-4 overflow-x-auto px-5 pb-2 [scrollbar-width:none] sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-x-6 sm:gap-y-12 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-4 [&::-webkit-scrollbar]:hidden">
+        {
+          vasteAvonden.map((a) => (
+            <article class="flex w-[78%] shrink-0 snap-start flex-col sm:w-auto">
+              <Beeldkader src={a.beeld} alt={a.alt} soort="foto" verhouding="4/5" positie={a.positie} />
+              <p class="display mt-6 text-xl text-magenta">{a.dag}</p>
+              <h3 class="display display-md mt-1">{a.titel}</h3>
+              <p class="mt-3 text-ink/75" set:html={a.tekst} />
+              {a.open && <p class="eyebrow mt-auto pt-4 text-ink/55">Open {a.open}</p>}
+            </article>
+          ))
+        }
+      </div>
+      <p class="eyebrow mt-6 text-ink/50 sm:hidden" aria-hidden="true">Veeg voor meer avonden →</p>
       </div>
     </div>
   </section>
