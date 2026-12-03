@@ -15,6 +15,9 @@ import { inflateRawSync } from 'node:zlib';
 import { fileURLToPath } from 'node:url';
 
 const MAP_ID = process.env.WEEKPOSTER_FOLDER_ID || '19iSK2oGWS6-Eh9hx5Y6Aw6Ly6mAQrUWG';
+// Vaste weekplanning van de eigenaar (Word-document in de Costa-drive, gedeeld met "iedereen met de link").
+// Leeg = zoeken in de postermap naar een bestand met "planning" of "tekst" in de naam.
+const PLANNING_ID = process.env.WEEKPLANNING_ID ?? '1DIpLCz4zOfcogZtw1LJvpIez06gkR0Mn';
 const TIJDZONE = 'Europe/Amsterdam';
 const MAX_LEEFTIJD_DAGEN = 120; // oudere bestanden zijn van een vorig jaar met hetzelfde weeknummer
 
@@ -123,10 +126,11 @@ export function leesPlanning(tekst, week, nu) {
     if (isoWeek(datum) !== week) throw new Error(`${m[2]}-${m[3]} valt niet in week ${week}`);
     let rest = m[4];
     let open = null;
-    const o = rest.match(/\s*[-–,·]?\s*\(?open:?\s*(\d{1,2}[:.]\d{2})\)?\s*(?:uur)?\s*$/i);
+    // "open 19:00" / "open: 19:00" mag aan het eind of midden in de regel staan
+    const o = rest.match(/\s*[-–,·]?\s*\(?\bopen:?\s*(\d{1,2}[:.]\d{2})\s*(?:uur)?\)?/i);
     if (o) {
       open = tijd(o[1]);
-      rest = rest.slice(0, o.index).trim();
+      rest = `${rest.slice(0, o.index)} ${rest.slice(o.index + o[0].length)}`.replace(/\s+/g, ' ').trim();
     }
     dagen.push({ datum: iso(datum), tekst: rest.replace(/[“”„]/g, '"'), open });
   }
@@ -238,6 +242,9 @@ async function planning(items, week, nu, json) {
     const buf = await readFile(process.env.WEEKTEKST_BESTAND);
     tekst = buf.readUInt32LE(0) === ZIP ? docxNaarTekst(buf) : zonderBom(buf.toString('utf8'));
     bron = process.env.WEEKTEKST_BESTAND;
+  } else if (PLANNING_ID) {
+    tekst = await haalTekst({ id: PLANNING_ID, titel: 'Costa Weekplanning' });
+    bron = PLANNING_ID;
   } else {
     const keuze = items
       .map((it) => {
@@ -271,7 +278,7 @@ async function main() {
     items = await haalLijst();
   } catch (e) {
     log(`Drive-map niet gelezen: ${e.message}. De vorige poster blijft staan.`);
-    if (!process.env.WEEKTEKST_BESTAND) return;
+    if (!process.env.WEEKTEKST_BESTAND && !PLANNING_ID) return;
   }
   for (const [naam, stap] of [['poster', poster], ['weekplanning', planning]]) {
     try {

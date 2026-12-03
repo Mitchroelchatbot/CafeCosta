@@ -3,8 +3,8 @@
     "== WEEKPROGRAMMA — gaat automatisch ==",
     "Bij elke build haalt scripts/haal-weekposter.mjs uit de openbare Google Drive-map (19iSK2oGWS6-Eh9hx5Y6Aw6Ly6mAQrUWG):",
     "1. de poster: het afbeeldingsbestand met 'week <nr>' en 'post' in de naam, bv. 'week 49 post.png';",
-    "2. de weekplanning: een Word-document, Google Doc of .txt met 'planning' of 'tekst' in de naam",
-    "   (bv. 'Costa Weekplanning.docx' met alle weken onder elkaar, elk onder een kop 'Week <nr>').",
+    "2. de weekplanning: het vaste Word-document 'Costa Weekplanning' in de Costa-drive (PLANNING_ID in het script),",
+    "   met alle weken onder elkaar, elk onder een kop 'Week <nr>'.",
     "'bronFileId' (Drive-ID van de poster, voor de popup), 'weekLabel' en 'programma' worden door het script gevuld.",
     "'programma' komt alleen op de site als het van de huidige week is. Netlify bouwt elke nacht opnieuw.",
     "Handmatig kan ook nog: programma.jpg vervangen en bronFileId aanpassen."

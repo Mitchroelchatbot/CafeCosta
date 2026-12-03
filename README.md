@@ -28,8 +28,9 @@ niet, of is Drive onbereikbaar, dan blijft de vorige poster staan en gaat de bui
 - Handmatig kan ook nog: vervang `programma.jpg` (zelfde naam), zet een nieuwe `bronFileId`, commit en push.
 
 **Uitgeschreven weekprogramma (vindbaar in Google).** Hetzelfde script leest ook de weekplanning van de
-eigenaar: een Word-document, Google Doc of .txt in dezelfde Drive-map met "planning" of "tekst" in de naam,
-bv. `Costa Weekplanning.docx` met alle weken onder elkaar. Elke week staat onder een kop met "Week <nr>",
+eigenaar: het vaste Word-document `Costa Weekplanning` in de Costa-drive (gedeeld met "iedereen met de link",
+ID in `PLANNING_ID` bovenin het script), met alle weken onder elkaar. Is `PLANNING_ID` leeg, dan zoekt het
+script in de postermap naar een bestand met "planning" of "tekst" in de naam. Elke week staat onder een kop met "Week <nr>",
 met per dag één regel: `Woe 16-12 21:00 PSV - Vitesse (KNVB Beker) open 18:00`. Het script neemt alleen
 het stuk van de huidige week, controleert dat elke datum in die week valt, en zet het per dag op /agenda
 (component `WeekprogrammaTekst.astro`, met Event-gegevens voor Google). Geen planning van deze week = geen
