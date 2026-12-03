@@ -1,6 +1,6 @@
 # Café Costa – Factsheet (enige bron van waarheid voor de website)
 
-Laatst bijgewerkt: 2 december 2026 · Bron: eigenaar
+Laatst bijgewerkt: 3 december 2026 · Bron: eigenaar
 **Regel:** wat hier niet staat, komt niet op de site.
 
 ---
@@ -67,7 +67,7 @@ Actuele afwijkingen staan in het weekprogramma en op Instagram/Facebook.
 
 ## 5. Sport
 
-- 8 schermen binnen en buiten, waarvan 2 hele grote schermen binnen
+- Schermen: 8 binnen, 2 buiten en 2 XXL-schermen buiten (bijgewerkt 3 december 2026, eigenaar)
 - PSV staat centraal; verder vooral voetbal
 - Overdekt, verwarmd terras met schermen
 
