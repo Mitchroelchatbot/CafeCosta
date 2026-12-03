@@ -1,0 +1,91 @@
+---
+/**
+ * Het weekprogramma uitgeschreven, per dag (vindbaar voor Google en leesbaar voor schermlezers).
+ * Bron: de weekplanning van de eigenaar in de Drive-map ("week 51 tekst"), ingelezen door
+ * scripts/haal-weekposter.mjs naar src/data/deze-week.json → programma.
+ * Alleen zichtbaar als die planning van de huidige week is: oude datums komen nooit op de site.
+ */
+import dezeWeek from '../data/deze-week.json';
+import { SITE } from '../data/site';
+
+type Dag = { datum: string; tekst: string; open: string | null };
+const programma = (dezeWeek as { programma?: { week: number; dagen: Dag[] } | null }).programma;
+
+const TZ = 'Europe/Amsterdam';
+const vandaag = new Intl.DateTimeFormat('sv-SE', { timeZone: TZ }).format(new Date());
+function isoWeek(iso: string) {
+  const d = new Date(`${iso}T00:00:00Z`);
+  const dag = d.getUTCDay() || 7;
+  d.setUTCDate(d.getUTCDate() + 4 - dag);
+  const jan1 = new Date(Date.UTC(d.getUTCFullYear(), 0, 1));
+  return Math.ceil(((d.getTime() - jan1.getTime()) / 86400000 + 1) / 7);
+}
+const actueel = programma && programma.week === isoWeek(vandaag) ? programma.dagen : [];
+
+const dagNaam = new Intl.DateTimeFormat('nl-NL', { weekday: 'short', timeZone: 'UTC' });
+const datumKort = new Intl.DateTimeFormat('nl-NL', { day: 'numeric', month: 'short', timeZone: 'UTC' });
+const datumLang = new Intl.DateTimeFormat('nl-NL', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' });
+const opDatum = (iso: string) => new Date(`${iso}T12:00:00Z`);
+// "Super Saturday" → “Super Saturday”
+const mooi = (t: string) => t.replace(/"([^"]+)"/g, '“$1”');
+const kaal = (t: string) => t.replace(/["“”]/g, '');
+
+/** UTC-offset van Amsterdam op die datum, bv. +01:00 of +02:00 */
+function offset(iso: string) {
+  const deel = new Intl.DateTimeFormat('en-US', { timeZone: TZ, timeZoneName: 'longOffset' })
+    .formatToParts(opDatum(iso))
+    .find((p) => p.type === 'timeZoneName')?.value;
+  return deel?.replace('GMT', '') || '+01:00';
+}
+
+const schema =
+  actueel.length > 0
+    ? {
+        '@context': 'https://schema.org',
+        '@graph': actueel.map((d) => ({
+          '@type': 'Event',
+          name: `${kaal(d.tekst)} bij Café Costa`,
+          startDate: d.open ? `${d.datum}T${d.open}:00${offset(d.datum)}` : d.datum,
+          description: d.open ? `${kaal(d.tekst)}. Open vanaf ${d.open}.` : kaal(d.tekst),
+          eventStatus: 'https://schema.org/EventScheduled',
+          eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+          location: {
+            '@type': 'BarOrPub',
+            name: SITE.name,
+            address: {
+              '@type': 'PostalAddress',
+              streetAddress: SITE.address.street,
+              postalCode: SITE.address.postalCode,
+              addressLocality: SITE.address.city,
+              addressCountry: SITE.address.country,
+            },
+          },
+        })),
+      }
+    : null;
+
+const { class: extra } = Astro.props as { class?: string };
+---
+
+{
+  actueel.length > 0 && (
+    <div class={extra}>
+      <h2 class="eyebrow text-paper/60">Deze week</h2>
+      <ol class="mt-3 border-t border-white/20">
+        {actueel.map((d) => (
+          <li class="grid grid-cols-[4.5rem_1fr] gap-4 border-b border-white/20 py-4 sm:grid-cols-[5.5rem_1fr]">
+            <time datetime={d.datum} class="leading-tight" aria-label={datumLang.format(opDatum(d.datum))}>
+              <span class="display block text-xl text-magenta-hot">{dagNaam.format(opDatum(d.datum)).replace('.', '')}</span>
+              <span class="block text-sm text-paper/60">{datumKort.format(opDatum(d.datum)).replace('.', '')}</span>
+            </time>
+            <span>
+              <span class="block font-semibold text-paper">{mooi(d.tekst)}</span>
+              {d.open && <span class="eyebrow mt-1 block text-paper/55">Open {d.open}</span>}
+            </span>
+          </li>
+        ))}
+      </ol>
+      <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+    </div>
+  )
+}

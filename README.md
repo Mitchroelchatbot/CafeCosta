@@ -27,6 +27,14 @@ niet, of is Drive onbereikbaar, dan blijft de vorige poster staan en gaat de bui
   `WEEKPOSTER_WEEK=50 npm run weekposter`.
 - Handmatig kan ook nog: vervang `programma.jpg` (zelfde naam), zet een nieuwe `bronFileId`, commit en push.
 
+**Uitgeschreven weekprogramma (vindbaar in Google).** Hetzelfde script leest ook de weekplanning van de
+eigenaar: een Word-document, Google Doc of .txt in dezelfde Drive-map met "planning" of "tekst" in de naam,
+bv. `Costa Weekplanning.docx` met alle weken onder elkaar. Elke week staat onder een kop met "Week <nr>",
+met per dag één regel: `Woe 16-12 21:00 PSV - Vitesse (KNVB Beker) open 18:00`. Het script neemt alleen
+het stuk van de huidige week, controleert dat elke datum in die week valt, en zet het per dag op /agenda
+(component `WeekprogrammaTekst.astro`, met Event-gegevens voor Google). Geen planning van deze week = geen
+tekst, alleen de poster. Testen: `WEEKPOSTER_WEEK=51 WEEKTEKST_BESTAND=pad/naar/planning.docx npm run weekposter`.
+
 Geen datums of acties in de sitetekst: de poster is de bron.
 Events (zoals Oud & Nieuw) staan in `src/data/specials.json`.
 

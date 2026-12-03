@@ -164,6 +164,7 @@ Niet vermelden: confetti, een tafel, en dat het zelf getapte biertje betaald wor
 
 - Formulieren via Formspree → info@cafecosta.nl
 - Beantwoord door de bedrijfsleider en de compagnon, binnen 24 uur
-- Weekprogramma: wordt wekelijks in een Google Drive-map gezet; de site haalt het daar op
+- Weekprogramma: wordt wekelijks in een Google Drive-map gezet (poster + weekplanning als tekst); de site haalt het daar op.
+  De weekplanning van de eigenaar is de bron voor het uitgeschreven programma op /agenda
 - Statistieken: er wordt nu niets gemeten. Privacyverklaring bijwerken zodra er analytics bij komt
 - DNS/domein: staat elders, overstap later

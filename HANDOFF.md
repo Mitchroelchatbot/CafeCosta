@@ -88,7 +88,10 @@ Overdracht naar een nieuw Claude-account. Lees dit eerst, daarna `FACTSHEET.md` 
 - **Weekprogramma: gaat automatisch.**
   - De eigenaar zet de poster in de openbare Drive-map `19iSK2oGWS6-Eh9hx5Y6Aw6Ly6mAQrUWG` als
     `week <nr> post.png`.
-  - Bij elke build haalt `scripts/haal-weekposter.mjs` de poster van de huidige ISO-week op. Netlify
+  - De weekplanning (tekst) zet de eigenaar in dezelfde map als Word-document, bv.
+    `Costa Weekplanning.docx`, met alle weken onder elkaar onder een kop "Week <nr>".
+  - Bij elke build haalt `scripts/haal-weekposter.mjs` de poster van de huidige ISO-week op, en het stuk
+    van die week uit de planning (uitgeschreven op /agenda, met Event-gegevens voor Google). Netlify
     bouwt elke nacht opnieuw (`netlify/functions/dagelijkse-build.mjs`, env `BUILD_HOOK_URL`).
   - Geen datums of acties in de sitetekst.
 - **Events:** toevoegen in `specials.json`. Met `ticketUrl: "/tickets"` verschijnt het event op

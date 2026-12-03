@@ -8,5 +8,16 @@ De site bouwt elke nacht opnieuw en pakt dan de poster van de huidige week
 (ISO-weeknummer, maandag t/m zondag). Staand formaat 1080 x 1350 is precies goed.
 
 Staat de poster van deze week er niet? Dan blijft de vorige staan.
+
+WEEKPLANNING (tekst, voor Google)
+Zet in dezelfde map één Word-document, bijvoorbeeld "Costa Weekplanning.docx",
+met alle weken onder elkaar:
+
+  Costa Weekplanning: Week 51
+  Woe 16-12 21:00 PSV - Vitesse (KNVB Beker) open 18:00
+  Don 17-12 "International Student Night" met Mister Costa open 19:00
+
+Per dag één regel: dag, datum, wat er is, en "open" met de tijd aan het eind.
+De site zet alleen de week van nu op /agenda.
 Handmatig vervangen kan nog steeds: overschrijf programma.jpg (zelfde naam)
 en zet een nieuwe bronFileId in src/data/deze-week.json.

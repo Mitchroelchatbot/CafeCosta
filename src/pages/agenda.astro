@@ -2,6 +2,7 @@
 import { Image, getImage } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Weekprogramma from '../components/Weekprogramma.astro';
+import WeekprogrammaTekst from '../components/WeekprogrammaTekst.astro';
 import Openingstijden from '../components/Openingstijden.astro';
 import { aankomendeSpecials as specials, datumFormat, eventSchema as maakEventSchema, isExtern } from '../data/specials';
 import sfeerVolleZaak from '../assets/sfeer/sfeer-volle-zaak.jpg';
@@ -36,6 +37,7 @@ const badge =
             Benieuwd wat er deze week gebeurt? Op het weekprogramma zie je per avond de DJ's, thema's en acties.
             Afwijkende openingstijden staan er ook op.
           </p>
+          <WeekprogrammaTekst class="mt-10" />
           {specials.length > 0 && (
             <a href="#events" class="btn-secondary mt-8 text-paper">
               {specials.length === 1 ? `Ook gepland: ${specials[0].titel}` : 'Bekijk de events'}
