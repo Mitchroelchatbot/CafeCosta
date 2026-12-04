@@ -13,39 +13,69 @@ interface Props {
   ogImage?: string;
   /** false op pagina's die adres, e-mail en socials zelf al tonen (home, contact) */
   footerContact?: boolean;
+  /** Taal van de pagina; standaard Nederlands. 'en' voor de Engelstalige pagina's. */
+  lang?: 'nl' | 'en';
 }
 
-const { title, description, ogImage = '/img/og-costa.jpg', footerContact = true } = Astro.props;
+const { title, description, ogImage = '/img/og-costa.jpg', footerContact = true, lang = 'nl' } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const pad = Astro.url.pathname.replace(/\/$/, '') || '/';
 
-// schema.org/BarOrPub op elke pagina — alleen feiten uit FACTSHEET.md
-const localBusiness = {
+// schema.org op elke pagina — alleen feiten uit FACTSHEET.md (§2 "Expliciet NIET" geldt ook hier).
+// Eén @graph: het café (BarOrPub) en de website, gekoppeld via @id. Zondag staat bewust niet in de
+// openingstijden: alleen open bij PSV, sluitingstijd niet vermelden.
+const costaId = `${SITE.url}/#costa`;
+const structuredData = {
   '@context': 'https://schema.org',
-  '@type': 'BarOrPub',
-  name: SITE.name,
-  url: SITE.url,
-  email: SITE.email,
-  sameAs: Object.values(SITE.socials),
-  image: new URL(ogImage, Astro.site).href,
-  address: {
-    '@type': 'PostalAddress',
-    streetAddress: SITE.address.street,
-    postalCode: SITE.address.postalCode,
-    addressLocality: SITE.address.city,
-    addressCountry: SITE.address.country,
-  },
-  openingHoursSpecification: SITE.openingHours.map((s) => ({
-    '@type': 'OpeningHoursSpecification',
-    dayOfWeek: s.days,
-    opens: s.opens,
-    closes: s.closes,
-  })),
+  '@graph': [
+    {
+      '@type': 'BarOrPub',
+      '@id': costaId,
+      name: SITE.name,
+      description: 'Feestcafé in zomerse sferen op het Stratumseind in Eindhoven, sinds 2002.',
+      url: SITE.url,
+      email: SITE.email,
+      logo: `${SITE.url}/img/logo-costa.png`,
+      image: new URL(ogImage, Astro.site).href,
+      sameAs: Object.values(SITE.socials),
+      hasMap: SITE.routeUrl,
+      foundingDate: '2002',
+      award: ['Party Awards', 'Nightlife Awards'],
+      typicalAgeRange: '18-',
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: SITE.address.street,
+        postalCode: SITE.address.postalCode,
+        addressLocality: SITE.address.city,
+        addressCountry: SITE.address.country,
+      },
+      openingHoursSpecification: SITE.openingHours.map((s) => ({
+        '@type': 'OpeningHoursSpecification',
+        dayOfWeek: s.days,
+        opens: s.opens,
+        closes: s.closes,
+      })),
+      amenityFeature: [
+        'Overdekt en verwarmd terras',
+        '8 schermen binnen en buiten voor sport',
+        'Cafeetje op de eerste verdieping voor groepen van 20 tot 60 personen',
+        'Kluisjes',
+      ].map((name) => ({ '@type': 'LocationFeatureSpecification', name, value: true })),
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${SITE.url}/#website`,
+      url: SITE.url,
+      name: SITE.name,
+      inLanguage: 'nl-NL',
+      publisher: { '@id': costaId },
+    },
+  ],
 };
 ---
 
 <!doctype html>
-<html lang="nl">
+<html lang={lang}>
   <head>
     <meta charset="utf-8" />
     {/* Zoomen nooit blokkeren — bewust géén user-scalable/maximum-scale (bouwprompt §7) */}
@@ -64,10 +94,10 @@ const localBusiness = {
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={new URL(ogImage, Astro.site)} />
-    <meta property="og:locale" content="nl_NL" />
+    <meta property="og:locale" content={lang === 'en' ? 'en_GB' : 'nl_NL'} />
     <meta name="twitter:card" content="summary_large_image" />
 
-    <script type="application/ld+json" set:html={JSON.stringify(localBusiness)} />
+    <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
     <slot name="head" />
   </head>
   <body class="min-h-screen">
@@ -84,7 +114,7 @@ const localBusiness = {
     <PosterLightbox />
     {/* Popup: event-special gaat voor, anders het weekprogramma. Niet op /tickets (daar wordt besteld)
         en de bevestigingspagina's; geen weekprogramma op /agenda (staat daar al). */}
-    {!['/tickets', '/bedankt', '/gesolliciteerd'].includes(pad) && <WeekPopup zonderWeek={pad === '/agenda'} />}
+    {!['/tickets', '/bedankt', '/gesolliciteerd', '/404'].includes(pad) && <WeekPopup zonderWeek={pad === '/agenda'} />}
     <script>
       import '../scripts/formulieren';
     </script>

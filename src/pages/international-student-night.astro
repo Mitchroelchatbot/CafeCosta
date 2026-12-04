@@ -1,0 +1,195 @@
+---
+/**
+ * International Student Night — Engelstalige pagina (factsheet §4, goedgekeurd door de eigenaar).
+ * Datums komen uit src/data/international-student-night.json.
+ */
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import { SITE } from '../data/site';
+import isn from '../data/international-student-night.json';
+import sfeerHanden from '../assets/sfeer/sfeer-handen-omhoog.jpg';
+
+const vandaag = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Amsterdam' }).format(new Date());
+const datums = ((isn.datums as string[]) ?? []).filter((d) => d >= vandaag).sort();
+
+const datumEN = new Intl.DateTimeFormat('en-GB', {
+  weekday: 'long',
+  day: 'numeric',
+  month: 'long',
+  year: 'numeric',
+  timeZone: 'Europe/Amsterdam',
+});
+
+/** De volgende dag, voor de sluitingstijd van 02:00 */
+const volgendeDag = (d: string) => {
+  const t = new Date(`${d}T12:00:00Z`);
+  t.setUTCDate(t.getUTCDate() + 1);
+  return t.toISOString().slice(0, 10);
+};
+
+const essentials = [
+  { label: 'When', tekst: 'Once a month on a Thursday, 19:00 to 02:00' },
+  { label: 'Entry', tekst: 'Free' },
+  { label: 'Music', tekst: 'International hits, all night long' },
+  { label: 'Deals', tekst: '3 Stëlz for € 10 and a pitcher of beer for € 10' },
+];
+
+const faq = [
+  { q: 'Do I need to pay to get in?', a: 'No, entry is free.' },
+  { q: 'What are the drink deals?', a: '3 Stëlz for € 10 and a pitcher of beer for € 10.' },
+  { q: 'How old do I need to be?', a: "You're welcome from 18." },
+  {
+    q: 'Can I come with a group?',
+    a: 'Sure. Want a private space for your group? Rent the café on the first floor for 20 to 60 people, with no room rental fee.',
+  },
+  { q: 'How do I stay updated?', a: 'Follow @cafecostaeindhoven on Instagram, Facebook and TikTok.' },
+  { q: 'Any questions?', a: `Mail ${SITE.email}. We reply within 24 hours.` },
+];
+
+const costa = { '@type': 'BarOrPub', '@id': `${SITE.url}/#costa`, name: SITE.name, url: SITE.url };
+const adres = {
+  '@type': 'PostalAddress',
+  streetAddress: SITE.address.street,
+  postalCode: SITE.address.postalCode,
+  addressLocality: SITE.address.city,
+  addressCountry: SITE.address.country,
+};
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'FAQPage',
+      inLanguage: 'en',
+      mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+    },
+    ...datums.map((d) => ({
+      '@type': 'Event',
+      name: 'International Student Night',
+      inLanguage: 'en',
+      startDate: `${d}T19:00:00+01:00`,
+      endDate: `${volgendeDag(d)}T02:00:00+01:00`,
+      description: 'International Student Night at Café Costa on the Stratumseind in Eindhoven. Free entry and international music.',
+      eventStatus: 'https://schema.org/EventScheduled',
+      eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+      isAccessibleForFree: true,
+      image: `${SITE.url}/img/og-costa.jpg`,
+      offers: {
+        '@type': 'Offer',
+        name: 'Free entry',
+        price: 0,
+        priceCurrency: 'EUR',
+        availability: 'https://schema.org/InStock',
+        url: `${SITE.url}/international-student-night`,
+      },
+      organizer: costa,
+      location: { ...costa, address: adres },
+    })),
+  ],
+};
+---
+
+<Base
+  lang="en"
+  title="International Student Night Eindhoven | Café Costa, Stratumseind"
+  description="Once a month on Thursday, Café Costa on the Stratumseind hosts International Student Night. Free entry, international music, open 19:00 to 02:00."
+>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(schema)} />
+
+  {/* KOP */}
+  <section class="bg-ink pt-16">
+    <div class="wrap grid gap-10 pb-20 pt-14 sm:pb-24 sm:pt-20 lg:grid-cols-12 lg:items-end">
+      <div class="lg:col-span-7">
+        <p class="eyebrow text-magenta-hot">Thursday · Stratumseind 31, Eindhoven</p>
+        <h1 class="display display-hero mt-4">International Student Night</h1>
+        <p class="mt-6 text-lg text-paper/85">
+          New in Eindhoven, or just looking for a good night out with students from all over the world? Once a month,
+          Thursday at Café Costa turns into International Student Night. Entry is free and the DJ plays international
+          music all night.
+        </p>
+      </div>
+      <Image
+        src={sfeerHanden}
+        alt="A packed Café Costa with hands in the air"
+        widths={[480, 768, 1200]}
+        sizes="(min-width: 1024px) 40vw, 100vw"
+        loading="eager"
+        class="aspect-[4/3] w-full object-cover lg:col-span-5"
+      />
+    </div>
+  </section>
+
+  {/* DE BELANGRIJKSTE INFO */}
+  <section class="bg-paper text-ink">
+    <div class="wrap py-20 sm:py-28">
+      <h2 class="display display-xl">The essentials</h2>
+      <dl class="mt-10 grid gap-px border-y border-ink/20 bg-ink/20 sm:grid-cols-2 lg:grid-cols-4">
+        {
+          essentials.map((e) => (
+            <div class="bg-paper py-6 sm:px-6 sm:first:pl-0">
+              <dt class="eyebrow text-magenta">{e.label}</dt>
+              <dd class="mt-2 text-lg font-semibold">{e.tekst}</dd>
+            </div>
+          ))
+        }
+      </dl>
+      <p class="mt-8 max-w-[65ch] text-ink/75">
+        You'll find us at {SITE.address.street}, {SITE.address.city}, right in the middle of the city's party street.
+      </p>
+      <a href={SITE.routeUrl} class="btn-primary mt-8" target="_blank" rel="noopener">Plan your route</a>
+
+      {
+        datums.length > 0 && (
+          <div class="mt-16">
+            <h2 class="display display-lg">Next dates</h2>
+            <ul class="mt-6 border-t border-ink/20">
+              {datums.map((d) => (
+                <li class="flex flex-wrap justify-between gap-2 border-b border-ink/20 py-4 text-lg">
+                  <span class="font-semibold">{datumEN.format(new Date(`${d}T12:00:00+01:00`))}</span>
+                  <span class="text-ink/60">19:00 – 02:00 · free entry</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )
+      }
+    </div>
+  </section>
+
+  {/* VRAGEN */}
+  <section class="bg-ink text-paper">
+    <div class="wrap grid gap-10 py-20 sm:py-28 lg:grid-cols-12">
+      <h2 class="display display-xl lg:col-span-4">Good to know</h2>
+      <div class="border-t border-white/20 lg:col-span-8">
+        {
+          faq.map((item) => (
+            <details class="group border-b border-white/20 py-5">
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-6 text-lg font-semibold [&::-webkit-details-marker]:hidden">
+                {item.q}
+                <span class="display text-2xl text-magenta-hot transition-transform group-open:rotate-45" aria-hidden="true">+</span>
+              </summary>
+              <p class="mt-3 text-paper/75">
+                {item.a}
+                {item.q.startsWith('Can I come') && (
+                  <a href="/groepen#cafeetje" class="ml-1 font-semibold text-magenta-hot underline underline-offset-4">More about the café on the first floor</a>
+                )}
+              </p>
+            </details>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  {/* NEDERLANDSE SAMENVATTING */}
+  <section class="bg-magenta text-white" lang="nl">
+    <div class="wrap grid gap-8 py-16 sm:py-20 lg:grid-cols-12 lg:items-center">
+      <p class="text-lg lg:col-span-8">
+        <span class="font-semibold">In het Nederlands:</span> één keer per maand is het op donderdag International
+        Student Night bij Costa. De entree is gratis, de muziek de hele avond internationaal, en je hebt 3 Stëlz of een
+        pitcher bier voor € 10.
+      </p>
+      <a href="/agenda" class="btn-primary !bg-ink hover:!bg-ink-2 lg:col-span-4 lg:justify-self-end">See this week's programme</a>
+    </div>
+  </section>
+</Base>

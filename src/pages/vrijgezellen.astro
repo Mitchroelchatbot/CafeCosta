@@ -1,0 +1,129 @@
+---
+/**
+ * Vrijgezellen-editie (factsheet §10), eigen pagina voor zoekmachines en AI.
+ * Niet vermelden (factsheet §2): confetti, een tafel, en dat het zelf getapte biertje betaald wordt.
+ */
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import sfeerVlaggetjes from '../assets/sfeer/sfeer-vlaggetjes.jpg';
+
+const klaar = [
+  'De DJ geeft de vrijgezel een persoonlijke shout-out',
+  'Een welkomstshot voor de hele groep, en een extra voor de vrijgezel',
+  'De vrijgezel tapt zelf het eerste biertje achter de bar',
+  "Er gaan camera's mee",
+];
+
+const faq = [
+  {
+    q: 'Op welke avonden kan het?',
+    a: 'Costa is open van woensdag tot en met zaterdag vanaf 19:00. Op vrijdag en zaterdag ben je tot 04:00 welkom.',
+  },
+  {
+    q: 'Willen jullie liever een eigen plek?',
+    a: 'Huur dan het cafeetje op de eerste verdieping, voor 20 tot 60 personen en zonder zaalhuur.',
+    link: { href: '/groepen#cafeetje', tekst: 'Meer over het cafeetje' },
+  },
+  {
+    q: 'Eerst samen eten?',
+    a: 'Met Bier & Pizza krijg je een pizza van Pietza en een halve liter bier voor € 19,50 p.p. Pizza kan tot 22:00.',
+  },
+  { q: 'Vanaf welke leeftijd?', a: 'Iedereen vanaf 18 jaar is welkom.' },
+];
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+};
+---
+
+<Base
+  title="Vrijgezellenfeest in Eindhoven | Café Costa, Stratumseind"
+  description="Vier het vrijgezellenfeest bij Café Costa op het Stratumseind. Meld je groep gratis aan of voor € 7 p.p. met 2 consumptiemunten. Shout-out van de DJ en een welkomstshot."
+>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+
+  {/* KOP */}
+  <section class="bg-ink pt-16">
+    <div class="wrap grid gap-10 pb-20 pt-14 sm:pb-24 sm:pt-20 lg:grid-cols-12 lg:items-end">
+      <div class="lg:col-span-7">
+        <p class="eyebrow text-magenta-hot">Vrijgezellen-editie</p>
+        <h1 class="display display-hero mt-4">Vrijgezellenfeest op het Stratumseind</h1>
+        <p class="mt-6 text-lg text-paper/85">
+          Gaat er iemand trouwen? Sluit de vrijgezellendag af bij Costa. Je komt gewoon met de hele groep langs en viert
+          het feest midden in de zaak. Een tafel heb je niet nodig, alleen een aanmelding vooraf.
+        </p>
+      </div>
+      <Image
+        src={sfeerVlaggetjes}
+        alt="Feest bij Café Costa onder de vlaggetjes"
+        widths={[480, 768, 1200]}
+        sizes="(min-width: 1024px) 40vw, 100vw"
+        loading="eager"
+        class="aspect-[4/3] w-full object-cover lg:col-span-5"
+      />
+    </div>
+  </section>
+
+  {/* AANMELDEN + WAT JULLIE KRIJGEN */}
+  <section class="bg-magenta text-white">
+    <div class="wrap grid gap-12 py-20 sm:py-24 lg:grid-cols-12">
+      <div class="lg:col-span-6">
+        <h2 class="display display-xl">Zo meld je je groep aan</h2>
+        <ul class="mt-8 grid gap-4 sm:grid-cols-2">
+          <li class="border-2 border-white p-5">
+            <p class="display text-3xl">Gratis</p>
+            <p class="mt-1">aanmelden</p>
+          </li>
+          <li class="border-2 border-white p-5">
+            <p class="display text-3xl">€ 7 <span class="text-lg">p.p.</span></p>
+            <p class="mt-1">inclusief 2 consumptiemunten</p>
+          </li>
+        </ul>
+        <a
+          href="/groepen?boek=Vrijgezellen-editie&gelegenheid=Vrijgezellenfeest#aanvragen"
+          class="btn-primary mt-8 !bg-ink hover:!bg-ink-2">Meld je groep aan</a
+        >
+      </div>
+      <div class="lg:col-span-5 lg:col-start-8">
+        <h2 class="display display-lg">Dit staat voor jullie klaar</h2>
+        <ul class="mt-6">
+          {
+            klaar.map((k, i) => (
+              <li class:list={['flex gap-4 border-t border-white/35 py-3', i === klaar.length - 1 && 'border-b']}>
+                <span aria-hidden="true">—</span>
+                {k}
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  {/* GOED OM TE WETEN */}
+  <section class="bg-paper text-ink">
+    <div class="wrap grid gap-10 py-20 sm:py-28 lg:grid-cols-12">
+      <h2 class="display display-xl lg:col-span-4">Goed om te weten</h2>
+      <div class="border-t border-ink lg:col-span-8">
+        {
+          faq.map((item) => (
+            <details class="group border-b border-ink/20 py-5">
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-6 text-lg font-semibold [&::-webkit-details-marker]:hidden">
+                {item.q}
+                <span class="display text-2xl text-magenta transition-transform group-open:rotate-45" aria-hidden="true">+</span>
+              </summary>
+              <p class="mt-3 text-ink/75">
+                {item.a}
+                {item.link && (
+                  <a href={item.link.href} class="ml-1 font-semibold text-magenta underline underline-offset-4">{item.link.tekst}</a>
+                )}
+              </p>
+            </details>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</Base>

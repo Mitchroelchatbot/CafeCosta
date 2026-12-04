@@ -28,7 +28,7 @@ const vasteAvonden = [
     dag: 'Donderdag',
     titel: 'Studentenavond',
     tekst:
-      'Donderdag is studentenavond, met als vaste actie 3 Stëlz voor € 10. En één keer per maand maken we er een International Student Night van.',
+      'Donderdag is studentenavond, met als vaste actie 3 Stëlz voor € 10. En één keer per maand maken we er een <a href="/international-student-night" class="font-semibold text-magenta underline underline-offset-4">International Student Night</a> van.',
     open: '19:00 – 02:00',
     beeld: posterStelz,
     alt: 'Poster van de donderdagactie: 3 Stëlz voor € 10',
@@ -162,7 +162,7 @@ const badge =
               <Beeldkader src={a.beeld} alt={a.alt} soort="foto" verhouding="4/5" positie={a.positie} />
               <p class="display mt-6 text-xl text-magenta">{a.dag}</p>
               <h3 class="display display-md mt-1">{a.titel}</h3>
-              <p class="mt-3 text-ink/75">{a.tekst}</p>
+              <p class="mt-3 text-ink/75" set:html={a.tekst} />
               {a.open && <p class="eyebrow mt-auto pt-4 text-ink/55">Open {a.open}</p>}
             </article>
           ))

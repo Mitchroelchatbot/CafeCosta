@@ -12,6 +12,10 @@ export type Special = {
   posterAlt?: string;
   ticketUrl?: string | null;
   ticketPrijs?: number;
+  /** Wat het ticket is, bv. "All you can drink". Zo denkt Google niet dat de ticketprijs de entree is. */
+  ticketNaam?: string;
+  /** true = de entree is gratis (komt als gratis aanbod in de structured data) */
+  gratisEntree?: boolean;
   popup?: boolean;
 };
 
@@ -34,6 +38,25 @@ export const datumFormat = new Intl.DateTimeFormat('nl-NL', {
 
 export const isExtern = (url: string) => /^https?:\/\//.test(url);
 
+/** Aanbod voor schema.org: gratis entree en/of het ticket, elk met een eigen naam. */
+function aanbod(s: Special) {
+  const ticketUrl = s.ticketUrl ? new URL(s.ticketUrl, SITE.url).href : undefined;
+  const lijst: Record<string, unknown>[] = [];
+  if (s.gratisEntree) {
+    lijst.push({ '@type': 'Offer', name: 'Gratis entree', price: 0, priceCurrency: 'EUR', availability: 'https://schema.org/InStock', url: ticketUrl ?? `${SITE.url}/agenda` });
+  }
+  if (ticketUrl) {
+    lijst.push({
+      '@type': 'Offer',
+      ...(s.ticketNaam ? { name: s.ticketNaam } : {}),
+      url: ticketUrl,
+      ...(s.ticketPrijs ? { price: s.ticketPrijs, priceCurrency: 'EUR' } : {}),
+      availability: 'https://schema.org/InStock',
+    });
+  }
+  return lijst;
+}
+
 export function eventSchema(specials: Special[]) {
   if (specials.length === 0) return null;
   return {
@@ -47,18 +70,12 @@ export function eventSchema(specials: Special[]) {
       eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
       ...(s.poster ? { image: new URL(s.poster, SITE.url).href } : {}),
       ...(s.lineup?.length ? { performer: s.lineup.map((naam) => ({ '@type': 'Person', name: naam })) } : {}),
-      ...(s.ticketUrl
-        ? {
-            offers: {
-              '@type': 'Offer',
-              url: new URL(s.ticketUrl, SITE.url).href,
-              ...(s.ticketPrijs ? { price: s.ticketPrijs, priceCurrency: 'EUR' } : {}),
-              availability: 'https://schema.org/InStock',
-            },
-          }
-        : {}),
+      ...(s.gratisEntree ? { isAccessibleForFree: true } : {}),
+      ...(aanbod(s).length ? { offers: aanbod(s) } : {}),
+      organizer: { '@type': 'BarOrPub', '@id': `${SITE.url}/#costa`, name: SITE.name, url: SITE.url },
       location: {
         '@type': 'BarOrPub',
+        '@id': `${SITE.url}/#costa`,
         name: SITE.name,
         address: {
           '@type': 'PostalAddress',
