@@ -361,7 +361,7 @@ const streep = '<span class="text-magenta" aria-hidden="true">—</span>';
     {/* Sfeerfoto (neon en flessen) met een magenta laag: de huiskleur blijft, de foto schemert erdoorheen */}
     <div class="absolute inset-0 bg-magenta-deep/75 lg:bg-gradient-to-r lg:from-magenta-deep/90 lg:via-magenta/65 lg:to-magenta/25" aria-hidden="true"></div>
     <div class="wrap relative grid gap-10 py-20 sm:py-24 lg:grid-cols-12">
-      <div class="lg:col-span-6">
+      <div class="lg:col-span-6 lg:self-center">
         <p class="eyebrow">Vrijgezellenfeest</p>
         <h2 class="display display-xl mt-3">De Vrijgezellen-editie</h2>
         <p class="mt-6 text-lg text-white/90">
@@ -378,6 +378,8 @@ const streep = '<span class="text-magenta" aria-hidden="true">—</span>';
             <p class="mt-1">inclusief 2 consumptiemunten</p>
           </li>
         </ul>
+        <a href="#aanvragen" class="btn-primary mt-8 !bg-ink hover:!bg-ink-2" data-boek="Vrijgezellen-editie" data-gelegenheid="Vrijgezellenfeest">Meld je groep aan</a>
+        <a href="/vrijgezellen" class="mt-4 block font-semibold underline underline-offset-4 hover:text-ink">Alles over de vrijgezellen-editie</a>
       </div>
       <div class="lg:col-span-5 lg:col-start-8 lg:self-end">
         <Image
@@ -395,8 +397,6 @@ const streep = '<span class="text-magenta" aria-hidden="true">—</span>';
           <li class="flex gap-4 border-t border-white/35 py-3"><span aria-hidden="true">—</span>De vrijgezel tapt zelf het eerste biertje achter de bar</li>
           <li class="flex gap-4 border-y border-white/35 py-3"><span aria-hidden="true">—</span>Er gaan camera's mee</li>
         </ul>
-        <a href="#aanvragen" class="btn-primary mt-8 !bg-ink hover:!bg-ink-2" data-boek="Vrijgezellen-editie" data-gelegenheid="Vrijgezellenfeest">Meld je groep aan</a>
-        <a href="/vrijgezellen" class="mt-4 block font-semibold underline underline-offset-4 hover:text-ink">Alles over de vrijgezellen-editie</a>
       </div>
     </div>
   </section>
