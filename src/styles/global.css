@@ -172,3 +172,35 @@ main p {
     scroll-behavior: auto;
   }
 }
+
+/* ── Beweging bij het scrollen (src/scripts/beweging.ts) ──
+   Het script zet deze klassen alleen als de bezoeker geen beperkte beweging wil. */
+.beweeg-in,
+.beweeg-foto {
+  transition:
+    opacity 700ms cubic-bezier(0.2, 0.7, 0.2, 1),
+    transform 900ms cubic-bezier(0.2, 0.7, 0.2, 1),
+    clip-path 1000ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.beweeg-in:not(.is-in) {
+  opacity: 0;
+  transform: translate3d(0, 1.75rem, 0);
+}
+.beweeg-foto:not(.is-in) {
+  opacity: 0;
+  transform: scale(1.06);
+  clip-path: inset(10% 0 10% 0);
+}
+.beweeg-parallax {
+  will-change: transform;
+}
+.scroll-balk {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 60;
+  height: 3px;
+  background: var(--color-magenta-hot);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  pointer-events: none;
+}
