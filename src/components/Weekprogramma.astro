@@ -59,10 +59,17 @@ const { class: extra, eager = false, zacht = false } = Astro.props;
   .poster-kader {
     transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) scale(var(--s, 1));
     transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
-    transform-style: preserve-3d;
   }
   /* Gloed: een vervaagde kopie van de poster erachter, zodat de kleuren in de achtergrond overlopen */
+  /* Groter dan de poster en naar de randen toe uitgefaded: Safari (iPhone) knipt een blur af op de
+     rand van het element, waardoor er anders een rechthoekig vlak rond de poster zichtbaar wordt */
   .poster-gloed {
+    inset: -12%;
+    width: 124%;
+    height: 124%;
+    object-fit: cover;
+    -webkit-mask-image: radial-gradient(closest-side, #000 55%, transparent 100%);
+    mask-image: radial-gradient(closest-side, #000 55%, transparent 100%);
     filter: blur(40px) saturate(1.4);
     opacity: 0.6;
     transform: scale(1.06);

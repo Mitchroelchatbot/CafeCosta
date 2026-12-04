@@ -1,5 +1,6 @@
 // Beweging bij het scrollen, site-breed. Werkt op de bestaande opmaak, dus pagina's hoeven niets te markeren:
-// 1. Koppen, tekst, foto's en knoppen schuiven zacht in beeld (foto's met een korte onthulling van onder naar boven).
+// 1. Koppen, tekst, foto's, knoppen, lijstregels en formuliervelden schuiven zacht in beeld (foto's met een korte
+//    onthulling). Op elke pagina behalve de homepage schuift ook de paginakop in bij het openen.
 // 2. Achtergrondfoto's van secties bewegen iets trager mee dan de pagina (lichte parallax).
 // 3. Losse getallen in een <dd> (zoals de schermen op de homepage) tellen op vanaf 0.
 // 4. Een dun magenta balkje bovenin laat zien hoe ver je op de pagina bent.
@@ -18,25 +19,41 @@ function start(main: HTMLElement) {
   // ── 1. Inschuiven ──
   const DOELEN =
     'h1, h2, h3, .eyebrow, p, ul, ol, dl, table, form, details, figure, img, video, .btn-primary, .btn-secondary, .ruimte-foto';
+  // Lijsten en formulieren bewegen per regel of veld, zodat er meer gebeurt dan één blok dat inschuift
+  const PER_ONDERDEEL = 'ul, ol, dl, form';
+  // Een openingsbeeld met video of foto over de hele sectie (de homepage) blijft stil bij het laden:
+  // daar moet het grootste beeld meteen staan. Op de andere pagina's schuift de kop bij het openen in.
+  const isBeeldHero = (sectie: HTMLElement) =>
+    !!sectie.querySelector(':scope > video, :scope > img, :scope > picture');
   const kandidaten: HTMLElement[] = [];
-  // De hero (eerste sectie) blijft staan: die is er meteen, en het grootste beeld boven de vouw mag niet wachten.
-  for (const sectie of secties.slice(1)) {
+  secties.forEach((sectie, i) => {
+    if (i === 0 && isBeeldHero(sectie)) return;
     for (const el of sectie.querySelectorAll<HTMLElement>(DOELEN)) {
       if (el.closest('dialog, [role="dialog"]')) continue;
       // Achtergrondfoto's (absoluut over de hele sectie) krijgen parallax, geen inschuif
       if (getComputedStyle(el).position === 'absolute') continue;
       // Alleen het buitenste blok: een <p> in een al bewegende <details> beweegt mee
-      if (el.parentElement?.closest(DOELEN)) {
-        const ouder = el.parentElement.closest(DOELEN)!;
-        if (sectie.contains(ouder)) continue;
+      const ouder = el.parentElement?.closest<HTMLElement>(DOELEN);
+      if (ouder && sectie.contains(ouder)) continue;
+      if (el.matches(PER_ONDERDEEL) && el.children.length > 1) {
+        for (const kind of Array.from(el.children) as HTMLElement[]) {
+          if (kind.matches('input[type="hidden"], script, template') || kind.hidden) continue;
+          if (getComputedStyle(kind).display === 'none' || getComputedStyle(kind).position === 'absolute') continue;
+          kandidaten.push(kind);
+        }
+      } else {
+        kandidaten.push(el);
       }
-      kandidaten.push(el);
     }
-  }
+  });
 
-  // Wat bij het laden al in beeld staat, laten we direct staan (geen knipperen bij openen of terugspringen)
+  // Wat bij het laden al in beeld staat: in de eerste sectie schuift het meteen zacht in (de paginakop),
+  // verderop blijft het staan (geen knipperen bij terugspringen naar een anker)
   const hoogte = window.innerHeight;
-  const teOnthullen = kandidaten.filter((el) => el.getBoundingClientRect().top > hoogte * 0.92);
+  const eerste = secties[0];
+  const teOnthullen = kandidaten.filter(
+    (el) => el.getBoundingClientRect().top > hoogte * 0.92 || (eerste && eerste.contains(el)),
+  );
   for (const el of teOnthullen) {
     el.classList.add(isFoto(el) ? 'beweeg-foto' : 'beweeg-in');
   }
@@ -47,19 +64,21 @@ function start(main: HTMLElement) {
       zichtbaar
         .sort((a, b) => a.getBoundingClientRect().top - b.getBoundingClientRect().top || a.getBoundingClientRect().left - b.getBoundingClientRect().left)
         .forEach((el, i) => {
-          el.style.transitionDelay = `${Math.min(i, 6) * 80}ms`;
+          const wacht = Math.min(i, 8) * 70;
+          el.style.transitionDelay = `${wacht}ms`;
           el.classList.add('is-in');
           // Daarna alle animatieklassen weer weg, zodat hover-effecten van de pagina zelf gewoon werken
           window.setTimeout(() => {
             el.classList.remove('beweeg-in', 'beweeg-foto', 'is-in');
             el.style.transitionDelay = '';
-          }, 1200 + Math.min(i, 6) * 80);
+          }, 1200 + wacht);
           inschuif.unobserve(el);
         });
     },
     { rootMargin: '0px 0px -8% 0px', threshold: 0.05 },
   );
-  teOnthullen.forEach((el) => inschuif.observe(el));
+  // Eén frame wachten zodat de beginstand er staat voordat de eerste elementen inschuiven
+  requestAnimationFrame(() => teOnthullen.forEach((el) => inschuif.observe(el)));
 
   // ── 3. Tellers ──
   const tellers = Array.from(main.querySelectorAll<HTMLElement>('dd')).filter((dd) => /^\d{1,4}$/.test(dd.textContent?.trim() ?? ''));
