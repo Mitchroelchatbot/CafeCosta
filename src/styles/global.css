@@ -204,3 +204,9 @@ main p {
   transform-origin: 0 50%;
   pointer-events: none;
 }
+
+/* Voorgrondfoto op een sfeerfoto: afgeronde hoeken en een diepe schaduw, net als de weekposter */
+.foto-zacht {
+  border-radius: 10px;
+  box-shadow: 0 30px 60px -20px rgb(0 0 0 / 0.8);
+}
