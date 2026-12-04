@@ -96,26 +96,27 @@ const schema = {
 >
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(schema)} />
 
-  {/* KOP */}
-  <section class="bg-ink pt-16">
-    <div class="wrap grid gap-10 pb-20 pt-14 sm:pb-24 sm:pt-20 lg:grid-cols-12 lg:items-end">
+  {/* KOP — de DJ-booth-foto als achtergrond over de volle breedte */}
+  <section class="relative overflow-hidden bg-ink pt-16">
+    <Image
+      src={sfeerDiscoDj}
+      alt="The DJ booth at Café Costa with disco balls above a packed crowd"
+      widths={[768, 1200, 1600]}
+      sizes="100vw"
+      loading="eager"
+      class="absolute inset-0 h-full w-full object-cover object-[60%_40%] lg:object-top"
+    />
+    <div class="absolute inset-0 bg-gradient-to-t from-ink via-ink/70 to-ink/30 lg:bg-gradient-to-r lg:from-ink/95 lg:via-ink/70 lg:to-ink/10" aria-hidden="true"></div>
+    <div class="wrap relative grid min-h-[34rem] items-end pb-20 pt-40 sm:min-h-[40rem] sm:pb-24 lg:grid-cols-12">
       <div class="lg:col-span-7">
         <p class="eyebrow text-magenta-hot">Thursday · Stratumseind 31, Eindhoven</p>
         <h1 class="display display-hero mt-4">International Student Night</h1>
-        <p class="mt-6 text-lg text-paper/85">
+        <p class="mt-6 text-lg text-paper/90">
           New in Eindhoven, or just looking for a good night out with students from all over the world? Once a month,
           Thursday at Café Costa turns into International Student Night. Entry is free and the DJ plays international
           music all night.
         </p>
       </div>
-      <Image
-        src={sfeerDiscoDj}
-        alt="The DJ booth at Café Costa with disco balls above a packed crowd"
-        widths={[480, 768, 1200]}
-        sizes="(min-width: 1024px) 40vw, 100vw"
-        loading="eager"
-        class="aspect-[4/3] w-full object-cover lg:col-span-5"
-      />
     </div>
   </section>
 
