@@ -68,7 +68,7 @@ Actuele afwijkingen staan in het weekprogramma en op Instagram/Facebook.
 
 ## 5. Sport
 
-- Schermen: 8 binnen, 2 buiten en 2 XXL-schermen buiten (bijgewerkt 3 december 2026, eigenaar)
+- Schermen: binnen 7 schermen en 2 XXL-schermen, buiten 2 schermen op het overdekte, verwarmde terras (bijgewerkt 4 december 2026, eigenaar)
 - PSV staat centraal; verder vooral voetbal
 - Overdekt, verwarmd terras met schermen
 
