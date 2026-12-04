@@ -1,5 +1,9 @@
 ---
+import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
+import teamBar from '../assets/nieuw/team-bar.jpg';
+import teamSelfie from '../assets/nieuw/team-selfie.jpg';
+import teamDans from '../assets/nieuw/team-dans.jpg';
 import FormVerborgen from '../components/FormVerborgen.astro';
 import { formAttrs } from '../data/site';
 
@@ -16,6 +20,12 @@ const dagen = ['Donderdag', 'Vrijdag', 'Zaterdag'];
     <div class="wrap pb-16 pt-14 sm:pt-20">
       <h1 class="display display-hero">Werken bij Costa</h1>
       <p class="mt-6 text-lg text-paper/80">Werken waar anderen uitgaan? Kom ons enthousiaste team versterken op het Stratumseind.</p>
+
+      <div class="mt-10 grid grid-cols-2 gap-1 sm:grid-cols-3">
+        <Image src={teamBar} alt="Het team van Café Costa achter de bar" widths={[360, 640, 960]} sizes="(min-width: 640px) 33vw, 50vw" loading="eager" class="col-span-2 aspect-square w-full object-cover sm:col-span-1" />
+        <Image src={teamSelfie} alt="Collega's van Café Costa maken samen een selfie" widths={[360, 640, 960]} sizes="(min-width: 640px) 33vw, 50vw" loading="eager" class="aspect-square w-full object-cover" />
+        <Image src={teamDans} alt="Een barvrouw van Café Costa danst achter de bar" widths={[360, 640, 960]} sizes="(min-width: 640px) 33vw, 50vw" loading="eager" class="aspect-square w-full object-cover" />
+      </div>
 
       <div class="mt-12 grid gap-10 border-t border-white/20 pt-10 sm:grid-cols-2">
         <div>

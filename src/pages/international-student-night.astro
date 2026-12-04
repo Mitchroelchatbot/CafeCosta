@@ -7,7 +7,7 @@ import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import { SITE } from '../data/site';
 import isn from '../data/international-student-night.json';
-import sfeerHanden from '../assets/sfeer/sfeer-handen-omhoog.jpg';
+import sfeerDiscoDj from '../assets/sfeer/sfeer-discobollen-dj.jpg';
 
 const vandaag = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Amsterdam' }).format(new Date());
 const datums = ((isn.datums as string[]) ?? []).filter((d) => d >= vandaag).sort();
@@ -109,8 +109,8 @@ const schema = {
         </p>
       </div>
       <Image
-        src={sfeerHanden}
-        alt="A packed Café Costa with hands in the air"
+        src={sfeerDiscoDj}
+        alt="The DJ booth at Café Costa with disco balls above a packed crowd"
         widths={[480, 768, 1200]}
         sizes="(min-width: 1024px) 40vw, 100vw"
         loading="eager"

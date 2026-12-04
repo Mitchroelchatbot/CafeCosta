@@ -6,19 +6,19 @@ import FormVerborgen from '../components/FormVerborgen.astro';
 
 import heroRuimte from '../assets/ruimte/ruimte-hero-overzicht.jpg';
 import ruimteLichtshow from '../assets/ruimte/ruimte-overzicht-lichtshow.jpg';
-import ruimteTafels from '../assets/ruimte/ruimte-tafels-en-bar.jpg';
+import cafeetjeGezelschap from '../assets/nieuw/cafeetje-gezelschap.jpg';
 import ruimteEigenBar from '../assets/ruimte/ruimte-eigen-bar.jpg';
-import ruimteBarDetail from '../assets/ruimte/ruimte-bar-detail.jpg';
+import cafeetjeBar from '../assets/nieuw/cafeetje-bar.jpg';
 import ruimteDjBooth from '../assets/ruimte/ruimte-dj-booth.jpg';
 
 // Alle feiten op deze pagina: FACTSHEET.md §7 – §14
 
 const ruimteFotos = [
+  { img: cafeetjeBar, alt: 'De bar in het cafeetje op de eerste verdieping, vol met gasten' },
+  { img: cafeetjeGezelschap, alt: 'Een verkleed gezelschap viert feest in het cafeetje' },
   { img: heroRuimte, alt: 'Overzicht van het cafeetje op de eerste verdieping van Café Costa' },
   { img: ruimteLichtshow, alt: 'Het cafeetje op de eerste verdieping met lichtshow' },
-  { img: ruimteTafels, alt: 'Tafels en zitplekken in het cafeetje op de eerste verdieping' },
   { img: ruimteEigenBar, alt: 'De bar in het cafeetje op de eerste verdieping' },
-  { img: ruimteBarDetail, alt: 'Detail van de bar in het cafeetje op de eerste verdieping' },
   { img: ruimteDjBooth, alt: 'De DJ-booth in het cafeetje op de eerste verdieping' },
 ];
 const ruimteFotosGroot = await Promise.all(

@@ -75,7 +75,7 @@ De privacyverklaring noemt automatisch de juiste verwerker (Formspree, Netlify o
 ## Nog openstaand (content)
 
 - [ ] Ronde kleurensticker als webbestand (`costa-logo-web.png`) → nu alleen de wordmark uit het .ai-bestand (TODO in `src/components/Logo.astro`)
-- [ ] Foto's besloten ruimte in vol bedrijf → vervangen max. 2 van de huidige lege-ruimte-foto's (TODO in `src/pages/groepen.astro`)
+- [x] Foto's besloten ruimte in vol bedrijf → vervangen max. 2 van de huidige lege-ruimte-foto's (TODO in `src/pages/groepen.astro`)
 - [ ] Foto van een volle VIP-tafel met flessen → VIP-sectie op `/groepen` heeft nog geen beeld
 - [ ] Liggende (16:9) dagposters voor donderdag/vrijdag/zaterdag → nu tekstblokken zonder beeld
 - [x] TikTok-URL gecontroleerd (Instagram/Facebook/TikTok kloppen)
