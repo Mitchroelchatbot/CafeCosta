@@ -10,8 +10,10 @@ interface Props {
   class?: string;
   /** eager laden als het weekprogramma boven de vouw staat */
   eager?: boolean;
+  /** zachte randen en een gloed van de posterkleuren, zodat de poster opgaat in een fotoachtergrond */
+  zacht?: boolean;
 }
-const { class: extra, eager = false } = Astro.props;
+const { class: extra, eager = false, zacht = false } = Astro.props;
 ---
 
 {
@@ -20,16 +22,28 @@ const { class: extra, eager = false } = Astro.props;
       type="button"
       data-lightbox-src={WEEKPROGRAMMA.src}
       data-lightbox-alt={WEEKPROGRAMMA.alt}
-      class:list={['ruimte-foto group relative block w-full cursor-zoom-in', extra]}
+      class:list={['ruimte-foto group relative block w-full cursor-zoom-in', zacht && 'poster-kader', extra]}
+      data-kantel={zacht ? '' : undefined}
       aria-label="Vergroot het weekprogramma"
     >
+      {zacht && (
+        <img
+          src={WEEKPROGRAMMA.src}
+          alt=""
+          aria-hidden="true"
+          width="1080"
+          height="1350"
+          loading={eager ? 'eager' : 'lazy'}
+          class="poster-gloed pointer-events-none absolute inset-0 h-full w-full"
+        />
+      )}
       <img
         src={WEEKPROGRAMMA.src}
         alt={WEEKPROGRAMMA.alt}
         width="1080"
         height="1350"
         loading={eager ? 'eager' : 'lazy'}
-        class="w-full"
+        class:list={['relative w-full', zacht && 'poster-zacht']}
       />
       <span class="foto-badge !h-auto !w-auto gap-2 px-3 py-2 text-[11px] font-semibold uppercase tracking-[0.2em]" aria-hidden="true">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square"><circle cx="11" cy="11" r="7" /><path d="M21 21l-4.3-4.3M11 8v6M8 11h6" /></svg>
@@ -38,3 +52,55 @@ const { class: extra, eager = false } = Astro.props;
     </button>
   )
 }
+
+
+<style>
+  /* Het kader kantelt mee met de muis (script hieronder); de poster zelf blijft scherp */
+  .poster-kader {
+    transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) scale(var(--s, 1));
+    transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+    transform-style: preserve-3d;
+  }
+  /* Gloed: een vervaagde kopie van de poster erachter, zodat de kleuren in de achtergrond overlopen */
+  .poster-gloed {
+    filter: blur(40px) saturate(1.4);
+    opacity: 0.6;
+    transform: scale(1.06);
+    transition: opacity 0.35s, transform 0.35s;
+  }
+  .poster-kader:hover .poster-gloed,
+  .poster-kader:focus-visible .poster-gloed {
+    opacity: 0.9;
+    transform: scale(1.12);
+  }
+  /* Scherp, met afgeronde hoeken en een diepe schaduw: een lichtbak in plaats van een plaatje */
+  .poster-zacht {
+    border-radius: 10px;
+    box-shadow: 0 30px 60px -20px rgb(0 0 0 / 0.8);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .poster-kader { transform: none !important; transition: none; }
+  }
+</style>
+
+<script>
+  // Laat het weekprogramma licht meekantelen met de muis; alleen bij een muis en zonder 'beperkte beweging'
+  const kaders = document.querySelectorAll<HTMLElement>('[data-kantel]');
+  const mag = window.matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)');
+  kaders.forEach((el) => {
+    el.addEventListener('pointermove', (e) => {
+      if (!mag.matches) return;
+      const r = el.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - 0.5;
+      const y = (e.clientY - r.top) / r.height - 0.5;
+      el.style.setProperty('--ry', `${(x * 10).toFixed(2)}deg`);
+      el.style.setProperty('--rx', `${(-y * 8).toFixed(2)}deg`);
+      el.style.setProperty('--s', '1.03');
+    });
+    el.addEventListener('pointerleave', () => {
+      el.style.removeProperty('--rx');
+      el.style.removeProperty('--ry');
+      el.style.removeProperty('--s');
+    });
+  });
+</script>
