@@ -5,6 +5,9 @@ import { SITE, formAttrs } from '../data/site';
 import FormVerborgen from '../components/FormVerborgen.astro';
 
 import heroRuimte from '../assets/ruimte/ruimte-hero-overzicht.jpg';
+import ruimteLichtshow from '../assets/ruimte/ruimte-overzicht-lichtshow.jpg';
+import ruimteEigenBar from '../assets/ruimte/ruimte-eigen-bar.jpg';
+import ruimteDjBooth from '../assets/ruimte/ruimte-dj-booth.jpg';
 import cafeetjeGezelschap from '../assets/nieuw/cafeetje-gezelschap.jpg';
 import cafeetjeBar from '../assets/nieuw/cafeetje-bar.jpg';
 import shotjesVrijgezellen from '../assets/nieuw/shotjes-twee-flessen.jpg';
@@ -16,10 +19,18 @@ const ruimteFotos = [
   { img: cafeetjeBar, alt: 'De bar in het cafeetje op de eerste verdieping, vol met gasten' },
   { img: cafeetjeGezelschap, alt: 'Een verkleed gezelschap viert feest in het cafeetje' },
 ];
+// De lege zaal: klein in één rij onder de feestfoto's, ook aanklikbaar
+const ruimteLeeg = [
+  { img: heroRuimte, alt: 'Overzicht van het cafeetje op de eerste verdieping van Café Costa' },
+  { img: ruimteLichtshow, alt: 'Het cafeetje op de eerste verdieping met lichtshow' },
+  { img: ruimteEigenBar, alt: 'De bar in het cafeetje op de eerste verdieping' },
+  { img: ruimteDjBooth, alt: 'De DJ-booth in het cafeetje op de eerste verdieping' },
+];
+const alleRuimteFotos = [...ruimteFotos, ...ruimteLeeg];
 const ruimteFotosGroot = await Promise.all(
-  ruimteFotos.map((f) => getImage({ src: f.img, width: 1600, format: 'webp' }))
+  alleRuimteFotos.map((f) => getImage({ src: f.img, width: 1600, format: 'webp' }))
 );
-const gallerySrcs = ruimteFotosGroot.map((f, i) => ({ src: f.src, alt: ruimteFotos[i].alt }));
+const gallerySrcs = ruimteFotosGroot.map((f, i) => ({ src: f.src, alt: alleRuimteFotos[i].alt }));
 
 // Snelkoppelingen naar elk arrangement, in de volgorde van de pagina
 const arrangementen = [
@@ -208,6 +219,28 @@ const streep = '<span class="text-magenta" aria-hidden="true">—</span>';
                 alt={f.alt}
                 widths={[480, 768, 1200]}
                 sizes="(min-width: 640px) 50vw, 100vw"
+                loading="lazy"
+                class="aspect-[4/3] w-full object-cover transition-transform duration-500 group-hover:scale-105"
+              />
+            </button>
+          ))
+        }
+      </div>
+
+      <div class="mt-3 grid grid-cols-4 gap-2 sm:mt-4 sm:gap-3">
+        {
+          ruimteLeeg.map((f, i) => (
+            <button
+              type="button"
+              data-gallery-index={ruimteFotos.length + i}
+              class="ruimte-foto group relative block cursor-zoom-in overflow-hidden rounded-md"
+              aria-label={`Vergroot foto: ${f.alt}`}
+            >
+              <Image
+                src={f.img}
+                alt={f.alt}
+                widths={[160, 320, 480]}
+                sizes="(min-width: 640px) 25vw, 25vw"
                 loading="lazy"
                 class="aspect-[4/3] w-full object-cover transition-transform duration-500 group-hover:scale-105"
               />
