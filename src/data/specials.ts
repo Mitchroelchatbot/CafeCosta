@@ -10,6 +10,10 @@ export type Special = {
   details?: string[];
   poster?: string | null;
   posterAlt?: string;
+  /** 'vierkant' = vierkante poster, niet bijsnijden tot breedbeeld */
+  posterVorm?: 'vierkant';
+  /** Extra knop naar een pagina, bv. de International Student Night-pagina */
+  link?: { href: string; label: string };
   ticketUrl?: string | null;
   ticketPrijs?: number;
   /** Wat het ticket is, bv. "All you can drink". Zo denkt Google niet dat de ticketprijs de entree is. */

@@ -5,6 +5,8 @@
     "Specials verdwijnen vanzelf van de site zodra hun datum voorbij is.",
     "Per special: titel, datum (JJJJ-MM-DD), één alinea tekst, en optioneel:",
     "  poster: pad naar een LIGGENDE (16:9) afbeelding in /public/specials/, of null.",
+    "  posterVorm: 'vierkant' als de poster vierkant is (dan wordt hij niet bijgesneden tot breedbeeld).",
+    "  link: { href, label } = extra knop naar een pagina op de site, bv. /international-student-night.",
     "  ticketUrl: alléén invullen als er kaartverkoop is — '/tickets' voor onze eigen ticketpagina.",
     "  lineup: lijst met DJ's/artiesten; details: lijst met korte feiten (open, entree, actie).",
     "  ticketNaam: wat het ticket is (bv. 'All you can drink'); gratisEntree: true als de entree gratis is.",
@@ -12,6 +14,25 @@
     "         (gaat dan vóór de weekprogramma-popup) tot en met de dag van het event."
   ],
   "specials": [
+    {
+      "titel": "International Student Night",
+      "datum": "2026-12-17",
+      "tijd": "19:00",
+      "tekst": "Op donderdag 17 december is het International Student Night bij Costa, deze keer in kerstsfeer. Ontmoet studenten van over de hele wereld, met de hele avond muziek uit alle hoeken van de wereld. Iedereen is welkom.",
+      "details": [
+        "Open 19:00 – 02:00",
+        "Gratis entree",
+        "3 Stëlz voor € 10 en een pitcher bier voor € 10"
+      ],
+      "poster": "/specials/international-student-night-2026-12-17.webp",
+      "posterVorm": "vierkant",
+      "posterAlt": "Kerstposter van International Student Night bij Café Costa op donderdag 17 december, Stratumseind 31 in Eindhoven. Meet students from all over the world, everyone is welcome.",
+      "gratisEntree": true,
+      "link": {
+        "href": "/international-student-night",
+        "label": "Meer info"
+      }
+    },
     {
       "titel": "Oud & Nieuw 2026-2027",
       "datum": "2026-12-31",

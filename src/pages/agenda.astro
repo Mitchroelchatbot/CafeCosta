@@ -110,7 +110,7 @@ const badge =
                       src={s.poster}
                       alt={s.posterAlt ?? `Poster van ${s.titel}`}
                       loading="lazy"
-                      class="aspect-video w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                      class:list={[s.posterVorm === 'vierkant' ? 'aspect-square' : 'aspect-video', 'w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]']}
                     />
                     <span class="foto-badge" aria-hidden="true" set:html={badge} />
                   </button>
@@ -131,6 +131,11 @@ const badge =
                         </li>
                       ))}
                     </ul>
+                  )}
+                  {s.link && (
+                    <a href={s.link.href} class="btn-primary mt-8 self-start">
+                      {s.link.label}
+                    </a>
                   )}
                   {s.ticketUrl && (
                     <a

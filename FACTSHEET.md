@@ -64,7 +64,7 @@ Actuele afwijkingen staan in het weekprogramma en op Instagram/Facebook.
 
 - **Woensdag – Game Night.** Gratis meespelen: darts, beerpong, XXL Jenga, borrelkrokodil, sjoelen, dobbelen, bord- en kaartspellen.
 - **Donderdag – Studentenavond.** Vaste actie: 3 Stëlz voor €10. Eén keer per maand: International Student Night.
-  - **International Student Night** (bron: eigenaar, 2 december 2026): een studentenavond, één keer per maand op donderdag. Gratis entree, internationale muziek. Acties: 3 Stëlz voor €10 en een pitcher bier voor €10. Krijgt een eigen Engelstalige pagina. Datums volgen van de eigenaar.
+  - **International Student Night** (bron: eigenaar, 2 december 2026): een studentenavond, één keer per maand op donderdag. Gratis entree, internationale muziek. Acties: 3 Stëlz voor €10 en een pitcher bier voor €10. Krijgt een eigen Engelstalige pagina. Datums volgen van de eigenaar. Eerstvolgende: donderdag 17 december 2026, in kerstsfeer (bron: eigenaar, posters 8 december 2026).
 - **Vrijdag & zaterdag – geen vaste naam.** Wisselend programma (DJ's, thema's, acties), zie weekprogramma. Boodschap: dít is the place to be in het weekend.
 - **Zondag – alleen open bij PSV.**
 

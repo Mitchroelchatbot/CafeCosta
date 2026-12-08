@@ -3,7 +3,17 @@
     "== INTERNATIONAL STUDENT NIGHT — datums ==",
     "Zet hier de datums (JJJJ-MM-DD, altijd een donderdag), bv. [\"2027-01-14\", \"2027-02-11\"].",
     "Lege lijst = het blok 'Next dates' is onzichtbaar. Voorbije datums verdwijnen vanzelf.",
-    "Elke datum komt ook als event in de structured data voor Google."
+    "Elke datum komt ook als event in de structured data voor Google.",
+    "Optioneel per datum een poster: zet in 'posters' de datum als sleutel en een pad in /public/specials/ als waarde.",
+    "Optioneel per datum een korte Engelse regel in 'notities' (datum als sleutel)."
   ],
-  "datums": []
+  "datums": [
+    "2026-12-17"
+  ],
+  "posters": {
+    "2026-12-17": "/specials/international-student-night-2026-12-17.webp"
+  },
+  "notities": {
+    "2026-12-17": "A Christmas special: meet students from all over the world. Everyone is welcome."
+  }
 }

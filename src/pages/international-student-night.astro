@@ -12,6 +12,11 @@ import sfeerDiscoDj from '../assets/sfeer/sfeer-discobollen-dj.jpg';
 
 const vandaag = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Amsterdam' }).format(new Date());
 const datums = ((isn.datums as string[]) ?? []).filter((d) => d >= vandaag).sort();
+const posters: Record<string, string> = (isn as { posters?: Record<string, string> }).posters ?? {};
+const notities: Record<string, string> = (isn as { notities?: Record<string, string> }).notities ?? {};
+/** De poster van de eerstvolgende datum die er een heeft */
+const volgendePoster = datums.find((d) => posters[d]);
+const posterAlt = (d: string) => `Poster of International Student Night at Café Costa on ${datumEN.format(new Date(`${d}T12:00:00+01:00`))}`;
 
 const datumEN = new Intl.DateTimeFormat('en-GB', {
   weekday: 'long',
@@ -74,7 +79,7 @@ const schema = {
       eventStatus: 'https://schema.org/EventScheduled',
       eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
       isAccessibleForFree: true,
-      image: `${SITE.url}/img/og-costa.jpg`,
+      image: posters[d] ? new URL(posters[d], SITE.url).href : `${SITE.url}/img/og-costa.jpg`,
       offers: {
         '@type': 'Offer',
         name: 'Free entry',
@@ -144,16 +149,37 @@ const schema = {
 
       {
         datums.length > 0 && (
-          <div class="mt-16">
-            <h2 class="display display-lg">Next dates</h2>
-            <ul class="mt-6 border-t border-ink/20">
-              {datums.map((d) => (
-                <li class="flex flex-wrap justify-between gap-2 border-b border-ink/20 py-4 text-lg">
-                  <span class="font-semibold">{datumEN.format(new Date(`${d}T12:00:00+01:00`))}</span>
-                  <span class="text-ink/60">19:00 – 02:00 · free entry</span>
-                </li>
-              ))}
-            </ul>
+          <div class="mt-16 grid gap-10 lg:grid-cols-12 lg:items-start">
+            <div class={volgendePoster ? 'lg:col-span-7' : 'lg:col-span-12'}>
+              <h2 class="display display-lg">Next dates</h2>
+              <ul class="mt-6 border-t border-ink/20">
+                {datums.map((d) => (
+                  <li class="border-b border-ink/20 py-4">
+                    <div class="flex flex-wrap justify-between gap-2 text-lg">
+                      <span class="font-semibold">{datumEN.format(new Date(`${d}T12:00:00+01:00`))}</span>
+                      <span class="text-ink/60">19:00 – 02:00 · free entry</span>
+                    </div>
+                    {notities[d] && <p class="mt-2 text-ink/75">{notities[d]}</p>}
+                  </li>
+                ))}
+              </ul>
+            </div>
+            {volgendePoster && (
+              <button
+                type="button"
+                data-lightbox-src={posters[volgendePoster]}
+                data-lightbox-alt={posterAlt(volgendePoster)}
+                class="ruimte-foto foto-zacht group relative block w-full max-w-md cursor-zoom-in overflow-hidden lg:col-span-5 lg:justify-self-end"
+                aria-label="Enlarge the poster"
+              >
+                <img
+                  src={posters[volgendePoster]}
+                  alt={posterAlt(volgendePoster)}
+                  loading="lazy"
+                  class="aspect-square w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                />
+              </button>
+            )}
           </div>
         )
       }
