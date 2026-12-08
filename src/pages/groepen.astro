@@ -461,10 +461,17 @@ const streep = '<span class="text-magenta" aria-hidden="true">—</span>';
           </div>
         </div>
 
-        <div class="grid gap-6 sm:grid-cols-2">
+        <div class="grid gap-6 sm:grid-cols-3">
           <div>
             <label for="datum" class="label">Gewenste datum *</label>
             <input id="datum" name="gewenste-datum" type="date" required class="input" />
+          </div>
+          <div>
+            <label for="aankomsttijd" class="label">Verwachte aankomsttijd (indicatie)</label>
+            <select id="aankomsttijd" name="verwachte-aankomsttijd" class="input">
+              <option value="">Kies een tijd</option>
+              {['19:00', '20:00', '21:00', '22:00', '23:00', '00:00', '01:00'].map((t) => <option value={t}>{t}</option>)}
+            </select>
           </div>
           <div>
             <label for="alternatieve-datum" class="label">Alternatieve datum</label>

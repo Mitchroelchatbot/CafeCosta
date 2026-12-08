@@ -126,6 +126,8 @@ Wat de vrijgezellengroep krijgt:
 - De vrijgezel draait één keer gratis aan het rad, altijd prijs (dit is het "welkomstshot")
 - Er gaan camera's mee
 
+Aankomsttijd: de groep kiest zelf een verwachte aankomsttijd (indicatie, hele uren 19:00 t/m 01:00, niet verplicht) in het aanvraagformulier.
+
 Iedereen is welkom, maar er geldt een deurbeleid. Op de site alleen: "Op je bezoek zijn onze algemene voorwaarden van toepassing" (pagina /voorwaarden). Dezelfde zin gaat in de bevestigingsmail.
 
 Niet vermelden: confetti, een tafel, een welkomstshot, zelf bier tappen, de € 7-optie.
