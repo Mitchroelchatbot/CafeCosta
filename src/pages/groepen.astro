@@ -40,7 +40,7 @@ const arrangementen = [
   { id: 'vrijgezellen', label: 'Vrijgezellenfeest' },
   { id: 'sporttafel', label: 'Sporttafel' },
   { id: 'bier-en-pizza', label: 'Bier & Pizza' },
-  { id: 'heel-costa', label: 'Heel Costa' },
+  { id: 'buffet', label: 'Buffet' },
 ];
 
 const keuzes = [
@@ -50,6 +50,7 @@ const keuzes = [
   'Vrijgezellenfeest',
   'Sporttafel',
   'Bier & Pizza',
+  'Buffet',
   'Heel Costa',
   'Anders',
 ];
@@ -415,9 +416,9 @@ const streep = '<span class="text-magenta" aria-hidden="true">—</span>';
     </div>
   </section>
 
-  {/* 5 – 7. SPORTTAFEL (§11), BIER & PIZZA (§12), HEEL COSTA (§13) */}
+  {/* 5 – 8. SPORTTAFEL (§11), BIER & PIZZA (§12), BUFFET (§6), HEEL COSTA (§13) */}
   <section class="bg-paper text-ink">
-    <div class="wrap grid gap-10 py-20 sm:py-28 lg:grid-cols-3 lg:gap-8">
+    <div class="wrap grid gap-10 pt-20 pb-12 sm:pt-28 lg:grid-cols-3 lg:gap-8">
       <article id="sporttafel" class="scroll-mt-32 border-t-2 border-ink pt-6">
         <h2 class="display display-lg">Sporttafel</h2>
         <p class="mt-3 text-ink/75">Met je vrienden de wedstrijd kijken, de munten al op zak.</p>
@@ -441,12 +442,26 @@ const streep = '<span class="text-magenta" aria-hidden="true">—</span>';
         <a href="#aanvragen" class="btn-secondary mt-6" data-boek="Bier & Pizza">Vraag Bier &amp; Pizza aan</a>
       </article>
 
-      <article id="heel-costa" class="scroll-mt-32 border-t-2 border-ink pt-6">
-        <h2 class="display display-lg">Heel Costa afhuren</h2>
-        <p class="mt-4 text-ink/75">
+      <article id="buffet" class="scroll-mt-32 border-t-2 border-ink pt-6">
+        <h2 class="display display-lg">Buffet</h2>
+        <p class="mt-3 text-ink/75">Een warm buffet voor de hele groep, bij elk arrangement.</p>
+        <p class="mt-4"><span class="text-ink/70">vanaf</span> <span class="display text-3xl text-magenta">€ 20,50</span> <span class="text-ink/70">p.p.</span></p>
+        <ul class="mt-4 border-t border-ink/20">
+          <li class="flex gap-4 border-b border-ink/20 py-2.5"><Fragment set:html={streep} /><span>Te bestellen via <a href="https://www.debuffettenboer.nl" target="_blank" rel="noopener" class="font-semibold underline underline-offset-4 hover:text-magenta">De Buffetten Boer</a></span></li>
+          <li class="flex gap-4 border-b border-ink/20 py-2.5"><Fragment set:html={streep} />€ 100 verzorging: wij nemen het aan, zetten het klaar en ruimen op</li>
+          <li class="flex gap-4 border-b border-ink/20 py-2.5"><Fragment set:html={streep} />Altijd in overleg met ons</li>
+        </ul>
+        <a href="#aanvragen" class="btn-secondary mt-6" data-boek="Buffet">Vraag een buffet aan</a>
+      </article>
+    </div>
+
+    <div class="wrap pb-20 sm:pb-28">
+      <article id="heel-costa" class="scroll-mt-32 flex flex-col gap-4 border-y-2 border-ink py-6 lg:flex-row lg:items-center lg:gap-8">
+        <h2 class="display display-lg shrink-0">Heel Costa afhuren</h2>
+        <p class="text-ink/75 lg:flex-1">
           Wil je heel Café Costa voor jezelf? Dat kan op aanvraag. Vertel ons in het formulier wat je in gedachten hebt.
         </p>
-        <a href="#aanvragen" class="btn-secondary mt-6" data-boek="Heel Costa">Vraag heel Costa aan</a>
+        <a href="#aanvragen" class="btn-secondary shrink-0" data-boek="Heel Costa">Vraag heel Costa aan</a>
       </article>
     </div>
   </section>

@@ -77,6 +77,7 @@ Actuele afwijkingen staan in het weekprogramma en op Instagram/Facebook.
 ## 6. Eten
 
 - Samenwerking met Pietza (pizza van de buren uit de houtoven), tot 22:00
+- Op /groepen een eigen kaart "Buffet" (vanaf € 20,50 p.p.)
 - Buffet laten komen via De Buffetten Boer (www.debuffettenboer.nl), vanaf € 20,50 p.p. Mag bij alle arrangementen, altijd in overleg met Costa. Costa rekent € 100 verzorgingskosten: aannemen, klaarzetten, opruimen en aanwezig zijn voor het ophalen (8 december 2026)
 
 ---
