@@ -128,7 +128,7 @@ Wat de vrijgezellengroep krijgt:
 
 Aankomsttijd: de groep kiest zelf een verwachte aankomsttijd (indicatie, hele uren 19:00 t/m 01:00, niet verplicht) in het aanvraagformulier.
 
-Iedereen is welkom, maar er geldt een deurbeleid. Op de site alleen: "Op je bezoek zijn onze algemene voorwaarden van toepassing" (pagina /voorwaarden). Dezelfde zin gaat in de bevestigingsmail.
+Iedereen is welkom, maar er geldt een deurbeleid. Niet bij het aanmelden op de site; alleen in de bevestigingsmail verwijzen naar de algemene voorwaarden (cafecosta.nl/voorwaarden, link in de footer).
 
 Niet vermelden: confetti, een tafel, een welkomstshot, zelf bier tappen, de € 7-optie.
 
