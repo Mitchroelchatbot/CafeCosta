@@ -125,13 +125,12 @@ Geen tafel: de groep komt gewoon gezellig langs. Groepen melden zich vooraf aan:
 Wat de vrijgezellengroep krijgt:
 - Persoonlijke shout-out van de DJ (gegarandeerd)
 - De vrijgezel draait één keer gratis aan het rad, altijd prijs (dit is het "welkomstshot")
-- Er gaan camera's mee
 
 Aankomsttijd: de groep kiest zelf een verwachte aankomsttijd (indicatie, hele uren 19:00 t/m 01:00, niet verplicht) in het aanvraagformulier.
 
 Iedereen is welkom, maar er geldt een deurbeleid. Niet bij het aanmelden op de site; alleen in de bevestigingsmail verwijzen naar de algemene voorwaarden (cafecosta.nl/voorwaarden, link in de footer).
 
-Niet vermelden: confetti, een tafel, een welkomstshot, zelf bier tappen, de € 7-optie.
+Niet vermelden: confetti, een tafel, een welkomstshot, zelf bier tappen, de € 7-optie, camera's.
 
 ## 11. Sporttafel
 
