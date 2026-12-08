@@ -1,0 +1,148 @@
+---
+/**
+ * Decoratie uit de Costa-huisstijl (palmen, jungle-bladeren, paradijsvogelbloem, neon-jungle).
+ * Zet hem als eerste kind in een <section>. Alles is aria-hidden en klikt er dwars doorheen.
+ *
+ *  soort="neon"     donkere secties: neon-jungle als achtergrond met een donkere laag erover.
+ *                   De sectie krijgt `relative isolate overflow-hidden`.
+ *  soort="bladeren" lichte secties: kleurige bladeren in een hoek, een bloem in de andere.
+ *  soort="palm"     lichte secties: een zachte magenta palm die rustig wiegt, en een bladsilhouet.
+ *
+ * Op een sectie met een sfeerfoto als achtergrond: zet `opFoto` en plaats de Jungle ná de foto en
+ * de kleurlaag, dan komt hij boven de foto maar onder de tekst. Anders gaat hij achter de inhoud
+ * (de sectie heeft dan `relative isolate overflow-hidden` nodig).
+ * `spiegel` zet de hoeken andersom, voor afwisseling tussen secties.
+ * Beweging (wiegen) staat uit bij beperkte beweging.
+ */
+import { Image } from 'astro:assets';
+import neon from '../assets/decor/neon-jungle.jpg';
+import bladeren from '../assets/decor/bladeren.png';
+import bloem from '../assets/decor/paradijsvogelbloem.png';
+import palm from '../assets/decor/palm-silhouet.png';
+import bladSilhouet from '../assets/decor/bladeren-silhouet.png';
+
+interface Props {
+  soort: 'neon' | 'bladeren' | 'palm';
+  opFoto?: boolean;
+  spiegel?: boolean;
+}
+const { soort, opFoto = false, spiegel = false } = Astro.props;
+---
+
+{soort === 'neon' ? (
+  <>
+    <Image
+      src={neon}
+      alt=""
+      widths={[640, 1024, 1400]}
+      sizes="100vw"
+      loading="lazy"
+      decoding="async"
+      quality={70}
+      class="absolute inset-0 -z-10 h-full w-full object-cover"
+    />
+    <div class="absolute inset-0 -z-10 bg-ink/60 lg:bg-gradient-to-r lg:from-ink/85 lg:via-ink/50 lg:to-ink/20" aria-hidden="true"></div>
+  </>
+) : (
+  <div
+    class:list={['jungle pointer-events-none absolute inset-0 overflow-hidden', !opFoto && '-z-10', spiegel && 'is-gespiegeld', opFoto && 'op-foto']}
+    aria-hidden="true"
+  >
+    {soort === 'bladeren' ? (
+      <>
+        <Image src={bladeren} alt="" widths={[200, 400, 720]} sizes="(min-width: 1024px) 360px, 40vw" loading="lazy" decoding="async" class="hoek-groot jungle-wieg-zacht" />
+        <Image src={bloem} alt="" widths={[120, 240, 320]} sizes="(min-width: 1024px) 150px, 22vw" loading="lazy" decoding="async" class="hoek-klein bloem" />
+      </>
+    ) : (
+      <>
+        <Image src={palm} alt="" widths={[200, 400]} sizes="(min-width: 1024px) 320px, 40vw" loading="lazy" decoding="async" quality={50} class="hoek-groot palm jungle-wieg" />
+        <Image src={bladSilhouet} alt="" widths={[160, 320]} sizes="(min-width: 1024px) 240px, 30vw" loading="lazy" decoding="async" quality={50} class="hoek-klein blad-silhouet" />
+      </>
+    )}
+  </div>
+)}
+
+<style>
+  .jungle :global(img) {
+    position: absolute;
+    max-width: none;
+    height: auto;
+  }
+  /* Groot element onderaan in de hoek, klein element bovenaan in de andere hoek */
+  .hoek-groot {
+    width: clamp(150px, 24vw, 360px);
+    bottom: -2.5rem;
+    right: -3rem;
+    transform-origin: 70% 100%;
+  }
+  .hoek-klein {
+    width: clamp(70px, 10vw, 150px);
+    top: -1.5rem;
+    left: -1.5rem;
+  }
+  .bloem {
+    transform: rotate(-25deg);
+  }
+  .palm {
+    width: clamp(140px, 22vw, 320px);
+    bottom: -1.5rem;
+    opacity: 0.2;
+    transform-origin: 50% 100%;
+  }
+  .blad-silhouet {
+    width: clamp(110px, 16vw, 240px);
+    top: -3rem;
+    opacity: 0.13;
+    transform: rotate(160deg);
+  }
+  /* Palm links onder en blad rechts boven, tenzij gespiegeld */
+  .jungle:not(.is-gespiegeld) .palm {
+    left: -2.5rem;
+    right: auto;
+  }
+  .jungle:not(.is-gespiegeld) .blad-silhouet {
+    right: -3rem;
+    left: auto;
+  }
+  .is-gespiegeld .hoek-groot:not(.palm) {
+    right: auto;
+    left: -3rem;
+    scale: -1 1;
+  }
+  .is-gespiegeld .hoek-klein:not(.blad-silhouet) {
+    left: auto;
+    right: -1.5rem;
+    scale: -1 1;
+  }
+  .is-gespiegeld .palm {
+    right: -2.5rem;
+    scale: -1 1;
+  }
+  .is-gespiegeld .blad-silhouet {
+    left: -3rem;
+  }
+  /* Over een sfeerfoto mag het silhouet iets sterker, anders verdwijnt het in de foto */
+  .op-foto .palm {
+    opacity: 0.35;
+  }
+  .op-foto .blad-silhouet {
+    opacity: 0.25;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .jungle-wieg {
+      animation: jungle-wieg 8s ease-in-out infinite;
+    }
+    .jungle-wieg-zacht {
+      animation: jungle-wieg-zacht 10s ease-in-out infinite;
+    }
+  }
+  @keyframes jungle-wieg {
+    0%, 100% { rotate: -2deg; }
+    50% { rotate: 2deg; }
+  }
+  @keyframes jungle-wieg-zacht {
+    0%, 100% { rotate: -1deg; }
+    50% { rotate: 1.5deg; }
+  }
+</style>

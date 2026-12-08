@@ -1,4 +1,5 @@
 ---
+import Jungle from '../components/Jungle.astro';
 import Base from '../layouts/Base.astro';
 import Weekprogramma from '../components/Weekprogramma.astro';
 import Beeldkader from '../components/Beeldkader.astro';
@@ -65,7 +66,8 @@ const badge =
   {eventSchema && <script slot="head" type="application/ld+json" set:html={JSON.stringify(eventSchema)} />}
 
   {/* 1. WEEKPROGRAMMA — eerst wat er deze week gebeurt */}
-  <section class="bg-ink pt-16">
+  <section class="relative isolate overflow-hidden bg-ink pt-16">
+    <Jungle soort="neon" />
     <div class="wrap pb-20 pt-14 sm:pb-28 sm:pt-20">
       <div class="grid gap-10 lg:grid-cols-12 lg:items-start">
         <div class="lg:col-span-5">
@@ -149,7 +151,8 @@ const badge =
   }
 
   {/* 3. VASTE AVONDEN (factsheet §4) — vier kaarten met het beeld in één vast staand formaat (4:5) */}
-  <section class="bg-paper text-ink">
+  <section class="relative isolate overflow-hidden bg-paper text-ink">
+    <Jungle soort="bladeren" />
     <div class="wrap py-20 sm:py-28">
       <h2 class="display display-xl">Vaste avonden</h2>
 
@@ -174,7 +177,8 @@ const badge =
   </section>
 
   {/* OPENINGSTIJDEN (factsheet §3) */}
-  <section class="bg-ink">
+  <section class="relative isolate overflow-hidden bg-ink">
+    <Jungle soort="neon" />
     <div class="wrap grid gap-10 py-20 sm:py-28 lg:grid-cols-12">
       <h2 class="display display-xl lg:col-span-5">Openingstijden</h2>
       <Openingstijden class="text-lg lg:col-span-6 lg:col-start-7" />

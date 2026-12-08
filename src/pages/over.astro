@@ -1,4 +1,5 @@
 ---
+import Jungle from '../components/Jungle.astro';
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 
@@ -24,7 +25,8 @@ const impressie = [
   title="Over Café Costa | Feestcafé op het Stratumseind sinds 2002"
   description="Café Costa is sinds 2002 het feestcafé in zomerse sferen op het Stratumseind in Eindhoven. Meermaals winnaar van de Party Awards en de Nightlife Awards."
 >
-  <section class="bg-ink pt-16">
+  <section class="relative isolate overflow-hidden bg-ink pt-16">
+    <Jungle soort="neon" />
     <div class="wrap pb-20 pt-14 sm:pb-28 sm:pt-20">
       <div class="grid gap-8 lg:grid-cols-12 lg:items-end">
         <div class="lg:col-span-8">
@@ -60,7 +62,8 @@ const impressie = [
     </div>
   </section>
 
-  <section class="bg-paper text-ink">
+  <section class="relative isolate overflow-hidden bg-paper text-ink">
+    <Jungle soort="bladeren" />
     <div class="wrap py-20 sm:py-28">
       <h2 class="display display-xl">Impressie</h2>
       <div class="mt-10 grid grid-cols-2 gap-1 sm:grid-cols-3">

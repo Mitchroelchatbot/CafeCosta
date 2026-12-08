@@ -1,4 +1,5 @@
 ---
+import Jungle from '../components/Jungle.astro';
 import Base from '../layouts/Base.astro';
 import { SITE, FORMSPREE } from '../data/site';
 
@@ -13,7 +14,8 @@ const verwerker =
   title="Privacyverklaring | Café Costa Eindhoven"
   description="Hoe Café Costa omgaat met je gegevens: wie de formulieren verwerkt, geen statistieken, en wat ingesloten diensten zoals de ticketshop doen."
 >
-  <section class="bg-paper pt-16 text-ink">
+  <section class="relative isolate overflow-hidden bg-paper pt-16 text-ink">
+    <Jungle soort="palm" />
     <div class="wrap grid gap-10 py-20 sm:py-28 lg:grid-cols-12">
       <div class="lg:col-span-5">
         <h1 class="display display-hero">Privacy&shy;verklaring</h1>

@@ -3,6 +3,7 @@
  * Vrijgezellenfeest (factsheet §10), eigen pagina voor zoekmachines en AI.
  * Niet vermelden (factsheet §2): confetti, een tafel, een welkomstshot, zelf bier tappen, € 7-optie.
  */
+import Jungle from '../components/Jungle.astro';
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import shotjes from '../assets/nieuw/shotjes-twee-flessen.jpg';
@@ -59,6 +60,7 @@ const faqSchema = {
       class="absolute inset-0 h-full w-full object-cover"
     />
     <div class="absolute inset-0 bg-ink/60 lg:bg-gradient-to-r lg:from-ink/85 lg:via-ink/55 lg:to-ink/30" aria-hidden="true"></div>
+    <Jungle soort="bladeren" opFoto />
     <div class="wrap relative grid gap-10 pb-20 pt-14 sm:pb-24 sm:pt-20 lg:grid-cols-12 lg:items-end">
       <div class="lg:col-span-7">
         <p class="eyebrow text-magenta-hot">Vrijgezellenfeest</p>
@@ -74,7 +76,7 @@ const faqSchema = {
         widths={[480, 768, 1200]}
         sizes="(min-width: 1024px) 40vw, 100vw"
         loading="eager"
-        class="foto-zacht aspect-[4/3] w-full object-cover lg:col-span-5"
+        class="foto-zacht aspect-[3/2] w-full object-cover lg:col-span-5"
       />
     </div>
   </section>
@@ -115,7 +117,8 @@ const faqSchema = {
   </section>
 
   {/* GOED OM TE WETEN */}
-  <section class="bg-paper text-ink">
+  <section class="relative isolate overflow-hidden bg-paper text-ink">
+    <Jungle soort="bladeren" />
     <div class="wrap grid gap-10 py-20 sm:py-28 lg:grid-cols-12">
       <h2 class="display display-xl lg:col-span-4">Goed om te weten</h2>
       <div class="border-t border-ink lg:col-span-8">

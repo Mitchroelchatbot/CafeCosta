@@ -1,4 +1,5 @@
 ---
+import Jungle from '../components/Jungle.astro';
 import Base from '../layouts/Base.astro';
 import { SITE } from '../data/site';
 
@@ -22,7 +23,8 @@ const regels = [
   title="Algemene voorwaarden | Café Costa Eindhoven"
   description="De algemene voorwaarden van Café Costa op het Stratumseind: toegang vanaf 18 jaar, deurbeleid, annuleren en eten van buiten."
 >
-  <section class="bg-paper pt-16 text-ink">
+  <section class="relative isolate overflow-hidden bg-paper pt-16 text-ink">
+    <Jungle soort="palm" />
     <div class="wrap grid gap-10 py-20 sm:py-28 lg:grid-cols-12">
       <div class="lg:col-span-5">
         <h1 class="display display-hero">Algemene voor&shy;waarden</h1>

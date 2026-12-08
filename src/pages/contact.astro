@@ -1,4 +1,5 @@
 ---
+import Jungle from '../components/Jungle.astro';
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import gevelDag from '../assets/nieuw/gevel-dag.jpg';
@@ -13,7 +14,8 @@ import { SITE, formAttrs } from '../data/site';
   description="Contact met Café Costa, Stratumseind 31 in Eindhoven: mail naar info@cafecosta.nl of gebruik het contactformulier. We reageren binnen 24 uur."
   footerContact={false}
 >
-  <section class="bg-ink pt-16">
+  <section class="relative isolate overflow-hidden bg-ink pt-16">
+    <Jungle soort="neon" />
     <div class="wrap pb-20 pt-14 sm:pb-28 sm:pt-20">
       <h1 class="display display-hero">Contact</h1>
 
@@ -59,7 +61,8 @@ import { SITE, formAttrs } from '../data/site';
     </div>
   </section>
 
-  <section class="bg-paper text-ink">
+  <section class="relative isolate overflow-hidden bg-paper text-ink">
+    <Jungle soort="palm" />
     <div class="wrap grid gap-10 py-20 sm:py-28 lg:grid-cols-12">
       <h2 class="display display-xl lg:col-span-5">Openingstijden</h2>
       <Openingstijden toon="licht" class="text-lg lg:col-span-6 lg:col-start-7" />

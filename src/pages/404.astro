@@ -1,4 +1,5 @@
 ---
+import Jungle from '../components/Jungle.astro';
 import Base from '../layouts/Base.astro';
 ---
 
@@ -6,7 +7,8 @@ import Base from '../layouts/Base.astro';
   title="Pagina niet gevonden | Café Costa Eindhoven"
   description="Deze pagina bestaat niet (meer). Kijk in de agenda, boek iets voor je groep of koop je tickets."
 >
-  <section class="flex min-h-svh flex-col justify-center bg-ink pt-16 text-white">
+  <section class="relative isolate overflow-hidden flex min-h-svh flex-col justify-center bg-ink pt-16 text-white">
+    <Jungle soort="neon" />
     <div class="wrap py-20">
       <p class="eyebrow">404</p>
       <h1 class="display display-hero mt-4">Deze pagina is al naar huis</h1>

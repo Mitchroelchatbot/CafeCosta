@@ -1,4 +1,5 @@
 ---
+import Jungle from '../components/Jungle.astro';
 import Base from '../layouts/Base.astro';
 import tickets from '../data/tickets.json';
 import { SITE } from '../data/site';
@@ -25,7 +26,8 @@ const totVan = (datum: string) => new Date(`${datum}T23:59:59+01:00`).getTime() 
 >
   {eventSchema && <script slot="head" type="application/ld+json" set:html={JSON.stringify(eventSchema)} />}
 
-  <section class="bg-ink pt-16">
+  <section class="relative isolate overflow-hidden bg-ink pt-16">
+    <Jungle soort="neon" />
     <div class="wrap pb-6 pt-14 sm:pt-20">
       <h1 class="display display-hero text-paper">Tickets</h1>
     </div>
@@ -33,7 +35,8 @@ const totVan = (datum: string) => new Date(`${datum}T23:59:59+01:00`).getTime() 
 
   {
     events.map((s, i) => (
-      <section data-event-tot={totVan(s.datum)} class:list={[i % 2 === 0 ? 'bg-ink' : 'bg-paper text-ink']}>
+      <section data-event-tot={totVan(s.datum)} class:list={['relative isolate overflow-hidden', i % 2 === 0 ? 'bg-ink' : 'bg-paper text-ink']}>
+        <Jungle soort={i % 2 === 0 ? 'neon' : 'bladeren'} spiegel={i % 4 === 3} />
         <div class:list={['wrap pb-20 pt-10 sm:pb-28', i === 0 && 'border-t border-white/20']}>
           <p class="eyebrow text-magenta-hot">
             {datumFormat.format(new Date(`${s.datum}T12:00:00`))}
@@ -118,7 +121,8 @@ const totVan = (datum: string) => new Date(`${datum}T23:59:59+01:00`).getTime() 
   }
 
   {/* LEGE STAAT — zichtbaar als er (nog of niet meer) geen events zijn */}
-  <section data-tickets-leeg class:list={['bg-ink', events.length > 0 && 'hidden']}>
+  <section data-tickets-leeg class:list={['relative isolate overflow-hidden bg-ink', events.length > 0 && 'hidden']}>
+    <Jungle soort="neon" />
     <div class="wrap border-t border-white/20 pb-24 pt-10 sm:pb-32">
       <h2 class="display display-xl">Nieuwe events volgen</h2>
       <p class="mt-6 text-lg text-paper/75">

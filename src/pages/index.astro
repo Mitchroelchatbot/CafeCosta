@@ -1,4 +1,5 @@
 ---
+import Jungle from '../components/Jungle.astro';
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Marquee from '../components/Marquee.astro';
@@ -151,7 +152,8 @@ const faqSchema = {
   }
 
   {/* 2. HET CAFEETJE OP DE EERSTE VERDIEPING — de belangrijkste USP */}
-  <section class="bg-paper text-ink">
+  <section class="relative isolate overflow-hidden bg-paper text-ink">
+    <Jungle soort="bladeren" />
     <div class="wrap py-20 sm:py-28">
       <div class="grid border-t border-ink lg:grid-cols-12">
         <a href="/groepen#cafeetje" class="group relative block overflow-hidden lg:col-span-7">
@@ -283,6 +285,7 @@ const faqSchema = {
       class="absolute inset-0 h-full w-full object-cover"
     />
     <div class="absolute inset-0 bg-ink/75" aria-hidden="true"></div>
+    <Jungle soort="palm" opFoto />
     <div class="wrap relative grid gap-8 py-24 sm:py-32 lg:grid-cols-12 lg:items-end">
       <h2 class="display display-xl lg:col-span-7">
         Meermaals winnaar van de Party Awards en de Nightlife Awards
@@ -297,7 +300,8 @@ const faqSchema = {
   </section>
 
   {/* VEELGESTELDE VRAGEN */}
-  <section class="bg-paper text-ink">
+  <section class="relative isolate overflow-hidden bg-paper text-ink">
+    <Jungle soort="palm" />
     <div class="wrap grid gap-10 py-20 sm:py-28 lg:grid-cols-12">
       <h2 class="display display-xl lg:col-span-4">Veelgestelde vragen</h2>
       <div class="border-t border-ink lg:col-span-8">
@@ -317,7 +321,8 @@ const faqSchema = {
   </section>
 
   {/* 6. PRAKTISCH — openingstijden, adres, e-mail, socials */}
-  <section class="bg-ink">
+  <section class="relative isolate overflow-hidden bg-ink">
+    <Jungle soort="neon" />
     <div class="wrap grid gap-12 py-20 sm:py-28 lg:grid-cols-12">
       <div class="lg:col-span-5">
         <h2 class="display display-xl">Langskomen</h2>

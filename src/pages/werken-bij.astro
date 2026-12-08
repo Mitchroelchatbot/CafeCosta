@@ -1,4 +1,5 @@
 ---
+import Jungle from '../components/Jungle.astro';
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import teamBar from '../assets/nieuw/team-bar.jpg';
@@ -16,7 +17,8 @@ const dagen = ['Donderdag', 'Vrijdag', 'Zaterdag'];
   title="Werken bij Café Costa | Barpersoneel, runners en shiftmanagers"
   description="Werken bij Café Costa op het Stratumseind in Eindhoven: we zoeken barmannen en barvrouwen, runners en shiftmanagers. Solliciteer via het formulier."
 >
-  <section class="bg-ink pt-16">
+  <section class="relative isolate overflow-hidden bg-ink pt-16">
+    <Jungle soort="neon" />
     <div class="wrap pb-16 pt-14 sm:pt-20">
       <h1 class="display display-hero">Werken bij Costa</h1>
       <p class="mt-6 text-lg text-paper/80">Werken waar anderen uitgaan? Kom ons enthousiaste team versterken op het Stratumseind.</p>
@@ -46,7 +48,8 @@ const dagen = ['Donderdag', 'Vrijdag', 'Zaterdag'];
     </div>
   </section>
 
-  <section id="solliciteren" class="scroll-mt-16 bg-paper text-ink">
+  <section id="solliciteren" class="relative isolate overflow-hidden scroll-mt-16 bg-paper text-ink">
+    <Jungle soort="palm" spiegel />
     <div class="wrap grid gap-12 py-20 sm:py-28 lg:grid-cols-12">
       <div class="lg:col-span-4">
         <h2 class="display display-xl">Solliciteer</h2>

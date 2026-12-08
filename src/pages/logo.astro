@@ -4,6 +4,7 @@
  * die het team doorstuurt (cafecosta.nl/logo). Bestanden staan in public/logo/.
  * Bron: de map "transfernow" in de Costa-drive (omgezet naar bijgesneden PNG's en SVG's).
  */
+import Jungle from '../components/Jungle.astro';
 import { statSync } from 'node:fs';
 import Base from '../layouts/Base.astro';
 import { SITE } from '../data/site';
@@ -37,7 +38,8 @@ const elementen: Item[] = [
   description="Download de logo's en tropische elementen van Café Costa, in PNG, SVG en voor drukwerk."
   noindex
 >
-  <section class="bg-ink pt-16 text-paper">
+  <section class="relative isolate overflow-hidden bg-ink pt-16 text-paper">
+    <Jungle soort="neon" />
     <div class="wrap py-16 sm:py-24">
       <p class="eyebrow text-magenta-hot">Downloads</p>
       <h1 class="display display-hero mt-4">Het logopakket van Café Costa</h1>
