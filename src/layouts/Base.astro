@@ -5,6 +5,7 @@ import Footer from '../components/Footer.astro';
 import WeekPopup from '../components/WeekPopup.astro';
 import PosterLightbox from '../components/PosterLightbox.astro';
 import { SITE } from '../data/site';
+import { netPad } from '../lib/pad';
 
 interface Props {
   title: string;
@@ -15,11 +16,13 @@ interface Props {
   footerContact?: boolean;
   /** Taal van de pagina; standaard Nederlands. 'en' voor de Engelstalige pagina's. */
   lang?: 'nl' | 'en';
+  /** true = niet in Google (bv. het logopakket, alleen bereikbaar via een gedeelde link) */
+  noindex?: boolean;
 }
 
-const { title, description, ogImage = '/img/og-costa.jpg', footerContact = true, lang = 'nl' } = Astro.props;
-const canonical = new URL(Astro.url.pathname, Astro.site);
-const pad = Astro.url.pathname.replace(/\/$/, '') || '/';
+const { title, description, ogImage = '/img/og-costa.jpg', footerContact = true, lang = 'nl', noindex = false } = Astro.props;
+const pad = netPad(Astro.url.pathname);
+const canonical = new URL(pad, Astro.site);
 
 // schema.org op elke pagina — alleen feiten uit FACTSHEET.md (§2 "Expliciet NIET" geldt ook hier).
 // Eén @graph: het café (BarOrPub) en de website, gekoppeld via @id. Zondag staat bewust niet in de
@@ -83,6 +86,7 @@ const structuredData = {
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
     {/* Favicon en app-icoon uit de ronde sticker (ronde 3, §3) */}
     <link rel="icon" href="/favicon.png" type="image/png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -114,7 +118,7 @@ const structuredData = {
     <PosterLightbox />
     {/* Popup: event-special gaat voor, anders het weekprogramma. Niet op /tickets (daar wordt besteld)
         en de bevestigingspagina's; geen weekprogramma op /agenda (staat daar al). */}
-    {!['/tickets', '/bedankt', '/gesolliciteerd', '/404'].includes(pad) && <WeekPopup zonderWeek={pad === '/agenda'} />}
+    {!['/tickets', '/bedankt', '/gesolliciteerd', '/404', '/logo'].includes(pad) && <WeekPopup zonderWeek={pad === '/agenda'} />}
     <script>
       import '../scripts/formulieren';
     </script>

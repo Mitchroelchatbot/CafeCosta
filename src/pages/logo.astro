@@ -1,0 +1,106 @@
+---
+/**
+ * Logopakket om te downloaden. Niet in het menu, de sitemap of Google: alleen bereikbaar via de link
+ * die het team doorstuurt (cafecosta.nl/logo). Bestanden staan in public/logo/.
+ * Bron: de map "transfernow" in de Costa-drive (omgezet naar bijgesneden PNG's en SVG's).
+ */
+import { statSync } from 'node:fs';
+import Base from '../layouts/Base.astro';
+import { SITE } from '../data/site';
+
+const zip = '/logo/cafe-costa-logopakket.zip';
+const zipMb = Math.round(statSync(`public${zip}`).size / 1_000_000);
+
+type Item = { naam: string; bestand: string; svg?: boolean; donker?: boolean; tekst?: string };
+
+const logos: Item[] = [
+  { naam: 'Rond logo, in kleur', bestand: 'costa-logo-rond', tekst: 'Het volledige logo met Eindhoven en sinds 2002.' },
+  { naam: 'Café Costa Eindhoven, zwart', bestand: 'cafe-costa-eindhoven-zwart', svg: true },
+  { naam: 'Café Costa Eindhoven, wit', bestand: 'cafe-costa-eindhoven-wit', svg: true, donker: true },
+  { naam: 'Café Costa, zwart', bestand: 'cafe-costa-zwart', svg: true },
+  { naam: 'Café Costa, wit', bestand: 'cafe-costa-wit', svg: true, donker: true },
+  { naam: 'Café Costa in 3D', bestand: 'costa-logo-3d' },
+];
+
+const elementen: Item[] = [
+  { naam: 'Toekan met bladeren', bestand: 'toekan-met-groen' },
+  { naam: 'Oranje bloem met bladeren', bestand: 'bloem-oranje-met-blad' },
+  { naam: 'Oranje bloem', bestand: 'bloem-oranje' },
+  { naam: 'Palmboom', bestand: 'palm' },
+  { naam: 'Tropische bladeren', bestand: 'tropische-bladeren' },
+];
+---
+
+<Base
+  title="Logopakket | Café Costa Eindhoven"
+  description="Download de logo's en tropische elementen van Café Costa, in PNG, SVG en voor drukwerk."
+  noindex
+>
+  <section class="bg-ink pt-16 text-paper">
+    <div class="wrap py-16 sm:py-24">
+      <p class="eyebrow text-magenta-hot">Downloads</p>
+      <h1 class="display display-hero mt-4">Het logopakket van Café Costa</h1>
+      <p class="mt-6 text-lg text-paper/75">
+        Alle logo's en tropische elementen bij elkaar. Pak los wat je nodig hebt, of download alles in één keer.
+        Voor drukwerk zitten de AI-, EPS- en PDF-bestanden in het complete pakket.
+      </p>
+      <a href={zip} download class="btn-primary mt-8">Download alles ({zipMb} MB, zip)</a>
+    </div>
+  </section>
+
+  <section class="bg-paper text-ink">
+    <div class="wrap py-16 sm:py-24">
+      <h2 class="display display-xl">Logo's</h2>
+      <p class="mt-3 text-ink/70">PNG met transparante achtergrond. SVG is scherp op elk formaat, ideaal voor web en print.</p>
+      <ul class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {
+          logos.map((l) => (
+            <li class="flex flex-col border border-ink/15 bg-white">
+              <div class:list={['flex aspect-[3/2] items-center justify-center p-8', l.donker ? 'bg-ink' : 'bg-paper']}>
+                <img src={`/logo/${l.bestand}.png`} alt={l.naam} loading="lazy" class="max-h-full max-w-full object-contain" />
+              </div>
+              <div class="flex flex-1 flex-col p-5">
+                <h3 class="display display-sm">{l.naam}</h3>
+                {l.tekst && <p class="mt-1 text-sm text-ink/65">{l.tekst}</p>}
+                <div class="mt-auto flex flex-wrap gap-2 pt-4">
+                  <a href={`/logo/${l.bestand}.png`} download class="btn-secondary !px-4 !py-2.5 !text-xs">PNG</a>
+                  {l.svg && <a href={`/logo/${l.bestand}.svg`} download class="btn-secondary !px-4 !py-2.5 !text-xs">SVG</a>}
+                </div>
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+
+      <h2 class="display display-xl mt-20">Tropische elementen</h2>
+      <p class="mt-3 text-ink/70">Losse beelden uit onze huisstijl, in PNG met transparante achtergrond.</p>
+      <ul class="mt-10 grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-5">
+        {
+          elementen.map((e) => (
+            <li class="flex flex-col border border-ink/15 bg-white">
+              <div class="flex aspect-square items-center justify-center bg-paper p-5">
+                <img src={`/logo/${e.bestand}.png`} alt={e.naam} loading="lazy" class="max-h-full max-w-full object-contain" />
+              </div>
+              <div class="flex flex-1 flex-col p-4">
+                <h3 class="text-sm font-semibold">{e.naam}</h3>
+                <a href={`/logo/${e.bestand}.png`} download class="btn-secondary mt-auto self-start !px-4 !py-2.5 !text-xs">PNG</a>
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="mt-6 text-sm text-ink/65">
+        De tropische achtergrond zit in het complete pakket.
+      </p>
+    </div>
+  </section>
+
+  <section class="bg-magenta text-white">
+    <div class="wrap py-14 sm:py-16">
+      <h2 class="display display-xl">Iets anders nodig?</h2>
+      <p class="mt-3 text-lg text-white/90">
+        Mail ons op <a href={`mailto:${SITE.email}`} class="font-semibold underline underline-offset-4">{SITE.email}</a>.
+      </p>
+    </div>
+  </section>
+</Base>

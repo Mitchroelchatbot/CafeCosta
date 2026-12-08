@@ -10,8 +10,8 @@ export default defineConfig({
   build: { format: 'file' },
   integrations: [
     sitemap({
-      // Bedanktpagina's horen niet in Google
-      filter: (page) => !page.includes('/bedankt') && !page.includes('/gesolliciteerd'),
+      // Bedanktpagina's en het logopakket horen niet in Google
+      filter: (page) => !page.includes('/bedankt') && !page.includes('/gesolliciteerd') && !page.endsWith('/logo'),
     }),
   ],
   vite: {

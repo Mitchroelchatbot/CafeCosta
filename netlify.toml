@@ -106,11 +106,6 @@
   status = 301
 
 [[redirects]]
-  from = "/logo"
-  to = "/over"
-  status = 301
-
-[[redirects]]
   from = "/seo-pagina"
   to = "/"
   status = 301
@@ -128,6 +123,12 @@
     Referrer-Policy = "strict-origin-when-cross-origin"
 
 # Video en fonts mogen lang gecachet worden
+# Logopakket: bestanden niet in Google
+[[headers]]
+  for = "/logo/*"
+  [headers.values]
+    X-Robots-Tag = "noindex"
+
 [[headers]]
   for = "/video/*"
   [headers.values]
