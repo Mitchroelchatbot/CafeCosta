@@ -97,7 +97,7 @@ const badge =
           <h2 class="display display-xl">{specials.length === 1 ? 'Event' : 'Events'}</h2>
           <div class:list={['mt-10 grid gap-6', specials.length > 1 && 'lg:grid-cols-2']}>
             {specials.map((s) => (
-              <article class:list={['grid bg-ink text-paper', specials.length === 1 && 'lg:grid-cols-12']}>
+              <article class:list={['grid content-start bg-ink text-paper', specials.length === 1 && 'lg:grid-cols-12']}>
                 {s.poster && (
                   <button
                     type="button"
