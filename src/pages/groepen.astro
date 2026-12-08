@@ -5,11 +5,8 @@ import { SITE, formAttrs } from '../data/site';
 import FormVerborgen from '../components/FormVerborgen.astro';
 
 import heroRuimte from '../assets/ruimte/ruimte-hero-overzicht.jpg';
-import ruimteLichtshow from '../assets/ruimte/ruimte-overzicht-lichtshow.jpg';
 import cafeetjeGezelschap from '../assets/nieuw/cafeetje-gezelschap.jpg';
-import ruimteEigenBar from '../assets/ruimte/ruimte-eigen-bar.jpg';
 import cafeetjeBar from '../assets/nieuw/cafeetje-bar.jpg';
-import ruimteDjBooth from '../assets/ruimte/ruimte-dj-booth.jpg';
 import shotjesVrijgezellen from '../assets/nieuw/shotjes-twee-flessen.jpg';
 import neonBar from '../assets/nieuw/neon-bar.jpg';
 
@@ -18,10 +15,6 @@ import neonBar from '../assets/nieuw/neon-bar.jpg';
 const ruimteFotos = [
   { img: cafeetjeBar, alt: 'De bar in het cafeetje op de eerste verdieping, vol met gasten' },
   { img: cafeetjeGezelschap, alt: 'Een verkleed gezelschap viert feest in het cafeetje' },
-  { img: heroRuimte, alt: 'Overzicht van het cafeetje op de eerste verdieping van Café Costa' },
-  { img: ruimteLichtshow, alt: 'Het cafeetje op de eerste verdieping met lichtshow' },
-  { img: ruimteEigenBar, alt: 'De bar in het cafeetje op de eerste verdieping' },
-  { img: ruimteDjBooth, alt: 'De DJ-booth in het cafeetje op de eerste verdieping' },
 ];
 const ruimteFotosGroot = await Promise.all(
   ruimteFotos.map((f) => getImage({ src: f.img, width: 1600, format: 'webp' }))
@@ -201,22 +194,22 @@ const streep = '<span class="text-magenta" aria-hidden="true">—</span>';
         </p>
       </div>
 
-      <div class="mt-12 grid grid-cols-3 gap-1 lg:grid-cols-6">
+      <div class="mt-12 grid gap-4 sm:grid-cols-2 sm:gap-6">
         {
           ruimteFotos.map((f, i) => (
             <button
               type="button"
               data-gallery-index={i}
-              class="ruimte-foto group relative block cursor-zoom-in overflow-hidden"
+              class="ruimte-foto foto-zacht group relative block cursor-zoom-in overflow-hidden"
               aria-label={`Vergroot foto: ${f.alt}`}
             >
               <Image
                 src={f.img}
                 alt={f.alt}
-                widths={[240, 480, 768]}
-                sizes="(min-width: 1024px) 16vw, 33vw"
+                widths={[480, 768, 1200]}
+                sizes="(min-width: 640px) 50vw, 100vw"
                 loading="lazy"
-                class="aspect-[4/5] w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                class="aspect-[4/3] w-full object-cover transition-transform duration-500 group-hover:scale-105"
               />
             </button>
           ))

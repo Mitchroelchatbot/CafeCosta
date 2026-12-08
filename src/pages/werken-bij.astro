@@ -2,7 +2,7 @@
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import teamBar from '../assets/nieuw/team-bar.jpg';
-import teamSelfie from '../assets/nieuw/team-selfie.jpg';
+import crewPodium from '../assets/nieuw/crew-podium.jpg';
 import teamDans from '../assets/nieuw/team-dans.jpg';
 import FormVerborgen from '../components/FormVerborgen.astro';
 import { formAttrs } from '../data/site';
@@ -23,7 +23,7 @@ const dagen = ['Donderdag', 'Vrijdag', 'Zaterdag'];
 
       <div class="mt-10 grid grid-cols-2 gap-1 sm:grid-cols-3">
         <Image src={teamBar} alt="Het team van Café Costa achter de bar" widths={[360, 640, 960]} sizes="(min-width: 640px) 33vw, 50vw" loading="eager" class="col-span-2 aspect-square w-full object-cover sm:col-span-1" />
-        <Image src={teamSelfie} alt="Collega's van Café Costa maken samen een selfie" widths={[360, 640, 960]} sizes="(min-width: 640px) 33vw, 50vw" loading="eager" class="aspect-square w-full object-cover" />
+        <Image src={crewPodium} alt="De crew van Café Costa voor het podium op het buitenfeest aan het water" widths={[360, 640, 960]} sizes="(min-width: 640px) 33vw, 50vw" loading="eager" class="aspect-square w-full object-cover" />
         <Image src={teamDans} alt="Een barvrouw van Café Costa danst achter de bar" widths={[360, 640, 960]} sizes="(min-width: 640px) 33vw, 50vw" loading="eager" class="aspect-square w-full object-cover" />
       </div>
 
