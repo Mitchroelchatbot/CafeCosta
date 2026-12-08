@@ -35,10 +35,12 @@ Laatst bijgewerkt: 3 december 2026 · Bron: eigenaar
 - Namen vrijdag/zaterdag: "De Ontlading", "Het Hoofdpodium"
 - Cocktail & Bites, WK-voetbaltafel, Vriendendeck (vervangen door Vriendenarrangement)
 - Partneractiviteiten (Doe Nederland, WRKSHOP, enz.)
-- Confetti bij de vrijgezellen-editie
-- Een (gereserveerde/gegarandeerde) tafel bij de vrijgezellen-editie
+- Confetti bij het vrijgezellenfeest
+- Een (gereserveerde/gegarandeerde) tafel bij het vrijgezellenfeest
+- Welkomstshot en zelf bier tappen bij het vrijgezellenfeest (kan niet gegarandeerd worden; vervangen door het rad, 8 december 2026)
+- Vrijgezellen: de optie € 7 p.p. met 2 consumptiemunten (vervallen 8 december 2026)
+- Op de site: "te dronken of vervelend" (intern gebruik; op de site alleen verwijzen naar de algemene voorwaarden)
 - Bites bij de VIP-tafel
-- Dat de vrijgezel het zelf getapte biertje betaalt
 - Sluitingstijd op zondag
 - Telefoonnummer
 - Statistieken/analytics-claims (er wordt niets gemeten)
@@ -75,6 +77,7 @@ Actuele afwijkingen staan in het weekprogramma en op Instagram/Facebook.
 ## 6. Eten
 
 - Samenwerking met Pietza (pizza van de buren uit de houtoven), tot 22:00
+- Buffet laten komen via De Buffetten Boer (www.debuffettenboer.nl), vanaf € 20,50 p.p. Mag bij alle arrangementen, altijd in overleg met Costa. Costa rekent € 100 verzorgingskosten: aannemen, klaarzetten, opruimen en aanwezig zijn voor het ophalen (8 december 2026)
 
 ---
 
@@ -113,19 +116,19 @@ Kern van de USP: **geen zaalhuur, alleen een minimale barbesteding.**
 - Elke extra persoon: €35, inclusief 10 extra consumpties
 - Vooraf betalen via betaalverzoek
 
-## 10. Vrijgezellen-editie (aanmelden)
+## 10. Vrijgezellenfeest (aanmelden)
 
-Geen tafel: de groep komt gewoon gezellig langs. Groepen melden zich vooraf aan. Twee opties:
-- **Gratis aanmelden**
-- **€7 p.p. inclusief 2 consumptiemunten**
+Naam op de site: **Vrijgezellenfeest** (niet meer "Vrijgezellen-editie", 8 december 2026).
+Geen tafel: de groep komt gewoon gezellig langs. Groepen melden zich vooraf aan: **alleen gratis aanmelden**.
 
 Wat de vrijgezellengroep krijgt:
-- Persoonlijke shout-out van de DJ
-- Welkomstshot voor de groep + één extra voor de vrijgezel
-- De vrijgezel tapt zelf het eerste biertje achter de bar
+- Persoonlijke shout-out van de DJ (gegarandeerd)
+- De vrijgezel draait één keer gratis aan het rad, altijd prijs (dit is het "welkomstshot")
 - Er gaan camera's mee
 
-Niet vermelden: confetti, een tafel, en dat het zelf getapte biertje betaald wordt.
+Iedereen is welkom, maar er geldt een deurbeleid. Op de site alleen: "Op je bezoek zijn onze algemene voorwaarden van toepassing" (pagina /voorwaarden). Dezelfde zin gaat in de bevestigingsmail.
+
+Niet vermelden: confetti, een tafel, een welkomstshot, zelf bier tappen, de € 7-optie.
 
 ## 11. Sporttafel
 
@@ -169,3 +172,11 @@ Niet vermelden: confetti, een tafel, en dat het zelf getapte biertje betaald wor
   De weekplanning van de eigenaar is de bron voor het uitgeschreven programma op /agenda
 - Statistieken: er wordt nu niets gemeten. Privacyverklaring bijwerken zodra er analytics bij komt
 - DNS/domein: staat elders, overstap later
+
+## Algemene voorwaarden (pagina /voorwaarden, 8 december 2026)
+
+- Toegang vanaf 18 jaar, geldig ID mee
+- Deurbeleid: het team beslist bij de deur over de toegang, ook bij aanmelding of boeking
+- Aanwijzingen van het personeel opvolgen
+- Vooraf betaalde boekingen tot 7 dagen van tevoren annuleren
+- Eten van buiten alleen in overleg (bijv. buffet via De Buffetten Boer)

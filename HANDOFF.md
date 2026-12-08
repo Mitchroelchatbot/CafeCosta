@@ -68,7 +68,7 @@ Overdracht naar een nieuw Claude-account. Lees dit eerst, daarna `FACTSHEET.md` 
 | `src/components/FormVerborgen.astro` | Honeypot `_gotcha`, plus `form-name` bij de Netlify-terugval |
 | `src/scripts/formulieren.ts` | Verstuurt formulieren via fetch, toont de bevestiging en controleert "minimaal 2 dagen" |
 | `src/components/Openingstijden.astro`, `Socials.astro`, `Nav.astro`, `Footer.astro`, `Marquee.astro`, `Logo.astro` | Gedeelde onderdelen |
-| `src/pages/` | `index`, `agenda`, `tickets`, `groepen`, `over`, `werken-bij`, `contact`, `privacy`, `bedankt`, `gesolliciteerd` |
+| `src/pages/` | `index`, `agenda`, `tickets`, `groepen`, `over`, `werken-bij`, `contact`, `privacy`, `voorwaarden`, `bedankt`, `gesolliciteerd` |
 | `content/` | Oude contentdocumenten en bouwprompts (historie; **niet** leidend, de factsheet wel), plus `AUDIT-FACTSHEET.md` |
 | `public/` | Weekposter, eventposter, hero-video, OG-beelden, favicon |
 
@@ -76,7 +76,7 @@ Overdracht naar een nieuw Claude-account. Lees dit eerst, daarna `FACTSHEET.md` 
 1. Cafeetje op de eerste verdieping (hoofdproduct);
 2. VIP-tafel;
 3. Vriendenarrangement;
-4. Vrijgezellen-editie;
+4. Vrijgezellenfeest;
 5. Sporttafel;
 6. Bier & Pizza;
 7. Heel Costa;

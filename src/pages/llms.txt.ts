@@ -47,7 +47,8 @@ ${OPENINGSTIJDEN_NOOT}
 - Het cafeetje op de eerste verdieping: besloten ruimte voor 20 tot 60 personen. Geen zaalhuur, alleen een minimale barbesteding van € 600, vooraf betaald als dranktegoed. Met DJ-booth, lichtshow, beamer en airco. Onbeperkt bier, fris en wijn € 12,50 p.p. per uur, inclusief mixdrankjes € 19,50 p.p. per uur (beide minimaal 4 uur). DJ bijboeken € 300, eigen DJ meenemen kan (€ 150 voor de apparatuur).
 - VIP-tafel: € 200 voor 4 tot 6 personen, met een fles sterke drank, een fles fris en een fles bubbels.
 - Vriendenarrangement: € 400 voor minimaal 10 personen, met 100 consumpties en een fles shotjes. Elke extra persoon € 35, inclusief 10 extra consumpties.
-- Vrijgezellen-editie: gratis aanmelden, of € 7 p.p. inclusief 2 consumptiemunten. Met een shout-out van de DJ, een welkomstshot en de vrijgezel tapt zelf het eerste biertje.
+- Vrijgezellenfeest: gratis aanmelden. Met een shout-out van de DJ, en de vrijgezel draait één keer gratis aan het rad (altijd prijs).
+- Buffet: via De Buffetten Boer, vanaf € 20,50 p.p., in overleg. Costa vraagt € 100 voor de verzorging.
 - Sporttafel: € 60 voor maximaal 4 personen, inclusief 15 consumptiemunten.
 - Bier & Pizza: € 19,50 p.p. voor een pizza van Pietza uit de houtoven en een halve liter bier. Pizza kan tot 22:00.
 - Heel Costa afhuren: op aanvraag.

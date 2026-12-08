@@ -1,0 +1,48 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE } from '../data/site';
+
+// Korte algemene voorwaarden (goedgekeurd door de eigenaar, 8 december 2026). Hier verwijst Costa naar bij het deurbeleid.
+const regels = [
+  { kop: 'Vanaf 18 jaar', tekst: 'Toegang is vanaf 18 jaar. Neem een geldig ID mee.' },
+  {
+    kop: 'Deurbeleid',
+    tekst: 'Er geldt een deurbeleid. Ons team beslist bij de deur over de toegang, ook als je je hebt aangemeld of geboekt.',
+  },
+  { kop: 'Ons personeel', tekst: 'Volg altijd de aanwijzingen van ons personeel op.' },
+  { kop: 'Annuleren', tekst: 'Boekingen die je vooraf betaalt, kun je tot 7 dagen van tevoren annuleren.' },
+  {
+    kop: 'Eten van buiten',
+    tekst: 'Eten van buiten mag alleen in overleg, bijvoorbeeld een buffet via De Buffetten Boer.',
+  },
+];
+---
+
+<Base
+  title="Algemene voorwaarden | Café Costa Eindhoven"
+  description="De algemene voorwaarden van Café Costa op het Stratumseind: toegang vanaf 18 jaar, deurbeleid, annuleren en eten van buiten."
+>
+  <section class="bg-paper pt-16 text-ink">
+    <div class="wrap grid gap-10 py-20 sm:py-28 lg:grid-cols-12">
+      <div class="lg:col-span-5">
+        <h1 class="display display-hero">Algemene voor&shy;waarden</h1>
+      </div>
+      <div class="border-t-2 border-ink lg:col-span-7">
+        {
+          regels.map((r) => (
+            <div class="border-b border-ink/20 py-8">
+              <h2 class="display display-sm">{r.kop}</h2>
+              <p class="mt-3 text-ink/75">{r.tekst}</p>
+            </div>
+          ))
+        }
+        <div class="py-8">
+          <h2 class="display display-sm">Vragen?</h2>
+          <p class="mt-3 text-ink/75">
+            Mail naar <a href={`mailto:${SITE.email}`} class="font-semibold text-magenta underline-offset-4 hover:underline">{SITE.email}</a>.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
