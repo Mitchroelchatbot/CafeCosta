@@ -39,7 +39,7 @@ ${OPENINGSTIJDEN_NOOT}
 ## Sport
 
 - Iedere PSV-wedstrijd live, verder vooral voetbal.
-- 8 schermen binnen en buiten, waarvan 2 hele grote schermen binnen.
+- 11 schermen: binnen 7 schermen en 2 XXL-schermen, buiten 2 schermen op het terras.
 - Overdekt en verwarmd terras met schermen.
 
 ## Groepen en arrangementen

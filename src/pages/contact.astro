@@ -1,5 +1,7 @@
 ---
+import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
+import gevelDag from '../assets/nieuw/gevel-dag.jpg';
 import FormVerborgen from '../components/FormVerborgen.astro';
 import Openingstijden from '../components/Openingstijden.astro';
 import Socials from '../components/Socials.astro';
@@ -26,6 +28,7 @@ import { SITE, formAttrs } from '../data/site';
             <h2 class="eyebrow text-paper/50">Adres</h2>
             <p class="mt-2">Café Costa<br />{SITE.address.street}<br />{SITE.address.postalCode} {SITE.address.city}</p>
             <a href={SITE.routeUrl} target="_blank" rel="noopener" class="btn-secondary mt-4 text-paper">Plan je route</a>
+            <Image src={gevelDag} alt="De gevel van Café Costa op het Stratumseind, overdag" widths={[480, 768, 1200]} sizes="(min-width: 1024px) 40vw, 100vw" loading="lazy" class="mt-6 aspect-[4/3] w-full object-cover" />
           </div>
           <div>
             <h2 class="eyebrow text-paper/50">Volg Costa</h2>

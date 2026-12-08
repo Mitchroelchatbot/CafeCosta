@@ -6,19 +6,21 @@ import FormVerborgen from '../components/FormVerborgen.astro';
 
 import heroRuimte from '../assets/ruimte/ruimte-hero-overzicht.jpg';
 import ruimteLichtshow from '../assets/ruimte/ruimte-overzicht-lichtshow.jpg';
-import ruimteTafels from '../assets/ruimte/ruimte-tafels-en-bar.jpg';
+import cafeetjeGezelschap from '../assets/nieuw/cafeetje-gezelschap.jpg';
 import ruimteEigenBar from '../assets/ruimte/ruimte-eigen-bar.jpg';
-import ruimteBarDetail from '../assets/ruimte/ruimte-bar-detail.jpg';
+import cafeetjeBar from '../assets/nieuw/cafeetje-bar.jpg';
 import ruimteDjBooth from '../assets/ruimte/ruimte-dj-booth.jpg';
+import shotjesVrijgezellen from '../assets/nieuw/shotjes-twee-flessen.jpg';
+import neonBar from '../assets/nieuw/neon-bar.jpg';
 
 // Alle feiten op deze pagina: FACTSHEET.md §7 – §14
 
 const ruimteFotos = [
+  { img: cafeetjeBar, alt: 'De bar in het cafeetje op de eerste verdieping, vol met gasten' },
+  { img: cafeetjeGezelschap, alt: 'Een verkleed gezelschap viert feest in het cafeetje' },
   { img: heroRuimte, alt: 'Overzicht van het cafeetje op de eerste verdieping van Café Costa' },
   { img: ruimteLichtshow, alt: 'Het cafeetje op de eerste verdieping met lichtshow' },
-  { img: ruimteTafels, alt: 'Tafels en zitplekken in het cafeetje op de eerste verdieping' },
   { img: ruimteEigenBar, alt: 'De bar in het cafeetje op de eerste verdieping' },
-  { img: ruimteBarDetail, alt: 'Detail van de bar in het cafeetje op de eerste verdieping' },
   { img: ruimteDjBooth, alt: 'De DJ-booth in het cafeetje op de eerste verdieping' },
 ];
 const ruimteFotosGroot = await Promise.all(
@@ -347,9 +349,19 @@ const streep = '<span class="text-magenta" aria-hidden="true">—</span>';
   </section>
 
   {/* 4. VRIJGEZELLEN-EDITIE (§10) */}
-  <section id="vrijgezellen" class="scroll-mt-32 bg-magenta text-white">
-    <div class="wrap grid gap-10 py-20 sm:py-24 lg:grid-cols-12">
-      <div class="lg:col-span-6">
+  <section id="vrijgezellen" class="relative scroll-mt-32 overflow-hidden bg-magenta text-white">
+    <Image
+      src={neonBar}
+      alt=""
+      widths={[768, 1200, 1920]}
+      sizes="100vw"
+      loading="lazy"
+      class="absolute inset-0 h-full w-full object-cover"
+    />
+    {/* Sfeerfoto (neon en flessen) met een magenta laag: de huiskleur blijft, de foto schemert erdoorheen */}
+    <div class="absolute inset-0 bg-magenta-deep/75 lg:bg-gradient-to-r lg:from-magenta-deep/90 lg:via-magenta/65 lg:to-magenta/25" aria-hidden="true"></div>
+    <div class="wrap relative grid gap-10 py-20 sm:py-24 lg:grid-cols-12">
+      <div class="lg:col-span-6 lg:self-center">
         <p class="eyebrow">Vrijgezellenfeest</p>
         <h2 class="display display-xl mt-3">De Vrijgezellen-editie</h2>
         <p class="mt-6 text-lg text-white/90">
@@ -366,8 +378,18 @@ const streep = '<span class="text-magenta" aria-hidden="true">—</span>';
             <p class="mt-1">inclusief 2 consumptiemunten</p>
           </li>
         </ul>
+        <a href="#aanvragen" class="btn-primary mt-8 !bg-ink hover:!bg-ink-2" data-boek="Vrijgezellen-editie" data-gelegenheid="Vrijgezellenfeest">Meld je groep aan</a>
+        <a href="/vrijgezellen" class="mt-4 block font-semibold underline underline-offset-4 hover:text-ink">Alles over de vrijgezellen-editie</a>
       </div>
       <div class="lg:col-span-5 lg:col-start-8 lg:self-end">
+        <Image
+          src={shotjesVrijgezellen}
+          alt="Een barvrouw van Café Costa schenkt shotjes met twee flessen tegelijk"
+          widths={[480, 768, 1200]}
+          sizes="(min-width: 1024px) 40vw, 100vw"
+          loading="lazy"
+          class="foto-zacht mb-10 aspect-[4/3] w-full object-cover"
+        />
         <h3 class="font-semibold">Wat jullie krijgen</h3>
         <ul class="mt-3">
           <li class="flex gap-4 border-t border-white/35 py-3"><span aria-hidden="true">—</span>Een persoonlijke shout-out van de DJ</li>
@@ -375,8 +397,6 @@ const streep = '<span class="text-magenta" aria-hidden="true">—</span>';
           <li class="flex gap-4 border-t border-white/35 py-3"><span aria-hidden="true">—</span>De vrijgezel tapt zelf het eerste biertje achter de bar</li>
           <li class="flex gap-4 border-y border-white/35 py-3"><span aria-hidden="true">—</span>Er gaan camera's mee</li>
         </ul>
-        <a href="#aanvragen" class="btn-primary mt-8 !bg-ink hover:!bg-ink-2" data-boek="Vrijgezellen-editie" data-gelegenheid="Vrijgezellenfeest">Meld je groep aan</a>
-        <a href="/vrijgezellen" class="mt-4 block font-semibold underline underline-offset-4 hover:text-ink">Alles over de vrijgezellen-editie</a>
       </div>
     </div>
   </section>
