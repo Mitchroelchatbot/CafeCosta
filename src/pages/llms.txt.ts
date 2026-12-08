@@ -30,7 +30,7 @@ ${OPENINGSTIJDEN_NOOT}
 
 ## Vaste avonden
 
-- Woensdag, Game Night: gratis meespelen met darts, beerpong, XXL Jenga, borrelkrokodil, sjoelen, dobbelen, bord- en kaartspellen.
+- Woensdag, Game Night: gratis meespelen met darts, beerpong, XXL Jenga, borrelkrokodil, sjoelen, dobbelen, bord- en kaartspellen. De boksbal is tegen betaling.
 - Donderdag, Studentenavond: 3 Stëlz voor € 10. Eén keer per maand International Student Night.
 - International Student Night (Engels: ${u}/international-student-night): één keer per maand op donderdag, 19:00 tot 02:00. Gratis entree, internationale muziek, 3 Stëlz voor € 10 en een pitcher bier voor € 10.
 - Vrijdag en zaterdag: elke week een ander programma met DJ's, thema's en acties. Zie het weekprogramma: ${u}/agenda
@@ -42,6 +42,10 @@ ${OPENINGSTIJDEN_NOOT}
 - 11 schermen: binnen 7 schermen en 2 XXL-schermen, buiten 2 schermen op het terras.
 - Overdekt en verwarmd terras met schermen.
 
+## Praktisch
+
+- Kluisjes in de zaak, € 2 per kluisje.
+
 ## Groepen en arrangementen
 
 - Het cafeetje op de eerste verdieping: besloten ruimte voor 20 tot 60 personen. Geen zaalhuur, alleen een minimale barbesteding van € 600, vooraf betaald als dranktegoed. Met DJ-booth, lichtshow, beamer en airco. Onbeperkt bier, fris en wijn € 12,50 p.p. per uur, inclusief mixdrankjes € 19,50 p.p. per uur (beide minimaal 4 uur). DJ bijboeken € 300, eigen DJ meenemen kan (€ 150 voor de apparatuur).
@@ -52,6 +56,7 @@ ${OPENINGSTIJDEN_NOOT}
 - Sporttafel: € 60 voor maximaal 4 personen, inclusief 15 consumptiemunten.
 - Bier & Pizza: € 19,50 p.p. voor een pizza van Pietza uit de houtoven en een halve liter bier. Pizza kan tot 22:00.
 - Heel Costa afhuren: op aanvraag.
+- Studentenverenigingen en sportteams: vier het feest van je vereniging bij Costa of kom met het hele team. Costa als vaste stamkroeg kan, met sponsoring in de vorm van ledenkorting; neem contact op: ${u}/contact
 - Annuleren kan tot 7 dagen van tevoren.
 - Aanvragen: ${u}/groepen
 ${events.length ? `\n## Events\n\n${events.join('\n')}\n` : ''}

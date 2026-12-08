@@ -42,6 +42,7 @@ import { SITE, formAttrs } from '../data/site';
           <h2 class="display display-lg">Stuur een bericht</h2>
           <form {...formAttrs('contact', '/bedankt')} class="mt-6 space-y-6">
             <FormVerborgen naam="contact" />
+            <input type="hidden" name="onderwerp" id="onderwerp" value="" />
             <div>
               <label for="naam" class="label">Naam *</label>
               <input id="naam" name="naam" type="text" required autocomplete="name" class="input" />
@@ -60,6 +61,17 @@ import { SITE, formAttrs } from '../data/site';
       </div>
     </div>
   </section>
+
+  <script>
+    // Vanaf /groepen#verenigingen: /contact?onderwerp=stamkroeg geeft een passende hint in het bericht
+    const onderwerp = new URLSearchParams(location.search).get('onderwerp');
+    if (onderwerp === 'stamkroeg') {
+      const veld = document.getElementById('onderwerp') as HTMLInputElement | null;
+      const bericht = document.getElementById('bericht') as HTMLTextAreaElement | null;
+      if (veld) veld.value = 'Vereniging: stamkroeg / ledenkorting';
+      if (bericht) bericht.placeholder = 'Vertel kort wie jullie zijn (vereniging of team, ongeveer hoeveel leden) en wat jullie zoeken.';
+    }
+  </script>
 
   <section class="relative isolate overflow-hidden bg-paper text-ink">
     <Jungle soort="palm" />

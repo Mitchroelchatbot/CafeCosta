@@ -21,7 +21,7 @@ Laatst bijgewerkt: 3 december 2026 · Bron: eigenaar
 | Socials | Instagram, Facebook, TikTok – @cafecostaeindhoven |
 | KvK | Voorlopig niet vermelden |
 | Sfeer | Feestcafé in zomerse sferen op het Stratumseind |
-| Kluisjes | Aanwezig in de zaak (algemene info) |
+| Kluisjes | Aanwezig in de zaak, € 2 per kluisje (8 december 2026). Sporttassen passen er niet in: niet zeggen dat die erin kunnen |
 
 ## 2. Expliciet NIET op de site
 
@@ -62,7 +62,7 @@ Actuele afwijkingen staan in het weekprogramma en op Instagram/Facebook.
 
 ## 4. Vaste avonden
 
-- **Woensdag – Game Night.** Gratis meespelen: darts, beerpong, XXL Jenga, borrelkrokodil, sjoelen, dobbelen, bord- en kaartspellen.
+- **Woensdag – Game Night.** Gratis meespelen: darts, beerpong, XXL Jenga, borrelkrokodil, sjoelen, dobbelen, bord- en kaartspellen. Boksbal: tegen betaling, geen prijs noemen (8 december 2026).
 - **Donderdag – Studentenavond.** Vaste actie: 3 Stëlz voor €10. Eén keer per maand: International Student Night.
   - **International Student Night** (bron: eigenaar, 2 december 2026): een studentenavond, één keer per maand op donderdag. Gratis entree, internationale muziek. Acties: 3 Stëlz voor €10 en een pitcher bier voor €10. Krijgt een eigen Engelstalige pagina. Datums volgen van de eigenaar. Datums (bron: eigenaar, 8 december 2026): do 17 december 2026 (in kerstsfeer), do 28 januari, 25 februari, 25 maart, 29 april, 27 mei en 24 juni 2027.
 - **Vrijdag & zaterdag – geen vaste naam.** Wisselend programma (DJ's, thema's, acties), zie weekprogramma. Boodschap: dít is the place to be in het weekend.
@@ -174,6 +174,15 @@ Niet vermelden: confetti, een tafel, een welkomstshot, zelf bier tappen, de € 
   De weekplanning van de eigenaar is de bron voor het uitgeschreven programma op /agenda
 - Statistieken: er wordt nu niets gemeten. Privacyverklaring bijwerken zodra er analytics bij komt
 - DNS/domein: staat elders, overstap later
+
+## 18. Verenigingen: studenten en sportteams (bron: eigenaar, 8 december 2026)
+
+- Doel: verenigingen laten merken dat Costa ervoor openstaat en een opening bieden om in gesprek te gaan. Vooral: neem contact op
+- Studentenverenigingen: hun feest vieren in Costa ("vraag het aan"). Niet specifiek naar het cafeetje sturen
+- Sportteams: gewoon op stap komen, of organiseren dat ze met veel komen
+- Thuisbasis = Costa wordt de stamkroeg van de vereniging; daarvoor contact opnemen
+- Sponsoring: in de vorm van ledenkorting. Geen percentages of voorwaarden noemen
+- Op de site: sectie op /groepen#verenigingen
 
 ## Algemene voorwaarden (pagina /voorwaarden, 8 december 2026)
 

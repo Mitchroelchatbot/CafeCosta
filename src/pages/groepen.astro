@@ -13,6 +13,7 @@ import cafeetjeGezelschap from '../assets/nieuw/cafeetje-gezelschap.jpg';
 import cafeetjeBar from '../assets/nieuw/cafeetje-bar.jpg';
 import shotjesVrijgezellen from '../assets/nieuw/shotjes-twee-flessen.jpg';
 import neonBar from '../assets/nieuw/neon-bar.jpg';
+import dansvloer from '../assets/nieuw/dansvloer-neon.jpg';
 
 // Alle feiten op deze pagina: FACTSHEET.md §7 – §14
 
@@ -39,6 +40,7 @@ const arrangementen = [
   { id: 'vip-tafel', label: 'VIP-tafel' },
   { id: 'vriendenarrangement', label: 'Vriendenarrangement' },
   { id: 'vrijgezellen', label: 'Vrijgezellenfeest' },
+  { id: 'verenigingen', label: 'Verenigingen' },
   { id: 'sporttafel', label: 'Sporttafel' },
   { id: 'bier-en-pizza', label: 'Bier & Pizza' },
   { id: 'buffet', label: 'Buffet' },
@@ -49,6 +51,8 @@ const keuzes = [
   'VIP-tafel',
   'Vriendenarrangement',
   'Vrijgezellenfeest',
+  'Studentenfeest',
+  'Sportteam',
   'Sporttafel',
   'Bier & Pizza',
   'Buffet',
@@ -84,7 +88,7 @@ const faq = [
   },
   {
     q: 'Is er een garderobe?',
-    a: 'In het cafeetje zijn kapstokken. In de zaak zijn kluisjes.',
+    a: 'In het cafeetje zijn kapstokken. In de zaak zijn kluisjes, voor € 2.',
   },
   {
     q: 'Vanaf welke leeftijd ben je welkom?',
@@ -419,7 +423,58 @@ const streep = '<span class="text-magenta" aria-hidden="true">—</span>';
     </div>
   </section>
 
-  {/* 5 – 8. SPORTTAFEL (§11), BIER & PIZZA (§12), BUFFET (§6), HEEL COSTA (§13) */}
+  {/* 5. VERENIGINGEN: STUDENTEN EN SPORTTEAMS (factsheet §18) */}
+  <section id="verenigingen" class="relative isolate scroll-mt-32 overflow-hidden bg-ink text-paper">
+    <Image
+      src={dansvloer}
+      alt=""
+      widths={[768, 1200, 1920]}
+      sizes="100vw"
+      loading="lazy"
+      class="absolute inset-0 -z-10 h-full w-full object-cover"
+    />
+    <div class="absolute inset-0 -z-10 bg-ink/70 lg:bg-gradient-to-r lg:from-ink/90 lg:via-ink/65 lg:to-magenta-deep/50" aria-hidden="true"></div>
+    <div class="wrap py-20 sm:py-28">
+      <p class="eyebrow text-magenta-hot">Voor verenigingen</p>
+      <h2 class="display display-xl mt-3 max-w-[18ch]">Studentenvereniging of sportteam?</h2>
+      <p class="mt-6 max-w-2xl text-lg text-paper/85">
+        Bij Costa staan we open voor jullie club. Een feest, een avond met het hele team of een vaste stek:
+        vertel ons wat jullie in gedachten hebben, dan gaan we samen in gesprek.
+      </p>
+
+      <div class="mt-12 grid gap-px bg-white/20 lg:grid-cols-2">
+        <article class="flex flex-col bg-ink/70 p-6 backdrop-blur-sm sm:p-8">
+          <h3 class="display display-lg">Studentenverenigingen</h3>
+          <p class="mt-4 text-paper/80 lg:flex-1">
+            Vier het feest van je studentenvereniging bij Costa. Een ledenfeest, een themafeest of gewoon een
+            avond met de hele vereniging: vraag het aan, dan denken we met je mee.
+          </p>
+          <a href="#aanvragen" class="btn-primary mt-8 self-start" data-boek="Studentenfeest" data-gelegenheid="Studentenvereniging">Vraag jullie feest aan</a>
+        </article>
+        <article class="flex flex-col bg-ink/70 p-6 backdrop-blur-sm sm:p-8">
+          <h3 class="display display-lg">Sportteams</h3>
+          <p class="mt-4 text-paper/80 lg:flex-1">
+            Kampioen geworden, seizoen afgesloten of gewoon zin in een avond uit? Kom met je hele team naar Costa.
+            Komen jullie met veel, laat het ons dan even weten.
+          </p>
+          <a href="#aanvragen" class="btn-secondary mt-8 self-start text-paper" data-boek="Sportteam" data-gelegenheid="Sportteam">Laat weten dat jullie komen</a>
+        </article>
+      </div>
+
+      <article class="mt-px flex flex-col gap-4 border-y-2 border-magenta-hot bg-magenta/90 p-6 sm:p-8 lg:flex-row lg:items-center lg:gap-8">
+        <div class="lg:flex-1">
+          <h3 class="display display-lg">Maak van Costa jullie stamkroeg</h3>
+          <p class="mt-3 text-white/90">
+            Zoeken jullie een vaste plek voor de vereniging of het team? Dan staan we open voor sponsoring in de
+            vorm van ledenkorting. Neem contact met ons op, dan bespreken we samen de mogelijkheden.
+          </p>
+        </div>
+        <a href="/contact?onderwerp=stamkroeg" class="btn-primary shrink-0 self-start !bg-ink hover:!bg-ink-2 lg:self-center">Neem contact op</a>
+      </article>
+    </div>
+  </section>
+
+  {/* 6 – 9. SPORTTAFEL (§11), BIER & PIZZA (§12), BUFFET (§6), HEEL COSTA (§13) */}
   <section class="relative isolate overflow-hidden bg-paper text-ink">
     <Jungle soort="palm" spiegel />
     <div class="wrap grid gap-10 pt-20 pb-12 sm:pt-28 lg:grid-cols-3 lg:gap-8">
@@ -538,6 +593,8 @@ const streep = '<span class="text-magenta" aria-hidden="true">—</span>';
               <option value="Verjaardag">Verjaardag</option>
               <option value="Vrijgezellenfeest">Vrijgezellenfeest</option>
               <option value="Bedrijfsfeest">Bedrijfsfeest</option>
+              <option value="Studentenvereniging">Studentenvereniging</option>
+              <option value="Sportteam">Sportteam</option>
               <option value="Anders">Anders</option>
             </select>
           </div>
