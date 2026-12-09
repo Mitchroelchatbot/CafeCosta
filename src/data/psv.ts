@@ -1,5 +1,5 @@
 // De komende PSV-wedstrijden, opgehaald bij elke build door scripts/haal-psv.mjs.
-// Voorbije wedstrijden vallen hier al weg; op de wedstrijddag zelf schuift de kaart in de
+// De site wordt elke maandag gebouwd; er staan 5 wedstrijden klaar. Voorbije wedstrijden vallen hier al weg; op de wedstrijddag zelf schuift de kaart in de
 // browser door naar de volgende wedstrijd (zie VolgendePsv.astro).
 
 import data from './psv-wedstrijden.json';

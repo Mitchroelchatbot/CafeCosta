@@ -1,6 +1,8 @@
-// Netlify Scheduled Function: start elke nacht een nieuwe build.
+// Netlify Scheduled Function: start één keer per week (maandag) een nieuwe build.
+// Bewust wekelijks: elke productie-build kost Netlify-credits.
 // Bij die build haalt scripts/haal-weekposter.mjs de poster van de nieuwe week uit Google Drive,
-// en verdwijnen verlopen events (specials.json) van de site.
+// haalt scripts/haal-psv.mjs de komende PSV-wedstrijden op, en verdwijnen verlopen events
+// (specials.json) van de site.
 //
 // Instellen in Netlify (eenmalig):
 // 1. Site configuration → Build & deploy → Build hooks → "Add build hook" (branch: de live-branch).
@@ -17,5 +19,6 @@ export default async () => {
   return new Response(`build hook: ${res.status}`);
 };
 
-// 04:30 UTC = 05:30 (winter) of 06:30 (zomer) in Nederland: na sluitingstijd, ruim vóór openingstijd.
-export const config = { schedule: '30 4 * * *' };
+// Maandag 09:00 UTC = 10:00 (winter) of 11:00 (zomer) in Nederland; Netlify rekent alleen in UTC.
+// Zo staat de weekposter van de nieuwe week dan al in Drive.
+export const config = { schedule: '0 9 * * 1' };

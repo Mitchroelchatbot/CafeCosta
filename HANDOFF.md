@@ -94,7 +94,8 @@ Overdracht naar een nieuw Claude-account. Lees dit eerst, daarna `FACTSHEET.md` 
     anders verandert de ID.
   - Bij elke build haalt `scripts/haal-weekposter.mjs` de poster van de huidige ISO-week op, en het stuk
     van die week uit de planning (uitgeschreven op /agenda, met Event-gegevens voor Google). Netlify
-    bouwt elke nacht opnieuw (`netlify/functions/dagelijkse-build.mjs`, env `BUILD_HOOK_URL`).
+    bouwt elke maandag om 10:00 opnieuw (`netlify/functions/dagelijkse-build.mjs`, env `BUILD_HOOK_URL`).
+    Bewust één keer per week: elke productie-build kost 15 Netlify-credits.
   - Geen datums of acties in de sitetekst.
 - **PSV-wedstrijden: gaan automatisch.** Bij elke build haalt `scripts/haal-psv.mjs` de komende wedstrijden
   uit de gratis PSV-agendafeed (maak-agenda.nl, dezelfde als "Kalender inladen" op psv.nl) en zet ze in
@@ -127,7 +128,7 @@ Overdracht naar een nieuw Claude-account. Lees dit eerst, daarna `FACTSHEET.md` 
   - Uploads (foto's en cv bij sollicitaties) werken bij Formspree voor zover bekend alleen op een
     betaald plan, dus laat het sollicitatie-ID dan leeg.
 - **Postcode:** bevestigd: 5611 EN (de oude site had ten onrechte 5611 ET).
-- **Weekprogramma via Drive:** gebouwd en actief (build-script + nachtelijke build met
+- **Weekprogramma via Drive:** gebouwd en actief (build-script + wekelijkse build op maandag met
   `BUILD_HOOK_URL` in Netlify).
 - **Formuliermeldingen:** Netlify Forms mailt nu naar mitch@cafecosta.nl (bewuste keuze). Later
   eventueel info@cafecosta.nl toevoegen. Foto's in sollicitaties worden in de browser verkleind.
@@ -136,7 +137,7 @@ Overdracht naar een nieuw Claude-account. Lees dit eerst, daarna `FACTSHEET.md` 
   - Het project "cafecosta" is gekoppeld aan de repo (cafecosta.netlify.app). Controleer dat de
     production branch de actuele werkbranch is.
   - Stappen: repo koppelen, build `npm run build` met publish `dist`, formuliernotificaties
-    instellen, een build hook aanmaken en als `BUILD_HOOK_URL` zetten (nachtelijke build voor de
+    instellen, een build hook aanmaken en als `BUILD_HOOK_URL` zetten (wekelijkse build voor de
     weekposter), en de Ticketapp-shop testen op een echte telefoon. Pas daarna DNS omzetten.
 - **TikTok-URL:** gecontroleerd, klopt.
 - **Formulering ter controle:**

@@ -23,8 +23,8 @@ export type Special = {
   popup?: boolean;
 };
 
-// Bepaald op buildtijd in Nederlandse tijd; de site wordt minimaal wekelijks
-// gedeployd, dus een voorbij event verdwijnt uiterlijk een week later. De popup
+// Bepaald op buildtijd in Nederlandse tijd; de site wordt elke maandag gebouwd,
+// dus een voorbij event verdwijnt uiterlijk een week later. De popup
 // controleert de datum daarnaast nog in de browser.
 const vandaag = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Amsterdam' }).format(new Date());
 

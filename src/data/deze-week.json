@@ -6,7 +6,7 @@
     "2. de weekplanning: het vaste Word-document 'Costa Weekplanning' in de Costa-drive (PLANNING_ID in het script),",
     "   met alle weken onder elkaar, elk onder een kop 'Week <nr>'.",
     "'bronFileId' (Drive-ID van de poster, voor de popup), 'weekLabel' en 'programma' worden door het script gevuld.",
-    "'programma' komt alleen op de site als het van de huidige week is. Netlify bouwt elke nacht opnieuw.",
+    "'programma' komt alleen op de site als het van de huidige week is. Netlify bouwt elke maandag om 10:00 opnieuw.",
     "Handmatig kan ook nog: programma.jpg vervangen en bronFileId aanpassen."
   ],
   "poster": "/deze-week/programma.jpg",

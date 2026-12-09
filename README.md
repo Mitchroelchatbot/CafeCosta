@@ -21,7 +21,7 @@ Het weekprogramma staat op één plek: de component `src/components/Weekprogramm
 `bronFileId` in `deze-week.json` (dan verschijnt de popup opnieuw). Staat de poster van deze week er
 niet, of is Drive onbereikbaar, dan blijft de vorige poster staan en gaat de build gewoon door.
 
-- Netlify bouwt elke nacht om 04:30 UTC opnieuw via `netlify/functions/dagelijkse-build.mjs`.
+- Netlify bouwt elke maandag om 09:00 UTC (10:00 NL) opnieuw via `netlify/functions/dagelijkse-build.mjs`.
   Eenmalig instellen: een build hook aanmaken en die URL als omgevingsvariabele `BUILD_HOOK_URL` zetten.
 - Alleen de poster ophalen, zonder build: `npm run weekposter`. Andere week testen:
   `WEEKPOSTER_WEEK=50 npm run weekposter`.
