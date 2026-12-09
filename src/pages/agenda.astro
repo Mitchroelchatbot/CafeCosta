@@ -5,6 +5,8 @@ import Weekprogramma from '../components/Weekprogramma.astro';
 import Beeldkader from '../components/Beeldkader.astro';
 import WeekprogrammaTekst from '../components/WeekprogrammaTekst.astro';
 import Openingstijden from '../components/Openingstijden.astro';
+import VolgendePsv from '../components/VolgendePsv.astro';
+import { psvWedstrijden, psvEventSchema } from '../data/psv';
 import { aankomendeSpecials as specials, datumFormat, eventSchema as maakEventSchema, isExtern } from '../data/specials';
 import sfeerDj from '../assets/sfeer/sfeer-dj-handen-omhoog.jpg';
 import psvPoster from '../assets/psv-matchday.jpg';
@@ -12,7 +14,16 @@ import posterGameNights from '../assets/dagposters/game-nights.jpg';
 import posterStelz from '../assets/dagposters/stelz-donderdag.webp';
 
 
-const eventSchema = maakEventSchema(specials);
+// Events voor Google: de specials plus de komende PSV-wedstrijden (met vaste aftrap)
+const specialsSchema = maakEventSchema(specials);
+const psvSchema = psvEventSchema(psvWedstrijden.slice(0, 3));
+const eventSchema =
+  specialsSchema || psvSchema.length
+    ? { '@context': 'https://schema.org', '@graph': [...(specialsSchema?.['@graph'] ?? []), ...psvSchema] }
+    : null;
+// Aantal kaarten in het eventsblok: de specials plus de kaart met de volgende PSV-wedstrijd
+const heeftPsv = psvWedstrijden.length > 0;
+const aantalEvents = specials.length + (heeftPsv ? 1 : 0);
 
 // Vaste avonden (factsheet §3 en §4, schermen §5)
 const vasteAvonden = [
@@ -78,9 +89,13 @@ const badge =
             Afwijkende openingstijden staan er ook op.
           </p>
           <WeekprogrammaTekst class="mt-10" />
-          {specials.length > 0 && (
+          {aantalEvents > 0 && (
             <a href="#events" class="btn-secondary mt-8 text-paper">
-              {specials.length === 1 ? `Ook gepland: ${specials[0].titel}` : 'Bekijk de events'}
+              {aantalEvents > 1
+                ? 'Bekijk de events'
+                : specials.length === 1
+                  ? `Ook gepland: ${specials[0].titel}`
+                  : 'Volgende PSV-wedstrijd'}
             </a>
           )}
         </div>
@@ -91,11 +106,12 @@ const badge =
 
   {/* 2. EVENTS — alleen als er iets gepland staat; verdwijnen vanzelf na hun datum (bron: src/data/specials.json) */}
   {
-    specials.length > 0 && (
-      <section id="events" class="scroll-mt-16 bg-magenta text-white">
+    aantalEvents > 0 && (
+      <section id="events" class="scroll-mt-16 bg-magenta text-white" data-psv-vak={specials.length === 0 ? '' : undefined}>
         <div class="wrap py-20 sm:py-28">
-          <h2 class="display display-xl">{specials.length === 1 ? 'Event' : 'Events'}</h2>
-          <div class:list={['mt-10 grid gap-6', specials.length > 1 && 'lg:grid-cols-2']}>
+          <h2 class="display display-xl">{aantalEvents === 1 ? 'Event' : 'Events'}</h2>
+          {heeftPsv && <VolgendePsv soort="agenda" class="mt-10" />}
+          <div class:list={['mt-6 grid gap-6', specials.length > 1 && 'lg:grid-cols-2']}>
             {specials.map((s) => (
               <article class:list={['grid content-start bg-ink text-paper', specials.length === 1 && 'lg:grid-cols-12']}>
                 {s.poster && (

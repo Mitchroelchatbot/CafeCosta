@@ -96,6 +96,11 @@ Overdracht naar een nieuw Claude-account. Lees dit eerst, daarna `FACTSHEET.md` 
     van die week uit de planning (uitgeschreven op /agenda, met Event-gegevens voor Google). Netlify
     bouwt elke nacht opnieuw (`netlify/functions/dagelijkse-build.mjs`, env `BUILD_HOOK_URL`).
   - Geen datums of acties in de sitetekst.
+- **PSV-wedstrijden: gaan automatisch.** Bij elke build haalt `scripts/haal-psv.mjs` de komende wedstrijden
+  uit de gratis PSV-agendafeed (maak-agenda.nl, dezelfde als "Kalender inladen" op psv.nl) en zet ze in
+  `src/data/psv-wedstrijden.json`. De eerstvolgende staat op de homepage (sportblok) en bij de events op
+  /agenda, met Event-gegevens voor Google. Geen openingstijd erbij: die staat in het weekprogramma. Mislukt
+  het ophalen, dan blijft de vorige stand staan.
 - **Events:** toevoegen in `specials.json`. Met `ticketUrl: "/tickets"` verschijnt het event op
   /tickets met de shop eronder. Na het event toont /tickets vanzelf de lege staat.
 

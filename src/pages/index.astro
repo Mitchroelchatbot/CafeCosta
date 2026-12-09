@@ -1,4 +1,6 @@
 ---
+import VolgendePsv from '../components/VolgendePsv.astro';
+import { psvWedstrijden, psvEventSchema } from '../data/psv';
 import Jungle from '../components/Jungle.astro';
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
@@ -66,6 +68,9 @@ const faqSchema = {
   '@type': 'FAQPage',
   mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
 };
+
+// De volgende PSV-wedstrijd als Event voor Google (bron: scripts/haal-psv.mjs)
+const psvSchema = psvEventSchema(psvWedstrijden.slice(0, 1));
 ---
 
 <Base
@@ -74,6 +79,9 @@ const faqSchema = {
   footerContact={false}
 >
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+  {psvSchema.length > 0 && (
+    <script slot="head" type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', '@graph': psvSchema })} />
+  )}
   {/* De posterfoto is het grootste beeld boven de vouw: vroeg laden */}
   <link slot="head" rel="preload" as="image" href="/img/hero-poster.webp" type="image/webp" fetchpriority="high" />
 
@@ -253,6 +261,8 @@ const faqSchema = {
           Speelt PSV? Dan kijk je bij Costa, samen met de hele zaak. Ook voor de andere grote voetbalwedstrijden zit je
           hier goed.
         </p>
+        {/* Volgende PSV-wedstrijd: automatisch uit de PSV-agenda (scripts/haal-psv.mjs) */}
+        <VolgendePsv class="mt-8" />
         {/* Schermen (factsheet §5): als drie grote cijfers */}
         <dl class="mt-8 grid grid-cols-3 border-y-2 border-paper">
           <div class="flex flex-col-reverse justify-end py-5 pr-3">

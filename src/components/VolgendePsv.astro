@@ -1,0 +1,73 @@
+---
+// Kaart "Volgende PSV-wedstrijd". Bron: src/data/psv-wedstrijden.json (bij elke build ververst).
+// De build zet de eerstvolgende drie wedstrijden klaar; in de browser verdwijnt een wedstrijd
+// 2 uur na de aftrap en schuift de kaart door naar de volgende. Geen wedstrijden = geen kaart.
+//
+// soort="sport":  compacte kaart in het PSV-blok op de homepage (donkere achtergrond)
+// soort="agenda": een eventkaart tussen de events op /agenda
+import { psvWedstrijden, einde, wanneer, wedstrijdNaam, lokaal } from '../data/psv';
+
+const { soort = 'sport', class: extra } = Astro.props as { soort?: 'sport' | 'agenda'; class?: string };
+const lijst = psvWedstrijden.slice(0, 3);
+---
+
+{
+  lijst.length > 0 && (
+    <div class:list={['volgende-psv', extra]} data-volgende-psv>
+      {lijst.map((w, i) =>
+        soort === 'agenda' ? (
+          <article
+            class="grid gap-6 border-l-4 border-magenta-hot bg-ink p-6 text-paper sm:p-8 lg:grid-cols-12 lg:items-center"
+            data-einde={einde(w).toISOString()}
+            hidden={i > 0}
+          >
+            <div class="lg:col-span-8">
+              <p class="eyebrow text-magenta-hot">
+                Volgende PSV-wedstrijd{w.competitie && ` · ${w.competitie}`}
+              </p>
+              <h3 class="display display-lg mt-3">{wedstrijdNaam(w)}</h3>
+              <p class="mt-2 font-semibold">
+                <time datetime={lokaal(w)}>{wanneer(w)}</time>
+              </p>
+              <p class="mt-3 text-paper/75">
+                Kijk live bij Costa, samen met de hele zaak. Binnen 7 schermen en 2 XXL-schermen, buiten 2 schermen
+                op het overdekte en verwarmde terras.
+              </p>
+            </div>
+            <a href="/groepen#sporttafel" class="btn-primary self-start lg:col-span-4 lg:justify-self-end lg:self-center">
+              Reserveer een sporttafel
+            </a>
+          </article>
+        ) : (
+          <div
+            class="border-l-4 border-magenta-hot bg-ink/70 px-5 py-4 backdrop-blur-sm"
+            data-einde={einde(w).toISOString()}
+            hidden={i > 0}
+          >
+            <p class="eyebrow text-magenta-hot">
+              Volgende wedstrijd{w.competitie && ` · ${w.competitie}`}
+            </p>
+            <p class="display display-md mt-2 text-paper">{wedstrijdNaam(w)}</p>
+            <p class="mt-1 text-paper/80">
+              <time datetime={lokaal(w)}>{wanneer(w)}</time>
+            </p>
+          </div>
+        ),
+      )}
+    </div>
+  )
+}
+
+<script>
+  // Laat de eerste wedstrijd zien die nog niet voorbij is; zijn ze allemaal voorbij, dan geen kaart.
+  for (const blok of document.querySelectorAll<HTMLElement>('[data-volgende-psv]')) {
+    const kaarten = [...blok.querySelectorAll<HTMLElement>('[data-einde]')];
+    const nu = Date.now();
+    const eerste = kaarten.find((k) => Date.parse(k.dataset.einde!) > nu);
+    kaarten.forEach((k) => (k.hidden = k !== eerste));
+    if (!eerste) {
+      const vak = blok.closest<HTMLElement>('[data-psv-vak]') ?? blok;
+      vak.hidden = true;
+    }
+  }
+</script>
