@@ -98,7 +98,10 @@ function start(main: HTMLElement) {
   });
 
   // ── 2. Parallax op achtergrondfoto's en de hero-video ──
+  // Niet bij secties die over de fotosectie erboven heen vloeien (.naad-boven): hun foto vervaagt aan de
+  // bovenkant via een mask, en een verschoven/vergrote foto zou die vervaging boven de sectie laten vallen
   const lagen = secties
+    .filter((sectie) => !sectie.classList.contains('naad-boven'))
     .map((sectie) => ({ sectie, beeld: sectie.querySelector<HTMLElement>(':scope > img, :scope > picture > img, :scope > video') }))
     .filter((l): l is { sectie: HTMLElement; beeld: HTMLElement } => !!l.beeld && getComputedStyle(l.beeld).position === 'absolute');
   lagen.forEach((l) => l.beeld.classList.add('beweeg-parallax'));
