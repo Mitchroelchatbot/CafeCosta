@@ -211,31 +211,38 @@ main p {
   box-shadow: 0 30px 60px -20px rgb(0 0 0 / 0.8);
 }
 
-/* Zachte naad tussen twee secties die allebei een foto als achtergrond hebben: de foto loopt uit in
-   zwart, met een witte gloed op de naad. Alleen voor foto op foto; wit naar zwart of roze blijft een rechte rand.
-   naad-boven / naad-onder: aan welke kant van de sectie de buur-fotosectie ligt. */
+/* Zachte naad tussen twee secties die allebei een foto als achtergrond hebben: de onderste sectie
+   schuift over de bovenste heen en haar foto vloeit er geleidelijk in over, met een zachte witte
+   lichtwolk op de overgang (geen lijn of zwarte band).
+   Alleen voor foto op foto; wit naar zwart of roze blijft een rechte rand.
+   naad-boven: deze sectie vloeit in de fotosectie erboven. naad-onder: de sectie eronder vloeit hierin
+   (houdt de tekst van deze sectie boven de overlappende foto). */
+:root {
+  --naad: clamp(8rem, 18vw, 14rem);
+}
 .naad-boven > .wrap,
 .naad-onder > .wrap {
   z-index: 2;
 }
-.naad-boven::before,
-.naad-onder::after {
+.naad-boven {
+  margin-top: calc(-1 * var(--naad));
+  background-color: transparent;
+}
+.naad-boven > .wrap {
+  margin-top: var(--naad);
+}
+.naad-boven > :not(.wrap) {
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 var(--naad));
+  mask-image: linear-gradient(to bottom, transparent, #000 var(--naad));
+}
+.naad-boven::before {
   content: '';
   position: absolute;
   inset-inline: 0;
-  height: clamp(6rem, 14vw, 11rem);
-  pointer-events: none;
-  z-index: 1;
-}
-.naad-boven::before {
   top: 0;
-  background:
-    radial-gradient(60% 70% at 50% 0%, rgb(255 255 255 / 0.22), transparent 75%),
-    linear-gradient(to bottom, var(--color-ink), transparent);
-}
-.naad-onder::after {
-  bottom: 0;
-  background:
-    radial-gradient(60% 70% at 50% 100%, rgb(255 255 255 / 0.22), transparent 75%),
-    linear-gradient(to top, var(--color-ink), transparent);
+  height: var(--naad);
+  z-index: 1;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  background: radial-gradient(70% 50% at 50% 50%, rgb(255 255 255 / 0.3), rgb(255 255 255 / 0.1) 45%, transparent 75%);
 }
